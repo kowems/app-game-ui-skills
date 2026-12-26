@@ -53,8 +53,21 @@ description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商
 - 先搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（按 README 装到全局后就是 `python3 ~/.claude/skills/game-ui/../find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`）。游戏常用映射和每个组件 API 见 [`references/asset-map.md`](references/asset-map.md)。
 - 现成可直接接的：底部导航（37 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞（35 `XiaxiaLikes.*`）、旋钮（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）；整套模板在 16~21 期。
 - 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 复制 `effect.js`（需要时加 `sound.js`、`style.css`、`vendor/`）→ 照包内 `README.md` 调 `mount(canvas, 选项)`；卸载 `destroy()`；保留 `LICENSE.txt`。
-- 其他候选库（Kenney、Ninja Adventure、LPC、game-icons、Kenney 音频、Sonniss 等）**未随本仓库附带**：要用去官方渠道获取并核对许可（LPC 是 CC BY-SA，衍生要同协议共享；game-icons 是 CC BY 3.0 要署名；OpenGameArt / Freesound 逐个素材看）。
-- 没有合适的自己画 / 自己写，别硬凑；一屏只放 1 个主风格 + 必要的次要动效。
+- **夏夏没有合适的 → 按游戏界面元素找候选库**（**未随本仓库附带**，用前自己去官方仓库 / 官网获取并核对许可；完整名单和许可见 [`references/asset-map.md`](references/asset-map.md) 第二节、[`references/licenses.md`](references/licenses.md)）：
+
+| 要做的界面元素 / 素材 | 候选库（许可） |
+| :--- | :--- |
+| 像素风整套 UI（按钮、面板、边框、图标） | Kenney（CC0，UI Pack 430 文件）、Ninja Adventure（CC0）、Tiddybub/2d-assets（自称 CC0，含 ui 93 包，用前抽验 `SOURCE.md`）、0x72 DungeonTileset II（CC0 瓦片） |
+| 技能 / 武器 / 装备 / 状态图标 | game-icons/icons（CC BY 3.0，4000+ SVG，要署名）；通用图标（Lucide、Phosphor 等 MIT）见 app-ui |
+| 复古系统风（老 PC / 红白机 / 老 Mac） | 98.css、XP.css、7.css、NES.css、system.css（MIT；React95 别用微软 Windows 图片） |
+| 网页游戏 / React 的动效菜单、弹窗 | Cult UI、Magic UI、Animata、HyperUI、Uiverse Galaxy（MIT）；React Bits、Animate UI（MIT + Commons Clause，不能单卖组件） |
+| 像素角色 / 场景 / 动画 | Kenney、Ninja Adventure、Sunny Land（CC0，配乐另署名）；Tiddybub 2d-assets（自称 CC0）；LPC（CC BY-SA 3.0 + GPLv3，衍生同协议共享） |
+| 3D 模型 / 贴图 / HDRI | KayKit、Quaternius（CC0 为主）、Poly Haven、ambientCG、ShareTextures（CC0）；NASA 3D（别用徽标、别暗示背书） |
+| 音效 / UI 音 / 短 BGM | Kenney 音频、Sonniss GDC 2026、free-sfx-library、Meta Open Sound（Oculus 包 CC BY 4.0）、SoundKit、homebrew_vgm（CC0）；Incompetech（CC BY 4.0 要署名）；Freesound / OpenGameArt / Mixkit 逐个看 |
+| 字体 | Google Fonts、霞鹜文楷 / 得意黑 / 思源（OFL 1.1）、MiSans、阿里巴巴普惠体；像素字体逐个核许可 |
+
+- **按引擎选**：Godot / Unity / Cocos 优先选能直接当精灵、九宫格、图集导入的素材包（Kenney、Ninja Adventure、LPC 等，多为 PNG / Spritesheet / 矢量）；纯 CSS 库（98.css 等）只适合 HTML5 / WebView 游戏或当视觉参考。去官网 / 官方仓库下载并核对包内 `LICENSE` / `SOURCE.md`，**别用来路不明的搬运包**（PixelSRPG-Forge 来源不明别商用；BBC 音效商用要买授权；FreePD 已停站）。
+- 候选库也没有合适的自己画 / 自己写，别硬凑；一屏只放 1 个主风格 + 必要的次要动效。
 
 ### 5. 游戏 UI 硬规则（细节在 `references/hud-and-menus.md`）
 

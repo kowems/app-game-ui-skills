@@ -1,6 +1,6 @@
 ---
 name: app-ui
-description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序、后台页面）时使用：从素材库挑视觉风格和现成 UI 控件/动效（夏夏动效库 352 组；装了 design-md 时还有 84 套品牌设计规范），按触控尺寸、安全区、对比度、状态与反馈规则落地，并核对素材商用许可。用户说"做 APP 界面/页面/组件""帮我设计一个 App/H5""仿 XX 品牌风格""加底部导航、下拉刷新、点赞、滑块、开关、进度条、加载动画、设置页""界面不好看/不好用/重新设计"时都应使用。不用于游戏界面（用 game-ui）。
+description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序、后台页面）时使用：从素材库挑视觉风格和现成 UI 控件/动效（夏夏动效库 352 组；装了 design-md 时还有 84 套品牌设计规范），按触控尺寸、安全区、对比度、状态与反馈规则落地，并核对素材商用许可。用户说"做 APP 界面/页面/组件""帮我设计一个 App/H5""仿 XX 品牌风格""加底部导航、下拉刷新、点赞、滑块、开关、进度条、加载动画、设置页、悬停子菜单""界面不好看/不好用/重新设计"时都应使用。不用于游戏界面（用 game-ui）。
 ---
 
 # APP UI：用素材库做 APP 界面
@@ -38,14 +38,32 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
   - 动效：微交互 120~200ms，页面转场 250~350ms。
 - 一套界面里不混两种风格（比如一边新拟物一边新粗野）。
 
-### 3. 从素材库挑 1~2 个现成的控件 / 动效
+### 3. 挑 1~2 个现成的控件 / 动效 / 素材（先夏夏，再候选库，最后自己写）
 
-- 先搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（按 README 装到全局后就是 `python3 ~/.claude/skills/app-ui/../find_asset.py <关键词>`；还支持 `--note 37`、`--notes` 看 37 期总览、`--interactive`）。完整清单和 API 见 [`references/xiaxia-controls.md`](references/xiaxia-controls.md)。
+**① 先搜夏夏动效库**（已配套在本地，MIT）：
+
+- 搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（按 README 装到全局后就是 `python3 ~/.claude/skills/app-ui/../find_asset.py <关键词>`；还支持 `--note 37`、`--notes` 看 37 期总览、`--interactive`）。完整清单和 API 见 [`references/xiaxia-controls.md`](references/xiaxia-controls.md)。
 - 常用控件：底部导航（第 37 期 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞（35 `XiaxiaLikes.*`）、旋钮（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）；整套控件模板在 16~21 期。
 - 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 把该组 `effect.js`（需要时再加 `sound.js`、`style.css`、`vendor/`）复制进项目 → 照包内 `README.md` 示例 `mount(canvas, 选项)`；卸载调 `destroy()`；再分发保留 `LICENSE.txt`。
 - 夏夏是纯网页组件（Canvas 2D / Web Components）：H5、WebView、小程序 web-view、桌面网页可直接用；原生 App（Swift / Kotlin）只当视觉参考或自己重画。
 - **节制**：一屏最多 1~2 个强动效，别整页堆；动了要能用键盘和触屏操作；尊重 `prefers-reduced-motion`；装饰动效不能妨碍读信息。
-- 没有合适的就自己写，别硬凑；想用其他候选库先看第 5 步。
+
+**② 夏夏没有合适的 → 按场景找调研过的候选库**（**未随本仓库附带**，用前自己去官方仓库 / 官网获取；完整名单和许可见 [`references/candidates-and-licenses.md`](references/candidates-and-licenses.md)）：
+
+| 需要什么 | 候选库（许可） |
+| :--- | :--- |
+| 原生页面的小控件、加载、悬停特效（HTML/CSS/JS 直接用） | Uiverse Galaxy（MIT，3000+ 小控件）；SpinKit、Loaders.css、css-loaders、Epic Spinners、Magic（MIT，纯 CSS/SVG 加载） |
+| React + Tailwind / shadcn 项目的现成组件 | Magic UI、Animata、Cult UI、Origin UI（MIT）；HyperUI（MIT，Tailwind 模板）；React Bits、Animate UI（MIT + Commons Clause，不能单卖组件）；LeiBox（中文，MIT + Commons Clause） |
+| 复古 / 怀旧系统风（Win98 / XP / 7 / 红白机 / 老 Mac） | 98.css、XP.css、7.css、NES.css、system.css（MIT） |
+| 动画基础库 | Motion（原 Framer Motion）、AutoAnimate（MIT） |
+| 图标 | Lucide（ISC）、Tabler、Phosphor、Heroicons、Bootstrap Icons、Iconoir（MIT）、Material Icons（Apache 2.0）、Simple Icons（CC0，商标仍受限） |
+| 插画 / 头像 / 表情 / 照片 | unDraw、Open Doodles / Open Peeps / Humaaans（CC0）、DiceBear、Boring Avatars（MIT）、Fluent Emoji（MIT）、Pexels / Unsplash |
+| 字体 | Google Fonts、Fontsource、霞鹜文楷 / 得意黑 / 思源（OFL 1.1）、MiSans、阿里巴巴普惠体 |
+
+- 候选库按各自官方 README 接入（npm 安装 / 复制组件 / 外链 CSS 都行），**别用来路不明的搬运副本**；引入后记进项目的 `THIRD_PARTY_NOTICES.md`，并在第 5 步核许可。
+- 技术栈不对口别硬上：Magic UI / Cult UI 是 React + Tailwind，原生 H5 / 小程序用 Uiverse 或纯 CSS 库；React Native / Flutter / 原生 App 只借鉴样式和手感，自己写。
+- ⚠️ 点名避坑：Animate.css 已不是 MIT（Hippocratic 2.1）；Hover.css 商用要买授权；GSAP 在付费或内购产品里要商业授权；Float UI 不能单独分发组件；React95 的 MIT 不含微软 Windows 图片。
+- 候选库也没有合适的就自己写，别硬凑。
 
 ### 4. 按 APP 交互与排版规则落地
 
@@ -55,6 +73,7 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
 - **触控**：可点区域 ≥ 44×44pt（iOS）/ 48×48dp（Android），相邻目标间距 ≥ 8px；不要只有悬停才出现信息。
 - **可读**：移动端正文 ≥ 15~16px；正文对比度 ≥ 4.5:1，大字和图形 ≥ 3:1；状态不能只靠颜色（加图标 / 文字 / 形状）。
 - **状态齐全**：默认 / 悬停 / 聚焦 / 按下 / 禁用 + 加载 / 空 / 出错 / 成功；键盘焦点框必须看得见。
+- **桌面悬停子菜单**：鼠标斜着移向子菜单时别被沿途菜单项抢走——用「预测锥」（安全三角）：子菜单打开时用鼠标位置和子菜单近侧两角画三角形，锥内保持当前子菜单、出锥立即切换、锥内停住 300ms 再切换；只对鼠标生效，键盘和触控不变。写法见 [`references/layout-and-feedback.md`](references/layout-and-feedback.md) 第 2 节。
 - **反馈组件选型**（打扰从轻到重）：tooltip → toast → alert → popconfirm → modal；长表单或要边看边改用 drawer；破坏性按钮写清动作（"删除订单"）；能撤销就用带"撤销"的 toast，不弹二次确认；填表弹窗点蒙层不要关。
 - **文案**：动词 + 对象；出错说清怎么改；别用"确定 / 取消"当按钮名。
 - **设置页**：一项一行、名称在左控件在右；别给整页再套一层大卡片；每组加组标题，组间留白 > 组内留白；删除 / 重置单独放最后一组；顺序填写的表单不用左右排，改成名称在上、输入框满行。
@@ -87,4 +106,4 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
 
 - [`references/xiaxia-controls.md`](references/xiaxia-controls.md)：夏夏库控件总表、API 速查、每期款名、接入模板。
 - [`references/layout-and-feedback.md`](references/layout-and-feedback.md)：APP 版式 / 触控 / 对比度 / 状态 / 反馈 / 动效 / 无障碍规则与自检清单。
-- [`references/candidates-and-licenses.md`](references/candidates-and-licenses.md)：夏夏库与候选库（APP 方向）的许可速查和避坑。
+- [`references/candidates-and-licenses.md`](references/candidates-and-licenses.md)：按场景选库（APP 方向）+ 夏夏库与候选库的许可速查和避坑。

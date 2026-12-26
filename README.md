@@ -5,7 +5,7 @@
 - 做 APP / H5 / 小程序 / 后台界面 → **`app-ui`**
 - 做游戏 HUD / 菜单 / 暂停 / 结算 / 背包 / 商店界面 → **`game-ui`**
 
-两个 skill 会带着 AI 走完整流程：先看清项目、定一套视觉风格和配色字号 → 从素材库里挑 1~2 个现成控件 / 动效 → 按硬规则落地（触控尺寸、安全区、对比度、状态反馈、手柄焦点、分辨率缩放、可读性）→ 核对商用许可 → 自检与交付。
+两个 skill 会带着 AI 走完整流程：先看清项目、定一套视觉风格和配色字号 → 挑 1~2 个现成控件 / 动效 / 素材（先查配套的夏夏动效库，没有再按场景查调研过的候选库）→ 按硬规则落地（触控尺寸、安全区、对比度、状态反馈、手柄焦点、分辨率缩放、可读性）→ 核对商用许可 → 自检与交付。
 
 配套素材：[xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library)（夏夏动效库：37 期、352 组网页动效 / UI 控件源码，其中 255 组可真实交互，MIT）。
 
@@ -13,18 +13,18 @@
 
 | 路径 | 内容 |
 | :--- | :--- |
-| `skills/app-ui/SKILL.md` | APP UI 工作流程 6 步：看项目 → 定视觉方向 → 挑控件 → 排版与反馈规则 → 许可 → 自检交付 |
+| `skills/app-ui/SKILL.md` | APP UI 工作流程 6 步：看项目 → 定视觉方向 → 挑控件 / 素材（夏夏 → 候选库 → 自己写）→ 排版与反馈规则 → 许可 → 自检交付 |
 | `skills/app-ui/references/xiaxia-controls.md` | 夏夏库控件总表、API 速查、每期款名、接入模板 |
 | `skills/app-ui/references/layout-and-feedback.md` | 触控 / 安全区 / 对比度 / 状态 / 反馈组件选型 / 设置页排版 / 动效 / 无障碍规则与检查清单 |
-| `skills/app-ui/references/candidates-and-licenses.md` | APP 向素材库许可速查和避坑 |
-| `skills/game-ui/SKILL.md` | 游戏 UI 工作流程 7 步：看项目 → 屏幕栈与 HUD → 定风格 → 选控件 → 游戏 UI 硬规则 → 许可 → 验收 |
-| `skills/game-ui/references/asset-map.md` | 夏夏库按游戏用途的素材映射 + API 速查 + 其他候选游戏素材表（含许可） |
+| `skills/app-ui/references/candidates-and-licenses.md` | 按场景选库（UI 组件、复古 CSS、图标、插画、字体…）+ 许可速查和避坑 |
+| `skills/game-ui/SKILL.md` | 游戏 UI 工作流程 7 步：看项目 → 屏幕栈与 HUD → 定风格 → 选控件 / 素材（夏夏 → 候选库 → 自己写）→ 游戏 UI 硬规则 → 许可 → 验收 |
+| `skills/game-ui/references/asset-map.md` | 夏夏库按游戏用途的素材映射 + API 速查 + 按游戏元素选候选库（UI、图标、3D、音频、字体）与许可表 |
 | `skills/game-ui/references/hud-and-menus.md` | HUD / 菜单 / 缩放 / 焦点 / 可读性 / 事件驱动 / 引擎速记 / 验收步骤 |
 | `skills/game-ui/references/licenses.md` | 游戏向素材许可速查、避坑、署名模板 |
 | `skills/find_asset.py` | 在夏夏动效库里按关键词 / 期号 / 是否可交互检索组件的命令行脚本 |
 | `install.sh` | 一条命令把两个 skill 软链到全局，并克隆配套素材库 |
 
-> 文档里提到的「其他候选库」（Magic UI、Cult UI、Kenney、Ninja Adventure、LPC、game-icons 等）**本仓库没有附带代码或素材**，只在 references 里记了用途和许可速查。要用请去它们的官方仓库 / 官网获取，并自行核对许可，别用来路不明的搬运副本。
+> 文档里按场景推荐的「其他候选库」（Magic UI、Cult UI、98.css、Kenney、Ninja Adventure、LPC、game-icons、Sonniss 等）**本仓库没有附带代码或素材**，只在 references 里记了用途和许可速查。要用请去它们的官方仓库 / 官网获取，并自行核对许可，别用来路不明的搬运副本。
 
 ## 安装
 

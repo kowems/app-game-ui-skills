@@ -17,7 +17,24 @@
 
 ## 二、其他候选库（⚠️ 未随本仓库附带，用前自己去官方获取并核对许可）
 
-用法：下面只是调研时记下的许可速查，**本仓库没有附带这些库的代码或素材**。要用某个库 → 去它的官方仓库 / 官网下载，按对应许可和上表注意事项引入项目；拿不准就别用，别用来路不明的搬运副本。
+用法：下面只是调研时记下的许可速查，**本仓库没有附带这些库的代码或素材**。要用某个库 → 去它的官方仓库 / 官网下载，按对应许可和注意事项引入项目；拿不准就别用，别用来路不明的搬运副本。
+
+### 按场景选库（先在这挑，再去下面查许可）
+
+| 要做什么 / 什么技术栈 | 先看这些库 | 许可速查 |
+| :--- | :--- | :--- |
+| 原生 HTML/CSS/JS、小程序 web-view 的小控件 / 加载 / 悬停特效 | Uiverse Galaxy；SpinKit、Loaders.css、css-loaders、Epic Spinners、Magic | 全 MIT（见下「动效 / UI 组件」） |
+| React + Tailwind / shadcn 项目的现成组件 | Magic UI、Animata、Cult UI、Origin UI、HyperUI；React Bits、Animate UI；中文可看 LeiBox | MIT；后三个（React Bits、Animate UI、LeiBox）是 MIT + Commons Clause |
+| 营销页 / 后台 / 电商静态页面 | HyperUI（Tailwind）；Float UI（先看自定义许可） | MIT / 自定义许可 |
+| 复古系统风：Win98 / XP / 7 / 红白机 / 老 Mac | 98.css、XP.css、7.css、NES.css、system.css | 全 MIT；React95 的 MIT 不含微软 Windows 图片 |
+| 页面 / 列表过渡、滚动动效 | Motion（原 Framer Motion）、AutoAnimate | MIT |
+| 通用图标 | Lucide（ISC）、Tabler、Phosphor、Heroicons、Bootstrap Icons、Iconoir（MIT）、Material Icons（Apache 2.0）、Simple Icons（CC0）、Iconify（混许可） | 见下「图标」表 |
+| 品牌 / 品牌 logo | Simple Icons | CC0，但商标仍受各品牌规范约束 |
+| 插画 / 空状态 / 头像 / 表情 / 照片 | unDraw；Open Doodles / Open Peeps / Humaaans；DiceBear、Boring Avatars；Fluent Emoji、Noto Emoji、Twemoji、OpenMoji；Pexels / Unsplash | 逐个看（多数 CC0 / MIT / 免费商用，注意 unDraw、DiceBear 风格、OpenMoji 的限制） |
+| 中文字体 / 西文字体 | Google Fonts、Fontsource；霞鹜文楷、得意黑、思源黑体 / 宋体；MiSans、阿里巴巴普惠体、站酷字库 | OFL 1.1 / 官网免费商用（逐个看） |
+| 品牌设计规范（配色、字号、组件范式） | `design-md` skill（84 套品牌 DESIGN.md，装了就用） | 只作设计参考，不复制品牌素材 |
+| 免费 Lottie 动画 | LottieFiles（播放器 lottie-web 开源） | 每个动画看作者设置 |
+| 想按免费游戏/UI 素材导航找别的 | gresource（中文索引）；awesome 列表类 | 索引本身 CC0，素材逐个看 |
 
 ### 动效 / UI 组件
 

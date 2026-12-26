@@ -43,6 +43,97 @@
 - 不劫持页面滚动；横向滑动手势要给明确提示，别和返回手势冲突。
 - 禁用状态要说明原因（如"满 99 元包邮"），不要只是灰掉。
 
+### 桌面端悬停子菜单：预测锥（安全三角）
+
+只有桌面端（鼠标 / 触控笔）的多级悬停菜单用得上：鼠标从一级菜单**斜着**移向子菜单时，会先经过中间的别的菜单项，普通写法会让子菜单立刻关掉，或者半路切到别的菜单项。**预测锥**就是给"赶路"这段画一条安全通道：鼠标还在通往子菜单的三角形里，就不让沿途菜单项抢走。
+
+1. **开锥**：子菜单打开时，拿鼠标当时的位置当顶点，再取子菜单离鼠标最近那条边的两个角，三点连成一个三角形。
+2. **锥内**：鼠标在三角形里 = 正朝子菜单走 → 保持当前子菜单打开，忽略沿途菜单项的悬停切换（也压住触发项"移出就关"）。
+3. **出锥**：移出三角形 → 立即按普通悬停切换；在锥内停住不动 300ms → 也交还给普通悬停；进到子菜单里 → 保持打开，锥结束。
+
+只对鼠标 / 触控笔生效（`pointerType === 'mouse' | 'pen'`）；**触屏、键盘、点击、Esc、焦点逻辑一行都不改**。
+
+```js
+// 预测锥（安全三角）：只对鼠标 / 触控笔生效；触屏、键盘、点击照旧
+const isMouseLike = (e) => e.pointerType === 'mouse' || e.pointerType === 'pen';
+
+function pointInTriangle(px, py, a, b, c) {
+  const sign = (p1, p2, p3) =>
+    (p1.x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p1.y - p3.y);
+  const p = { x: px, y: py };
+  const d1 = sign(p, a, b), d2 = sign(p, b, c), d3 = sign(p, c, a);
+  return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
+}
+
+// 取子菜单朝向鼠标那条边的两个角；鼠标已在子菜单里 → null（不需要锥）
+function nearCorners(rect, p) {
+  const edges = [];
+  if (p.x < rect.left) edges.push([rect.left - p.x, [{ x: rect.left, y: rect.top }, { x: rect.left, y: rect.bottom }]]);
+  if (p.x > rect.right) edges.push([p.x - rect.right, [{ x: rect.right, y: rect.top }, { x: rect.right, y: rect.bottom }]]);
+  if (p.y < rect.top) edges.push([rect.top - p.y, [{ x: rect.left, y: rect.top }, { x: rect.right, y: rect.top }]]);
+  if (p.y > rect.bottom) edges.push([p.y - rect.bottom, [{ x: rect.left, y: rect.bottom }, { x: rect.right, y: rect.bottom }]]);
+  if (!edges.length) return null;
+  edges.sort((u, v) => u[0] - v[0]);
+  return edges[0][1];
+}
+
+// 子菜单打开时调用；apex = 鼠标离开触发项时的位置
+// onDone(reason, point)：'submenu' 进子菜单 | 'leave' 出锥 | 'dwell' 锥内停住满 dwellMs
+function startSafeTriangle({ apex, submenu, dwellMs = 300, onDone }) {
+  const rect = submenu.getBoundingClientRect();
+  const corners = nearCorners(rect, apex);
+  if (!corners) return { stop() {} };
+
+  let timer = 0;
+  let finished = false;
+  const cleanup = () => {
+    clearTimeout(timer);
+    window.removeEventListener('pointermove', move, true);
+    window.removeEventListener('pointerout', out, true);
+  };
+  const finish = (reason, point) => {
+    if (finished) return;
+    finished = true;
+    cleanup();
+    onDone(reason, point);
+  };
+  const move = (e) => {
+    if (!isMouseLike(e)) return;
+    const point = { x: e.clientX, y: e.clientY };
+    const inSubmenu = point.x >= rect.left && point.x <= rect.right &&
+                      point.y >= rect.top && point.y <= rect.bottom;
+    if (inSubmenu) return finish('submenu', point);
+    if (!pointInTriangle(point.x, point.y, apex, corners[0], corners[1])) {
+      return finish('leave', point);
+    }
+    clearTimeout(timer); // 还在锥内：鼠标停满 dwellMs 才交还普通悬停
+    timer = setTimeout(() => finish('dwell', point), dwellMs);
+  };
+  const out = (e) => {
+    if (isMouseLike(e) && !e.relatedTarget) finish('leave', { x: e.clientX, y: e.clientY });
+  };
+  window.addEventListener('pointermove', move, true);
+  window.addEventListener('pointerout', out, true);
+  return {
+    stop() {
+      if (finished) return;
+      finished = true;
+      cleanup();
+    },
+  };
+}
+```
+
+接法：
+
+- 触发项悬停打开子菜单时调 `startSafeTriangle`，返回值存成 `cone`；其他菜单项的悬停切换开头加一句 `if (cone) return;`，触发项"移出就关"的逻辑在 `cone` 存在时也先别执行。
+- `onDone` 里先把 `cone = null`：`'submenu'` 不用做事；`'leave'` / `'dwell'` 用 `document.elementFromPoint(point.x, point.y)` 找鼠标下的菜单项立即切过去，找不到就按原逻辑关闭（鼠标可能停在某个菜单项上但没再触发 `pointerenter`，所以不能只等事件）。
+- 关菜单、点击、按 Esc、切键盘 / 触屏时调 `cone.stop()`；每级子菜单各管各的锥。
+- **顶点别跟着鼠标跑**：用鼠标离开触发项（或子菜单打开）那一刻的位置；每次移动都更新顶点，三角形会变形，鼠标会"永远在锥里"。
+- 子菜单在左 / 上同样成立（`nearCorners` 按离鼠标最近的边取角）；触发项和子菜单之间有缝，就把缝隙算进锥里或加透明"桥"。
+- 手感：`dwellMs` 300ms 起步（150~300ms 之间调），太长会觉得"点了没反应"；子菜单延迟打开时，顶点取鼠标离开触发项那一刻，不是延迟结束那一刻。
+- 现成轮子：项目已经在用 Floating UI 时，直接用 `safePolygon`（`useHover` 的 `handleClose`，MIT，同一套安全三角思路），不用自己写。交互设计里这叫「安全三角（safe triangle）」，macOS 的级联菜单也是类似做法；本条目来自抖音 @费纸张 的「预测锥」提示词（2026-12-26）。
+
 ## 3. 字体、颜色、间距
 
 - 字号：移动端正文 15~17px，辅助文字 ≥ 12~13px；桌面正文 14~16px；标题层级 ≤ 3 级。行高 1.4~1.6；桌面长文每行 65~75 字符。
@@ -133,6 +224,7 @@
 
 - [ ] 所有可点目标 ≥ 44×44（网页 48×48）px；相邻目标不挤在一起。
 - [ ] 手机没有 hover 也能用；滑动/拖动手势有按钮替代。
+- [ ] 桌面端多级悬停菜单：鼠标斜着移向子菜单不会被半路切走；键盘 / 触屏行为不变。
 - [ ] 只用键盘能走完主流程；焦点框可见；Esc 关闭弹层；关闭后焦点回到原按钮。
 - [ ] 弹窗内 Tab 不会跑到背景；弹窗打开后焦点进到弹窗里。
 

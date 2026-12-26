@@ -97,6 +97,21 @@ const s = XiaxiaSliders.wave.mount(canvas, {
 
 下面只列游戏 UI 常用的（许可核对日期 2026-12-26）；APP 向候选见 [`app-ui` 的 `references/candidates-and-licenses.md`](../../app-ui/references/candidates-and-licenses.md)。
 
+### 先按游戏界面元素挑库
+
+| 要做的界面元素 / 素材 | 优先看 | 下面哪张表 |
+| :--- | :--- | :--- |
+| 像素风整套 UI（按钮、面板、边框、图标） | Kenney UI Pack（CC0）、Ninja Adventure（CC0）、Tiddybub 2d-assets 的 ui 93 包（自称 CC0，抽验 `SOURCE.md`）、0x72 DungeonTileset II（CC0） | 2D / 像素 / UI 素材包 |
+| 技能 / 武器 / 装备 / 状态图标 | game-icons/icons（CC BY 3.0，要署名）；通用图标 Phosphor / Lucide 等（MIT，见 app-ui） | 图标 / 字体 + app-ui 候选表 |
+| 复古系统风（老 PC / 红白机 / 老 Mac） | 98.css、XP.css、7.css、NES.css、system.css（MIT；React95 别用微软 Windows 图片） | 图标 / 字体 + app-ui 候选表 |
+| 网页游戏 / React 的动效菜单、弹窗 | Cult UI、Magic UI、Animata、HyperUI、Uiverse Galaxy（MIT）；React Bits、Animate UI（MIT + Commons Clause） | app-ui 候选表 |
+| 像素角色 / 场景 / 动画 | Kenney、Ninja Adventure、Sunny Land（CC0，配乐另署名）、Tiddybub 2d-assets | 2D / 像素 / UI 素材包 |
+| 3D 模型 / 贴图 / HDRI | KayKit、Quaternius（CC0 为主）、Poly Haven、ambientCG、ShareTextures（CC0） | 3D / 贴图 / 公共领域 |
+| 音效 / UI 音 / 短 BGM | Kenney 音频、Sonniss GDC 2026、free-sfx-library、Meta Open Sound、SoundKit、homebrew_vgm（CC0）；Incompetech（CC BY 4.0 要署名） | 音频 |
+| 字体 | Google Fonts、霞鹜文楷 / 得意黑 / 思源（OFL 1.1）、MiSans、阿里巴巴普惠体；像素字体逐个核许可 | 图标 / 字体 |
+
+选库顺序：先看上面「一、夏夏动效库」里有没有现成的 → 没有再按这张表去官方渠道拿候选库素材 → 都没有就自己画 / 自己写。候选库都没有随本仓库附带。
+
 ### 2D / 像素 / UI 素材包
 
 | 名称 | 里面有什么 | 许可 / 注意 |
