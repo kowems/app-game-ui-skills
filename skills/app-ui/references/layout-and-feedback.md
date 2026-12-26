@@ -8,7 +8,7 @@
 - 顶部：状态栏安全区 + 标题（可带返回、右操作）；底部：底部导航（3~5 项）或主按钮。
 - 长内容用自然滚动，**不要给页面写死 `height: 100vh`**（手机地址栏/键盘会顶坏）；用 `min-height: 100dvh`（老浏览器退回 `100vh`）。
 - 底部导航 3~5 项，每项图标 + 短文字，当前项要一眼能看出（填充、颜色、底线至少两样）；不要和分段 Tab 叠在一起让人分不清层级。
-- 表单：label 放在输入框上方或明确关联；输入类型用对（`type="tel/email/number"`、`inputmode`、`autocomplete`、`enterkeyhint`）；提交按钮不能被键盘顶出视口。
+- 表单：label 放在输入框上方或明确关联；输入类型用对（`type="tel/email/number"`、`inputmode`、`autocomplete`、`enterkeyhint`）；提交按钮不能被键盘顶出视口。控件怎么选（浮动标签、验证码方格、拖拽上传、日期范围、滑块、自动补全、级联、标签输入、密码框、下拉 vs 单选、校验报错、帮助文字）和每个的一句提示词见 [`forms.md`](forms.md)。
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,7 +24,7 @@
 .toast { bottom: calc(16px + var(--safe-bottom)); }
 ```
 
-### 设置页排版（三步）
+### 设置页排版（三条规则 + 一个例外）
 
 设置页是"开关 / 选一下、改完马上生效"的小选项集合；它和顺序填写的表单排法不一样，别混。
 
@@ -131,6 +131,7 @@ function startSafeTriangle({ apex, submenu, dwellMs = 300, onDone }) {
 - 关菜单、点击、按 Esc、切键盘 / 触屏时调 `cone.stop()`；每级子菜单各管各的锥。
 - **顶点别跟着鼠标跑**：用鼠标离开触发项（或子菜单打开）那一刻的位置；每次移动都更新顶点，三角形会变形，鼠标会"永远在锥里"。
 - 子菜单在左 / 上同样成立（`nearCorners` 按离鼠标最近的边取角）；触发项和子菜单之间有缝，就把缝隙算进锥里或加透明"桥"。
+- **三角形用的是子菜单打开那一刻的位置**（`rect` 只取一次）：子菜单后来被滚动、翻转方向（左↔右、上↔下）、内容变高变宽、窗口 resize 挪了位，旧三角形就指错地方 → 这些情况先 `cone.stop()`，再按新位置重新开锥；页面滚动时最省事的做法是直接收锥。
 - 手感：`dwellMs` 300ms 起步（150~300ms 之间调），太长会觉得"点了没反应"；子菜单延迟打开时，顶点取鼠标离开触发项那一刻，不是延迟结束那一刻。
 - 现成轮子：项目已经在用 Floating UI 时，直接用 `safePolygon`（`useHover` 的 `handleClose`，MIT，同一套安全三角思路），不用自己写。交互设计里这叫「安全三角（safe triangle）」，macOS 的级联菜单也是类似做法；本条目来自抖音 @费纸张 的「预测锥」提示词（2026-12-26）。
 
@@ -142,6 +143,8 @@ function startSafeTriangle({ apex, submenu, dwellMs = 300, onDone }) {
 - 状态不能只靠颜色区分：危险/成功/错误要加图标、文字或形状（红绿盲用户也能看懂）。
 - 间距用 4 或 8 的倍数；圆角、阴影/描边各 2~3 档；同一种元素圆角统一。
 - 图片 / 头像给固定宽高比占位（避免加载时页面跳动）；`alt` 写清内容。
+- **中文字体体积**：一套中文全字集动辄 3~10 MB，别整包塞进首屏。优先系统字体栈（`-apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif`）；必须自带字体时：① 子集化（只打包页面用到的字，常用字表 + 页面文案，工具如 fonttools / cn-font-split）；② 按 Unicode 区间拆分 + `unicode-range` 按需下载；③ 用 `woff2`；④ `font-display: swap`（先显示系统字，字体到了再换，避免白屏），标题等怕跳动的地方用 `optional` 或预加载 `<link rel="preload" as="font" crossorigin>`；⑤ 数字 / 西文单独用一个小体积西文字体，别为中文字体里的拉丁字符多下几 MB。
+- 字体许可：OFL 字体可随产品嵌入但保留许可文件、不改字体名再发布、不单独卖；商用免费字体（MiSans、阿里巴巴普惠体等）按官网条款核一遍（详见 [`candidates-and-licenses.md`](candidates-and-licenses.md)）。
 
 ## 4. 状态与反馈
 
@@ -232,6 +235,7 @@ function startSafeTriangle({ apex, submenu, dwellMs = 300, onDone }) {
 
 - [ ] 默认 / 悬停 / 聚焦 / 按下 / 禁用、加载 / 空 / 出错 / 成功状态都做了。
 - [ ] 表单提交有加载态并防重复提交；字段错误显示在字段旁。
+- [ ] 表单控件选对：选项少用单选、多了下拉、要搜用自动补全；日期 / 数值 / 层级 / 多值各用对应控件；标签不是只有占位符；报错等失焦、写在框下、说清怎么改（详见 [`forms.md`](forms.md)）。
 - [ ] 反馈组件按打扰程度选对（tooltip / toast / alert / popconfirm / modal / drawer / 新页面）。
 - [ ] 能撤销的操作没有多余二次确认；必须确认的按钮写清动作和后果。
 
@@ -239,12 +243,13 @@ function startSafeTriangle({ apex, submenu, dwellMs = 300, onDone }) {
 
 - [ ] 正文对比度 ≥ 4.5:1，大字/图形/边框 ≥ 3:1；状态不只靠颜色。
 - [ ] 正文 ≥ 15px（移动端）；标题层级 ≤ 3 级；行高 ≥ 1.4。
+- [ ] 中文字体没有整包塞首屏：系统字体栈或子集化 / 按需加载 + `font-display`；慢网下先看到文字而不是空白，字体换上时不明显跳版。
 - [ ] `prefers-reduced-motion` 生效；一屏强动效 ≤ 2 个；没有自动播放声音。
 - [ ] 页面加载 / 切换在目标设备上流畅（无长任务卡顿）。
 
 **素材与合规**
 
 - [ ] 用到的素材来自 xiaxia-motion-library 或官方正规渠道；没有用来路不明的代码 / 图片 / 字体。
-- [ ] 记录了素材来源、期号/组件 id、许可；需要署名的已署名；保留了 `LICENSE.txt`。
+- [ ] 记录了素材来源、期号/组件 id、许可；需要署名的已署名；保留了 `LICENSE.txt`，以及包内 `vendor/` 第三方库（React / Three.js / anime.js / PixelFX 等）各自的许可文件。
 - [ ] 没有直接把夏夏第 20 期的 CC BY-SA 照片放进闭源产品；字体许可已核对。
 - [ ] 只复制了需要的 `effect.js` 等文件；断网可用；控制台无报错。

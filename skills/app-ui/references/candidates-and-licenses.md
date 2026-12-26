@@ -7,13 +7,18 @@
 | 内容 | 许可 | 义务 / 注意 |
 | :--- | :--- | :--- |
 | 原创代码（几乎所有组件） | **MIT** | 可改、可商用、可再发布；再分发保留版权与许可文本（包内 `LICENSE.txt`） |
-| 第 20 期 6 个包的建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`） | **CC BY-SA 3.0 / 4.0** | 要署名原作者；**衍生作品必须按相同协议共享** → 闭源商业产品尽量换图不用 |
+| 第 20 期 6 个包的建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`） | **CC BY-SA 3.0 / 4.0** | 要署名原作者；**衍生作品必须按相同协议共享** → 闭源商业产品尽量换图不用。照片以 **WebP data URL 内嵌在 `media.js`**，换图改对应键的 base64 值并同步 README 署名 |
+| 第 20 期另外 6 个包的配图（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）；第 23 期 29 张纹理 | 栏目自制（AI 配图 / 程序生成） | 随原创代码 MIT 一起用；23 期纹理是程序生成的抽象图，包里明确"零第三方版权照片" |
 | `Outfit` 字体（第 23 期 6 个包、第 25 期 8 个包） | **SIL OFL 1.1** | 可随产品嵌入；保留 `Outfit-OFL.txt`；不要单独卖字体 |
-| PixelFX（第 24 期像素特效） | **MIT** | 保留包内 `vendor/` 署名与许可 |
-| React / ReactDOM（第 1~11 期等旧包） | **MIT** | 保留许可文本 |
-| 音效 | 浏览器 Web Audio 现场合成 | 不含商用背景配乐；合成思路可参考，别把别人的旋律当自有 |
+| PixelFX（第 24 期像素特效） | **MIT** | 保留 `vendor/pixelfx-LICENSE.txt` 与 `vendor/pixelfx-NOTICE.md` |
+| React / ReactDOM / scheduler（第 1、3~8、11、14 期旧包） | **MIT** | 保留 `vendor/react-LICENSE.txt` 等许可文本 |
+| Three.js r180（第 2、12、13、14 期，20 期 7 包、21 期 9 包） | **MIT** | 保留 `vendor/three-LICENSE.txt` |
+| anime.js / tween.js / TSL / dancing-notes（第 14 期部分包） | **MIT** | 保留各自 `vendor/*-LICENSE.txt` |
+| 音效 | 浏览器 Web Audio 现场合成 | 不含商用背景配乐；合成思路可参考，别把别人的旋律当自有。24 期配乐与配音是代码生成 / 离线 AI 音色，零外部版权依赖 |
 
-**一句话**：夏夏原创部分放心用，保留 `LICENSE.txt`；**第 20 期那 6 个包的建筑照片别直接放进闭源产品**；字体保留 OFL 文件。
+**一句话**：夏夏原创部分放心用，保留 `LICENSE.txt`；**第 20 期那 6 个包的建筑照片别直接放进闭源产品**；字体保留 OFL 文件；包内 `vendor/` 的第三方库都是 MIT，把它们的许可文件一起带走。
+
+**别误会 25 期**：那 8 个离线包**本身零依赖**（纯 Canvas 2D + Web Audio），GSAP / Motion / Lenis / Rive / Spline / Lottie 等只出现在原片里。只有你照着示范自己去装这些库，才要按各自许可核一遍（GSAP 在付费 / 内购产品里要商业授权）。
 
 ## 二、其他候选库（⚠️ 未随本仓库附带，用前自己去官方获取并核对许可）
 

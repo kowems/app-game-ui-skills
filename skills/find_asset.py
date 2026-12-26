@@ -6,6 +6,9 @@
   2. 环境变量 XIAXIA_LIB
   3. 本仓库根目录下的 xiaxia-motion-library/（skills/ 的上一级）
   4. 当前目录下的 xiaxia-motion-library/
+1、2 是你明确指定的路径：里面没有 catalog.json 就直接报错，不会静默改用 3、4。
+
+退出码：0 有结果；1 没找到；2 路径 / 期号等参数有问题。
 
 还没克隆的话，在仓库根目录执行：
   git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library
@@ -31,20 +34,25 @@ LIB_NAME = "xiaxia-motion-library"
 CLONE_URL = "https://github.com/xiaxia-motion/xiaxia-motion-library"
 
 
-def resolve_lib_dir(explicit: str | None = None) -> str | None:
-    """找到含 catalog.json 的 xiaxia-motion-library 目录。"""
-    candidates: list[str] = []
-    if explicit:
-        candidates.append(explicit)
-    env = os.environ.get("XIAXIA_LIB")
-    if env:
-        candidates.append(env)
-    candidates.append(os.path.join(REPO_DIR, LIB_NAME))
-    candidates.append(os.path.join(os.getcwd(), LIB_NAME))
-    for path in candidates:
+def resolve_lib_dir(explicit: str | None = None) -> tuple[str | None, str | None]:
+    """找到含 catalog.json 的 xiaxia-motion-library 目录。
+
+    返回 (目录, 错误说明)。用户明确指定的路径（--lib 或 XIAXIA_LIB）无效时**直接报错**，
+    不静默改用别的库——否则你以为搜的是自己指的库，其实搜的是另一份。
+    """
+    named = explicit or os.environ.get("XIAXIA_LIB")
+    if named:
+        if os.path.isfile(os.path.join(named, "catalog.json")):
+            return os.path.abspath(named), None
+        src = "--lib" if explicit else "环境变量 XIAXIA_LIB"
+        return None, (
+            f"{src} 指向的目录里没有 catalog.json：{named}\n"
+            f"请检查路径（要指到 {LIB_NAME} 目录本身），或去掉 {src} 用默认位置。"
+        )
+    for path in (os.path.join(REPO_DIR, LIB_NAME), os.path.join(os.getcwd(), LIB_NAME)):
         if os.path.isfile(os.path.join(path, "catalog.json")):
-            return os.path.abspath(path)
-    return None
+            return os.path.abspath(path), None
+    return None, None
 
 
 def load_catalog(lib_dir: str) -> list[dict]:
@@ -72,13 +80,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--lib", help="xiaxia-motion-library 目录（默认取仓库根目录或环境变量 XIAXIA_LIB）")
     args = ap.parse_args(argv)
 
-    lib_dir = resolve_lib_dir(args.lib)
+    lib_dir, lib_err = resolve_lib_dir(args.lib)
     if not lib_dir:
         print(
-            f"找不到 {LIB_NAME}（目录里要有 catalog.json）。\n"
-            f"请先克隆夏夏动效库：\n"
-            f"  git clone --depth 1 {CLONE_URL} {os.path.join(REPO_DIR, LIB_NAME)}\n"
-            f"或者用 --lib <路径> / 环境变量 XIAXIA_LIB 指向已有目录。",
+            lib_err
+            or (
+                f"找不到 {LIB_NAME}（目录里要有 catalog.json）。\n"
+                f"请先克隆夏夏动效库：\n"
+                f"  git clone --depth 1 {CLONE_URL} {os.path.join(REPO_DIR, LIB_NAME)}\n"
+                f"或者用 --lib <路径> / 环境变量 XIAXIA_LIB 指向已有目录。"
+            ),
             file=sys.stderr,
         )
         return 2
@@ -101,8 +112,16 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{n:02d} | {len(xs):2d} 组（可交互 {inter:2d}） | {note_title(lib_dir, n)}")
         return 0
 
+    notes_present = sorted({x["note"] for x in items})
+    if args.note is not None and args.note not in notes_present:
+        print(
+            f"没有第 {args.note} 期；本库期号是 {notes_present[0]}~{notes_present[-1]}（用 --notes 看总览）。",
+            file=sys.stderr,
+        )
+        return 2
+
     selected = items
-    if args.note:
+    if args.note is not None:
         selected = [x for x in selected if x["note"] == args.note]
     if args.interactive:
         selected = [x for x in selected if x.get("interaction")]
@@ -136,13 +155,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.limit and total > args.limit:
         selected = selected[: args.limit]
 
+    if not selected:
+        # 文本和 JSON 两种模式都用退出码 1 表示"没找到"，方便脚本判断
+        print("[]" if args.json else "没找到。可以放宽关键词，或先用 --notes 看 37 期总览。")
+        return 1
+
     if args.json:
         print(json.dumps(selected, ensure_ascii=False, indent=2))
         return 0
-
-    if not selected:
-        print("没找到。可以放宽关键词，或先用 --notes 看 37 期总览。")
-        return 1
 
     for x in selected:
         flag = "可交互" if x.get("interaction") else "仅演示"

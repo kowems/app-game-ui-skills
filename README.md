@@ -16,6 +16,7 @@
 | `skills/app-ui/SKILL.md` | APP UI 工作流程 6 步：看项目 → 定视觉方向 → 挑控件 / 素材（夏夏 → 候选库 → 自己写）→ 排版与反馈规则 → 许可 → 自检交付 |
 | `skills/app-ui/references/xiaxia-controls.md` | 夏夏库控件总表、API 速查、每期款名、接入模板 |
 | `skills/app-ui/references/layout-and-feedback.md` | 触控 / 安全区 / 对比度 / 状态 / 反馈组件选型 / 设置页排版 / 动效 / 无障碍规则与检查清单 |
+| `skills/app-ui/references/forms.md` | 13 种表单控件选型 + 一句提示词（浮动标签、验证码方格、拖拽上传、日期范围、滑块、自动补全、级联、标签输入、密码框、下拉、校验报错、帮助文字） |
 | `skills/app-ui/references/candidates-and-licenses.md` | 按场景选库（UI 组件、复古 CSS、图标、插画、字体…）+ 许可速查和避坑 |
 | `skills/game-ui/SKILL.md` | 游戏 UI 工作流程 7 步：看项目 → 屏幕栈与 HUD → 定风格 → 选控件 / 素材（夏夏 → 候选库 → 自己写）→ 游戏 UI 硬规则 → 许可 → 验收 |
 | `skills/game-ui/references/asset-map.md` | 夏夏库按游戏用途的素材映射 + API 速查 + 按游戏元素选候选库（UI、图标、3D、音频、字体）与许可表 |
@@ -66,7 +67,9 @@ python3 skills/find_asset.py --limit 0 导航       # 不截断，显示全部
 python3 skills/find_asset.py --lib /path/to/xiaxia-motion-library 导航   # 指定素材库位置
 ```
 
-素材库位置按这个顺序找：`--lib` 参数 → 环境变量 `XIAXIA_LIB` → 本仓库根目录的 `xiaxia-motion-library/` → 当前目录的 `xiaxia-motion-library/`。装到全局后也可以用 `python3 ~/.claude/skills/app-ui/../find_asset.py 导航`。
+素材库位置按这个顺序找：`--lib` 参数 → 环境变量 `XIAXIA_LIB` → 本仓库根目录的 `xiaxia-motion-library/` → 当前目录的 `xiaxia-motion-library/`。**你用 `--lib` 或 `XIAXIA_LIB` 明确指的路径里没有 `catalog.json` 时会直接报错**，不会静默改用别的库。装到全局后也可以用 `python3 ~/.claude/skills/app-ui/../find_asset.py 导航`。
+
+退出码：`0` 有结果、`1` 没找到（`--json` 时输出 `[]`）、`2` 参数有问题（路径不对、期号不存在等），方便脚本判断。
 
 ## 可选搭配
 

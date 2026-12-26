@@ -7,13 +7,18 @@
 | 内容 | 许可 | 义务 / 注意 |
 | :--- | :--- | :--- |
 | 原创代码（几乎所有组件） | **MIT** | 可改、可商用、可再发布；再分发保留版权和许可文本（包内 `LICENSE.txt`） |
-| 第 20 期 6 个包的建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`） | **CC BY-SA 3.0 / 4.0** | 要署名 + **衍生作品同协议共享** → 闭源商业游戏尽量换图不用 |
+| 第 20 期 6 个包的建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`） | **CC BY-SA 3.0 / 4.0** | 要署名 + **衍生作品同协议共享** → 闭源商业游戏尽量换图不用。照片以 **WebP data URL 内嵌在 `media.js`**，换图改对应键的 base64 值并同步 README 署名 |
+| 第 20 期另外 6 个包的配图（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）；第 23 期 29 张纹理；第 24 期贴图 / 配乐 / 配音 | 栏目自制（AI 配图 / 程序生成 / 离线 AI 音色） | 随原创代码 MIT 一起用；23 期包里明确"零第三方版权照片"，24 期音频零外部版权依赖 |
 | `Outfit` 字体（第 23 期 6 个包、第 25 期 8 个包） | **SIL OFL 1.1** | 随产品嵌入可以；保留 `Outfit-OFL.txt`；别单独卖字体 |
-| PixelFX（第 24 期像素特效） | **MIT** | 保留包内 `vendor/` 署名与许可 |
-| React / ReactDOM（第 1~11 期等旧包） | **MIT** | 保留许可文本 |
+| PixelFX（第 24 期像素特效） | **MIT** | 保留 `vendor/pixelfx-LICENSE.txt` 与 `vendor/pixelfx-NOTICE.md` |
+| React / ReactDOM / scheduler（第 1、3~8、11、14 期旧包） | **MIT** | 保留 `vendor/react-LICENSE.txt` 等许可文本 |
+| Three.js r180（第 2、12、13、14 期，20 期 7 包、21 期 9 包） | **MIT** | 保留 `vendor/three-LICENSE.txt` |
+| anime.js / tween.js / TSL / dancing-notes（第 14 期部分包） | **MIT** | 保留各自 `vendor/*-LICENSE.txt` |
 | 音效 | 浏览器 Web Audio 现场合成 | **不含商用背景配乐**；可参考合成思路，别把别人的旋律当自有 |
 
-**一句话**：夏夏原创部分放心用于游戏 UI，保留 `LICENSE.txt`；第 20 期的建筑照片别直接放进闭源游戏；字体保留 OFL 文件。
+**一句话**：夏夏原创部分放心用于游戏 UI，保留 `LICENSE.txt`；第 20 期的建筑照片别直接放进闭源游戏；字体保留 OFL 文件；包内 `vendor/` 第三方库都是 MIT，许可文件一起带走。在 Godot / Unity 里只重画外观时不需要这些库，但别把它们的代码顺手拷进工程。
+
+**别误会 25 期**：8 个离线包**本身零依赖**（纯 Canvas 2D + Web Audio），GSAP / Motion / Lenis / Rive / Spline 等只在原片里出现；自己照着去装这些库时才要核许可（GSAP 在付费 / 内购游戏里要商业授权）。
 
 ## 二、常见许可一眼看懂
 

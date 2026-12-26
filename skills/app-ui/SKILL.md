@@ -1,6 +1,6 @@
 ---
 name: app-ui
-description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序、后台页面）时使用：从素材库挑视觉风格和现成 UI 控件/动效（夏夏动效库 352 组；装了 design-md 时还有 84 套品牌设计规范），按触控尺寸、安全区、对比度、状态与反馈规则落地，并核对素材商用许可。用户说"做 APP 界面/页面/组件""帮我设计一个 App/H5""仿 XX 品牌风格""加底部导航、下拉刷新、点赞、滑块、开关、进度条、加载动画、设置页、悬停子菜单""界面不好看/不好用/重新设计"时都应使用。不用于游戏界面（用 game-ui）。
+description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序、后台页面）时使用：按场景从候选素材库挑视觉风格和现成 UI 控件/动效（组件库、复古系统 CSS、图标、插画、字体等；装了 design-md 时还有 84 套品牌设计规范），按触控尺寸、安全区、对比度、状态与反馈规则落地，并核对素材商用许可。用户说"做 APP 界面/页面/组件""帮我设计一个 App/H5""仿 XX 品牌风格""加底部导航、下拉刷新、点赞、滑块、开关、进度条、加载动画、设置页、悬停子菜单""做表单/注册登录页/输入框/验证码/文件上传/日期选择""界面不好看/不好用/重新设计"时都应使用。不用于游戏界面（用 game-ui）。
 ---
 
 # APP UI：用素材库做 APP 界面
@@ -8,7 +8,7 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
 本 skill 配套用 [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library)（夏夏动效库：37 期 352 组网页动效 / UI 控件，MIT）。它在哪：
 
 - 默认在本仓库根目录的 `xiaxia-motion-library/`（还没拉素材库？在仓库根目录执行 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`）；也可以用环境变量 `XIAXIA_LIB` 或检索脚本的 `--lib` 指到别处。
-- 其他候选库（Magic UI、Cult UI、Kenney…）**没有随本仓库附带**，只在 [`references/candidates-and-licenses.md`](references/candidates-and-licenses.md) 里记了许可速查；要用自己去官方仓库 / 官网获取并核对许可，别把来路不明的代码或素材直接写进项目。
+- 其他候选库（Magic UI、Cult UI、Kenney…）**没有随本仓库附带**：第 3 步有「按场景选库」表，[`references/candidates-and-licenses.md`](references/candidates-and-licenses.md) 有完整名单和许可速查；要用自己去官方仓库 / 官网获取并核对许可，别把来路不明的代码或素材直接写进项目。
 
 ## 什么时候用
 
@@ -33,7 +33,7 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
   - 更细的 12 种风格在第 11 期（包豪斯 / 新粗野 / 黏土 / 赛博 / 杂志 / 玻璃拟态 / 黑白极简 / 新拟物 / 像素 / 手绘涂鸦 / 瑞士平面 / Y2K）。
 - 定下方向后先写清 token（可直接写成 CSS 变量）：
   - 中性色（背景 / 卡片 / 分隔线 / 主次文字）、主色、成功 / 警告 / 危险色；
-  - 字体最多 2 族（中文 1 + 西文数字 1），字号阶梯 ≤ 5 档，正文行高 1.4~1.6；
+  - 字体最多 2 族（中文 1 + 西文数字 1），字号阶梯 ≤ 5 档，正文行高 1.4~1.6；**中文字体整包动辄几 MB**：优先系统字体栈，自带字体要子集化 / 按需加载并写 `font-display: swap`（详见 layout-and-feedback.md 第 3 节）；
   - 间距用 4 或 8 的倍数；圆角、阴影 / 描边各 2~3 档；
   - 动效：微交互 120~200ms，页面转场 250~350ms。
 - 一套界面里不混两种风格（比如一边新拟物一边新粗野）。
@@ -44,7 +44,8 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
 
 - 搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（按 README 装到全局后就是 `python3 ~/.claude/skills/app-ui/../find_asset.py <关键词>`；还支持 `--note 37`、`--notes` 看 37 期总览、`--interactive`）。完整清单和 API 见 [`references/xiaxia-controls.md`](references/xiaxia-controls.md)。
 - 常用控件：底部导航（第 37 期 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞（35 `XiaxiaLikes.*`）、旋钮（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）；整套控件模板在 16~21 期。
-- 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 把该组 `effect.js`（需要时再加 `sound.js`、`style.css`、`vendor/`）复制进项目 → 照包内 `README.md` 示例 `mount(canvas, 选项)`；卸载调 `destroy()`；再分发保留 `LICENSE.txt`。
+- 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 把该组 `effect.js`（需要时再加 `sound.js`、`style.css`、`vendor/`）复制进项目 → **接口分期号，别一律当 `mount` 用**：33~37 期照包内 `README.md` 用 `mount(canvas, 选项)`、卸载 `destroy()`；30/31 期是全局 `drawLoading/drawClock(canvas, position, options)`；32 期是 Web Components；16~21 期是播放器包（`window.singleEffect.seek(秒)/play()/pause()`，20 期另有 `NeoEffect.draw(ctx, 原片秒数)`）；26~29 期整包 iframe 嵌入或照 README 改 `viewer.js`。再分发保留 `LICENSE.txt` 和 `vendor/` 里第三方库的许可。
+- zip 内部布局：1~28 期解压后文件在根目录，29~37 期在同名子目录（如 `37-nav-bookmark/effect.js`）；想一次拿全某期用整期包 `32-afterglow`、`33-sliders`、`34-knobs`、`35-likes`、`36-pull-refresh`、`37-bottom-nav`（不在 catalog 里）。
 - 夏夏是纯网页组件（Canvas 2D / Web Components）：H5、WebView、小程序 web-view、桌面网页可直接用；原生 App（Swift / Kotlin）只当视觉参考或自己重画。
 - **节制**：一屏最多 1~2 个强动效，别整页堆；动了要能用键盘和触屏操作；尊重 `prefers-reduced-motion`；装饰动效不能妨碍读信息。
 
@@ -73,6 +74,7 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
 - **触控**：可点区域 ≥ 44×44pt（iOS）/ 48×48dp（Android），相邻目标间距 ≥ 8px；不要只有悬停才出现信息。
 - **可读**：移动端正文 ≥ 15~16px；正文对比度 ≥ 4.5:1，大字和图形 ≥ 3:1；状态不能只靠颜色（加图标 / 文字 / 形状）。
 - **状态齐全**：默认 / 悬停 / 聚焦 / 按下 / 禁用 + 加载 / 空 / 出错 / 成功；键盘焦点框必须看得见。
+- **表单控件先选型**：别什么内容都塞进一个输入框——选项不到 5 个用单选框、5 个以上用下拉、要搜用自动补全；近期日期用日历范围、出生日期用年月日下拉；大概范围用滑块、精确数值用输入框或滑块旁配输入框；省市区这类有上下级的用级联；要填好几个值用标签输入。标签不能只靠 placeholder；限制（格式 / 大小 / 位数）提前写进帮助文字；校验等失焦再报，错误写在框下并说清怎么改；验证码要支持一次性粘贴和短信自动填入。13 种常见控件的名字、一句提示词和避坑见 [`references/forms.md`](references/forms.md)。
 - **桌面悬停子菜单**：鼠标斜着移向子菜单时别被沿途菜单项抢走——用「预测锥」（安全三角）：子菜单打开时用鼠标位置和子菜单近侧两角画三角形，锥内保持当前子菜单、出锥立即切换、锥内停住 300ms 再切换；只对鼠标生效，键盘和触控不变。写法见 [`references/layout-and-feedback.md`](references/layout-and-feedback.md) 第 2 节。
 - **反馈组件选型**（打扰从轻到重）：tooltip → toast → alert → popconfirm → modal；长表单或要边看边改用 drawer；破坏性按钮写清动作（"删除订单"）；能撤销就用带"撤销"的 toast，不弹二次确认；填表弹窗点蒙层不要关。
 - **文案**：动词 + 对象；出错说清怎么改；别用"确定 / 取消"当按钮名。
@@ -86,6 +88,9 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
 - 夏夏原创代码 **MIT**：可改可商用；再分发保留版权和许可文本。
 - ⚠️ 第 20 期 6 个包的**建筑照片是 CC BY-SA**（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`）：要署名且衍生作品同协议共享 → 闭源商业产品尽量换图，别用这几张。
 - 第 23、25 期的包附 `Outfit` 字体（OFL 1.1）；第 24 期 PixelFX 为 MIT。
+- 包内 `vendor/` 的第三方库**各自 MIT，许可文件要一起带走**：React / ReactDOM / scheduler（1、3~8、11、14 期）、Three.js r180（2、12、13、14 期，20 期 7 包、21 期 9 包）、anime.js / tween.js / TSL / dancing-notes（14 期部分包）。
+- 那 6 张照片**不是独立图片文件，而是 WebP data URL 内嵌在 `media.js`**：换图改对应键的 base64 值并同步 README 署名；20 期另外 6 个包（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）是自制 AI 配图，可随原创代码用。
+- **25 期离线包本身零依赖**（纯 Canvas 2D + Web Audio）：GSAP / Motion / Lenis / Rive / Spline 只在原片里出现；只有你照着示范自己去装这些库，才要核各自许可。
 - 其他候选库（未随本仓库附带）：MIT + Commons Clause 不能单卖或再分发组件本身；GSAP 终端用户要付费时需买商业授权；Animate.css 已不是 MIT（Hippocratic 2.1）；Hover.css 商用要买授权；Font Awesome Free 图标 CC BY 4.0 要署名；Remix Icon 不能单卖图标包；字体逐个看授权。
 - 拿不准：先别用，或明确告诉用户风险。
 
@@ -106,4 +111,5 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
 
 - [`references/xiaxia-controls.md`](references/xiaxia-controls.md)：夏夏库控件总表、API 速查、每期款名、接入模板。
 - [`references/layout-and-feedback.md`](references/layout-and-feedback.md)：APP 版式 / 触控 / 对比度 / 状态 / 反馈 / 动效 / 无障碍规则与自检清单。
+- [`references/forms.md`](references/forms.md)：表单控件选型与一句提示词（浮动标签、验证码方格、拖拽上传、日期范围、滑块、自动补全、级联、标签输入、密码框、下拉、校验报错、帮助文字）。
 - [`references/candidates-and-licenses.md`](references/candidates-and-licenses.md)：按场景选库（APP 方向）+ 夏夏库与候选库的许可速查和避坑。

@@ -6,7 +6,8 @@
 
 路径：`xiaxia-motion-library/`（本仓库根目录；没克隆就先在仓库根目录跑 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`）
 搜索：`python3 skills/find_asset.py <关键词>`（在本仓库根目录跑；装到全局后可用 `python3 ~/.claude/skills/game-ui/../find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`、`--json`）。
-数据：`catalog.json`（352 条：`note`、`id`、`name`、`interaction`、`zip`、`notePage`、`tools`、`implementation`、`onlineSource`）；说明：`notes/note-XX.md`；离线包：`zips/<id>.zip`；源码：`source/<id>.js`。
+数据：`catalog.json`（352 条：`note`、`id`、`name`、`interaction`、`hasInteractiveSubpage`、`zip`、`sourceFile`、`notePage`、`tools`、`implementation`、`onlineSource`、`liveUrl`、`durationSeconds`）；说明：`notes/note-XX.md`；离线包：`zips/<id>.zip`；源码：`source/<id>.js`。
+整期打包 zip（一次拿全该期，不在 catalog 里）：`32-afterglow`、`33-sliders`、`34-knobs`、`35-likes`、`36-pull-refresh`、`37-bottom-nav`。zip 内部布局：1~28 期文件在根目录，29~37 期在同名子目录（如 `37-nav-bookmark/effect.js`），32 期在 `32-glow-*/`。
 
 ### 用途 → 期号
 
@@ -22,8 +23,8 @@
 | 摇杆 / 旋钮 / 档位 | 34 旋钮（10 种）、21 `21-diffuse-dial`、04 旋转拨盘 / 磁吸任务、07 滑杆 | 10+ | 34 期 `XiaxiaKnobs.<key>.mount`，`value` 0~1 |
 | 移动端标签栏 / 底部导航 | 37 底部导航（10 种）、18 `18-mono-tabs`、16 `16-geo-pager`、20 `20-brut-tabs` | 10+ | 37 期 `XiaxiaNav.<key>.mount` |
 | 排行榜下拉刷新 / 列表 | 36 下拉刷新（10 种）、16 `16-geo-list`、18 `18-mono-results`、19 `19-neumorph-results` | 10+ | 36 期 `XiaxiaPull.<key>.mount`，`onRefresh` 可返回 Promise |
-| 点赞 / 收藏 / 连击计数 | 35 点赞（10 种）、21 `21-diffuse-like`、15 `15-favorite` / `15-star-rating`、32 `ag-heart` | 10+ | 35 期 `XiaxiaLikes.<key>.mount`；适合"好评/点赞/连击"类交互 |
-| 卡片 / 背包格 / 选卡 / 抽卡 | 23 卡片（6 种）、03/06 卡片交互动效、17 `17-ice-card`、20 `20-brut-deal` | 6+ | 23 期含 3D 悬停卡、堆叠换卡、定价卡 |
+| 点赞 / 收藏 / 连击计数 | 35 点赞（10 种）、`21-diffuse-like`、32 `ag-heart`；`15-favorite` / `15-star-rating` 只作演示参考（不可操作） | 10+ | 35 期 `XiaxiaLikes.<key>.mount`；适合"好评/点赞/连击"类交互 |
+| 卡片 / 背包格 / 选卡 / 抽卡 | 23 卡片 6 种（`23-card-swap` 堆叠换卡、`23-card-arc` 弧形焦点、`23-card-tech` 悬停卡…，都可交互）、`03-rm17-02` 叠卡换位、`06-rm01-01` 环形散开；`20-brut-deal` 发牌只作演示参考 | 6+ | 17 期没有卡片包；23 期另有环形滑廊、聚光轮播、定价卡 |
 | 虚拟键盘 / 输入 | 22 键盘（5 种）、32 `ag-input`、17 `17-ice-search`、18 `18-mono-search` | 5+ | 22 期支持点击键帽和电脑实体键盘 |
 | 像素 / 街机风 | 24 像素打斗引擎（含 16-bit 街机 HUD）、26 `pixel`、27 `lego`、35 `pixel`、30 `flip`/`blocks`、33 `blocks`、34 `gear` | — | 24 期是纯代码实时像素渲染引擎（384×288，60fps），可参考 HUD 与像素渲染 |
 | 复古 / 怀旧风 | 15 复古橡皮管（13 组）、22 打字机键盘、31 辉光管 / 点阵 / 翻转沙漏、28 复古分贝针表 | 13+ | 15 期有戏票、验票章、星级评分、下拉刷新等 |
@@ -63,9 +64,11 @@
 **B. 整包接入（没有统一 mount 接口）**
 
 - 26 开关、27 进度条、28 音量、29 按钮：每包 `effect.js` + `viewer.js` + `sound.js` + `index.html`；`effect.js` 导出绘制函数（如 26 期 `window.SwitchEffect`、29 期 `window.drawButton`），交互在 `viewer.js`。二选一：整包 iframe 嵌入，或复制整包照 README 改 `viewer.js`。
-- 16~21 期整期模板：每包有 `effect.js`、`viewer.js` / `controls.js`、`index.html`（17~19 带交互入口，21 带 `three.js`）；二选一：iframe 嵌入，或复制 `effect.js` 照 `controls.js` 接自己的输入。
-- 22 键盘、23 卡片：整包页面 + `effect.js`，同上。
-- 10、11、15 期：教学 / 风格参考包（`player.js` 播放时间线），适合当视觉参考或 iframe 嵌入；交互实现可参考包内源码。
+- **16~19 期**：每包 `effect.js` + `player.js` + `settings.js` + `index.html`，交互入口在 **`interactive/index.html` + `interactive/controls.js`**；用 `window.singleEffect.seek(秒)` / `play()` / `pause()` 接进度。二选一：iframe 嵌入，或复制 `effect.js` 照 `interactive/controls.js` 接自己的输入。
+- **20 期**：**没有 `interactive/` 目录**，37 组里 13 组可直接在 `index.html` + `player.js` 里操作；7 组带 `vendor/three.js`，12 组带 `media.js`（图片以 WebP data URL 内嵌）。播放器接口 `NeoEffect.ready()` → `NeoEffect.draw(ctx, 原片秒数)`，也可用 `window.singleEffect`。
+- **21 期**：`controls.js` + `viewer.js` + `vendor/three.js` 都在包的**顶层**（不在子目录），9 组都可交互。
+- 22 键盘、23 卡片、25 工具示范：`effect.js` + `settings.js` + `sound.js` + `viewer.js`，同上。**25 期离线包本身零依赖**（GSAP / Motion / Lenis / Rive / Spline 等只出现在原片里）；只有你照着示范自己去装这些库，才要核各自许可。
+- 10~20 期播放器包：`player.js` + `settings.js`（15 期另有 `atlas.js`）播放时间线，适合当视觉参考或 iframe 嵌入；交互实现可参考包内源码。15 期 13 组都是演示片（`interaction=false`），别当可点控件推荐。
 - 24 期：完整像素引擎源码，可整包研究 / iframe 嵌入；不要直接把它的像素素材当通用素材复用（它是独立完整作品）。
 
 **接入模板（网页 / Canvas 游戏里）**
@@ -88,10 +91,11 @@ const s = XiaxiaSliders.wave.mount(canvas, {
 
 ### 接入注意
 
-- 保留包内 `LICENSE.txt`；声音由 Web Audio 合成（默认关闭），**不含商用配乐**。
-- 第 20 期 6 个包含 CC BY-SA 建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`）；闭源游戏别直接用这几张图。
+- 保留包内 `LICENSE.txt`；声音由 Web Audio 合成（默认关闭），**不含商用配乐**（24 期配乐 / 配音也是代码生成与离线 AI 音色，零外部版权依赖）。
+- 第 20 期 6 个包含 CC BY-SA 建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`）；闭源游戏别直接用这几张图。**照片不是独立图片文件，而是 WebP data URL 内嵌在 `media.js`**：换图要改 `media.js` 里对应键的 `data:image/webp;base64` 值，并同步更新包内 README 的署名。20 期另外 6 个带 `media.js` 的包（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）是栏目自制 AI 配图，可随原创代码用。
+- **包内 `vendor/` 第三方库各自 MIT，许可文件要一起带走**：React / ReactDOM / scheduler（1、3~8、11、14 期等旧包）、Three.js r180（2、12、13、14、20、21 期部分包）、anime.js / tween.js / dancing-notes / tsl（14 期部分包）、PixelFX（24 期，另附 `pixelfx-NOTICE.md`）。搬进 Godot / Unity 只重画外观时不需要这些库，但别把它们的代码顺手拷进工程。
 - 第 23 / 25 期含 `Outfit-Bold.ttf`（OFL 1.1，附 `Outfit-OFL.txt`），保留许可文件。
-- 旧包（1~25 期为主）不一定响应 `prefers-reduced-motion`，要自己加"减弱动态效果"开关。
+- **减少动态效果**：全库都读系统 `prefers-reduced-motion`（播放器包在 reduce 时默认从暂停开始，交互组件减弱或关掉动画）；但"跟随系统"不等于产品有开关，游戏设置里仍要给用户一个"减弱动态效果"选项，并自己检查装饰动效。
 
 ## 二、其他候选库（⚠️ 未随本仓库附带；用前自己去官方获取并核对许可）
 

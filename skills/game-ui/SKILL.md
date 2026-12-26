@@ -8,7 +8,7 @@ description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商
 本 skill 配套用 [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library)（夏夏动效库：352 组网页动效 / UI 控件，MIT）。它在哪：
 
 - 默认在本仓库根目录的 `xiaxia-motion-library/`（还没拉素材库？在仓库根目录执行 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`）；也可以用环境变量 `XIAXIA_LIB` 或检索脚本的 `--lib` 指到别处。
-- 游戏美术 / 音频 / 字体等候选库（Kenney、Ninja Adventure、LPC、game-icons、Sonniss…）**没有随本仓库附带**，只在 [`references/asset-map.md`](references/asset-map.md) 和 [`references/licenses.md`](references/licenses.md) 里记了许可速查；要用自己去官方渠道获取并核对许可，别把来路不明的素材直接写进项目。
+- 游戏美术 / 音频 / 字体等候选库（Kenney、Ninja Adventure、LPC、game-icons、Sonniss…）**没有随本仓库附带**：第 4 步有「按游戏界面元素选库」表，[`references/asset-map.md`](references/asset-map.md) 和 [`references/licenses.md`](references/licenses.md) 有完整名单和许可速查；要用自己去官方渠道获取并核对许可，别把来路不明的素材直接写进项目。
 
 ## 什么时候用
 
@@ -51,8 +51,10 @@ description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商
 ### 4. 选控件 / 素材
 
 - 先搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（按 README 装到全局后就是 `python3 ~/.claude/skills/game-ui/../find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`）。游戏常用映射和每个组件 API 见 [`references/asset-map.md`](references/asset-map.md)。
-- 现成可直接接的：底部导航（37 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞（35 `XiaxiaLikes.*`）、旋钮（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）；整套模板在 16~21 期。
-- 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 复制 `effect.js`（需要时加 `sound.js`、`style.css`、`vendor/`）→ 照包内 `README.md` 调 `mount(canvas, 选项)`；卸载 `destroy()`；保留 `LICENSE.txt`。
+- **血条 / 经验条 / 蓄力条 / 读条 → 27 期进度条（10 种材质：`liquid`、`fuse`、`magma`、`cyber`…）或 32 期 `ag-progress`**；加载 / 过场 → 30 期；倒计时 / 计时 → 31 期。
+- 现成可直接接的：底部导航（37 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞 / 连击（35 `XiaxiaLikes.*`）、旋钮 / 档位（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）；整套模板在 16~21 期。
+- 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 复制 `effect.js`（需要时加 `sound.js`、`style.css`、`vendor/`）→ **接口分期号**：33~37 期照包内 `README.md` 调 `mount(canvas, 选项)`、卸载 `destroy()`；30/31 期是全局 `drawLoading/drawClock(canvas, position, options)`；32 期是 Web Components；26~29 期整包 iframe 或改 `viewer.js`；16~21 期是播放器包（`window.singleEffect.seek(秒)/play()/pause()`，20 期另有 `NeoEffect.draw`）。保留 `LICENSE.txt` 和 `vendor/` 第三方库许可。
+- zip 内部布局：1~28 期文件在根目录，29~37 期在同名子目录（如 `37-nav-bookmark/effect.js`）；整期包 `32-afterglow`、`33-sliders`、`34-knobs`、`35-likes`、`36-pull-refresh`、`37-bottom-nav` 不在 catalog 里，想一次拿全某期用它们。
 - **夏夏没有合适的 → 按游戏界面元素找候选库**（**未随本仓库附带**，用前自己去官方仓库 / 官网获取并核对许可；完整名单和许可见 [`references/asset-map.md`](references/asset-map.md) 第二节、[`references/licenses.md`](references/licenses.md)）：
 
 | 要做的界面元素 / 素材 | 候选库（许可） |
@@ -87,6 +89,9 @@ description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商
 完整许可表见 [`references/licenses.md`](references/licenses.md)。要点：
 
 - 夏夏原创代码 **MIT**，可商用，保留版权和许可文本；第 20 期 6 个包的**建筑照片 CC BY-SA**（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`）要署名且衍生同协议共享 → 闭源游戏尽量别用；第 23/25 期 `Outfit` 字体 OFL 1.1；第 24 期 PixelFX MIT；**不含商用 BGM**（音效是 Web Audio 现场合成）。
+- 包内 `vendor/` 第三方库**各自 MIT，许可文件一起带走**：React / ReactDOM / scheduler（1、3~8、11、14 期）、Three.js r180（2、12、13、14 期，20 期 7 包、21 期 9 包）、anime.js / tween.js / TSL / dancing-notes（14 期部分包）、PixelFX（24 期）。在 Godot / Unity 里只重画外观时用不到这些库，但别把它们的代码顺手拷进工程。
+- 那 6 张照片**内嵌在 `media.js` 的 WebP data URL 里**（不是独立图片文件）：换图改对应键的 base64 值并同步 README 署名；20 期另外 6 个包（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）是自制 AI 配图，23 期纹理是程序生成，24 期贴图 / 配乐 / 配音是代码生成与离线 AI 音色，都可随原创代码用。
+- **25 期离线包本身零依赖**（纯 Canvas 2D + Web Audio）：GSAP / Motion / Lenis / Rive / Spline 只在原片里出现；自己照着去装这些库时才要核许可（GSAP 在付费 / 内购游戏里要商业授权）。
 - 其他候选库里：CC0 最省心（Kenney、Ninja Adventure、0x72、Tiddybub 自称、Sonniss 音效、Poly Haven 等）；CC BY 要署名（game-icons、Meta 的 Oculus Audio Pack、Incompetech）；**CC BY-SA 要同协议共享**（LPC、OpenMoji）；Freesound / OpenGameArt / Mixkit 逐个素材看；BBC 音效商用要买授权；PixelSRPG-Forge 来源不明别商用。
 - 拿不准：先别用，或明确告诉用户风险。
 
@@ -112,6 +117,6 @@ description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商
 
 ## 参考文件
 
-- [`references/asset-map.md`](references/asset-map.md)：夏夏库按游戏用途的素材映射 + API 速查 + 其他候选游戏素材表（含许可）。
+- [`references/asset-map.md`](references/asset-map.md)：夏夏库按游戏用途的素材映射 + API 速查 + 按游戏界面元素选库表 + 其他候选游戏素材表（2D / 3D / 音频 / 图标字体，含许可）。
 - [`references/hud-and-menus.md`](references/hud-and-menus.md)：HUD / 菜单 / 缩放 / 焦点 / 可读性 / 事件驱动 / 引擎速记 / 验收步骤。
 - [`references/licenses.md`](references/licenses.md)：游戏向素材许可速查、避坑、署名模板。

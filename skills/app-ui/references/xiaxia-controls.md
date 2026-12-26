@@ -2,8 +2,10 @@
 
 位置：默认在本仓库根目录的 `xiaxia-motion-library/`（没克隆就在仓库根目录跑 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`；也可用环境变量 `XIAXIA_LIB` 或 `--lib` 指到别处）。
 
-- `README.md`：37 期完整目录；`catalog.json`：352 条机器目录（字段 `note`、`id`、`name`、`interaction`、`zip`、`notePage`、`tools`、`implementation`、`onlineSource`、`liveUrl`）。
+- `README.md`：37 期完整目录；`catalog.json`：352 条机器目录（字段 `note`、`id`、`name`、`interaction`、`hasInteractiveSubpage`、`zip`、`sourceFile`、`notePage`、`tools`、`implementation`、`onlineSource`、`liveUrl`、`durationSeconds`）。
 - 笔记：`notes/note-01.md` ~ `note-37.md`；离线包：`zips/<id>.zip`（解压双击 `index.html` 可断网看）；单文件源码：`source/<id>.js`（如 `source/37-nav-bookmark.js`）。
+- **整期打包 zip**（一次拿全该期所有款，不在 catalog 里）：`32-afterglow`、`33-sliders`、`34-knobs`、`35-likes`、`36-pull-refresh`、`37-bottom-nav`。
+- **zip 内部布局**：1~28 期解压后文件在根目录；29~37 期解压后是同名子目录（如 `37-nav-bookmark/effect.js`），32 期是 `32-glow-*/effect.js`。复制前先看清路径。
 - 搜索：`python3 skills/find_asset.py <关键词>`（在本仓库根目录跑；装到 `~/.claude/skills/` 后可用 `python3 ~/.claude/skills/app-ui/../find_asset.py <关键词>`），常用参数 `--note 37`、`--notes`、`--interactive`、`--json`、`--limit 0`。
 
 ## 一、可以直接挂到自己页面上的（有统一接口，首选）
@@ -88,7 +90,14 @@
 | 20 | 新粗野主义 | 37（13 组可操作） | 教学片式画面；可操作的 13 组：`20-brut-button` 按钮、`chart` 柱图、`check` 勾选、`data` 数位滚动、`list` 结果列表、`notice` 票根提示、`progress` 进度、`radio` 单选、`search` 搜索、`select` 下拉、`slider` 滑杆、`switch` 开关、`tabs` 切换 |
 | 21 | 弥散光 | 9 | `21-diffuse-dial` 阻尼刻度、`charge` 蓄力发送、`player` 波形播放器、`pass` 全息通行证、`dock` 光标导航、`code` 验证码、`notices` 通知堆叠、`sync` 同步光环、`like` 心动反馈 |
 
-16~19 期每包同时带 `index.html`（演示）和交互入口（`interactive/index.html` 或共享页切换），交互逻辑在 `controls.js` / `viewer.js`；21 期另带 `three.js` 做金属侧边和光球。**没有统一 `mount` 接口**：可整包 iframe 嵌入，或复制 `effect.js` 后照 `controls.js` 接自己的事件。
+各期文件布局不一样，接之前先看清：
+
+- **16~19 期**：每包都带 `index.html`（演示）+ `interactive/index.html`（可操作入口），交互逻辑在 **`interactive/controls.js`**；另有 `player.js`（时间线播放，`window.singleEffect.seek(秒)` / `play()` / `pause()`）、`settings.js`。
+- **20 期**：没有 `interactive/` 目录；37 组里 13 组可操作，交互直接写在 `index.html` / `player.js` 里。7 组带 `vendor/three.js`，12 组带 `media.js`（图片以 WebP data URL 内嵌）。
+- **21 期**：顶层 `controls.js` + `viewer.js`，每包都带 `vendor/three.js`（做金属侧边和光球）。
+- **10~15 期**：`player.js` + `settings.js` 播时间线，当风格 / 教学参考。
+
+**都没有统一 `mount` 接口**：可整包 iframe 嵌入，或复制 `effect.js` 后照对应的 `controls.js` / `viewer.js` / `index.html` 接自己的事件（20 期这类播放器包按包内 README 用 `NeoEffect.ready()` → `NeoEffect.draw(ctx, 原片秒数)`，也可 `window.singleEffect.seek()/play()/pause()`）。
 
 ## 四、风格与视觉参考（没有现成交互接口，拿来学 / 当素材）
 
@@ -96,16 +105,17 @@
 - **第 11 期 12 种设计风格**（15 组）：包豪斯、新粗野、黏土、赛博朋克、杂志编辑、玻璃拟态、黑白极简、新拟物、像素、手绘涂鸦、瑞士平面、Y2K（主图微晃 + 作品墙）。
 - **第 15 期 复古橡皮管**（13 组）：收藏计数、音量推子、灯泡开关、放映机、下拉刷新、搜索键、验票章、星级评分、戏票回弹、打字机等。
 - **第 24 期 像素打斗**（1 组）：纯代码实时像素渲染引擎（384×288 缓冲、60fps、三舞台、七招式、16-bit 街机 HUD、PixelFX MIT 特效、离线 AI 配音）。
-- **第 25 期 8 款前端动效工具**（8 组）：Motion、Lenis、GSAP ScrollTrigger、Rive、Spline、Paper Shaders、NumberFlow、Sonner + Vaul 的交互示范；附中文 AI 速查提示词。
+- **第 25 期 8 款前端动效工具**（8 组）：Motion、Lenis、GSAP ScrollTrigger、Rive、Spline、Paper Shaders、NumberFlow、Sonner + Vaul 的交互示范；附中文 AI 速查提示词。**离线包本身零依赖**（纯 Canvas 2D + Web Audio，不含这些库）；只有照着示范自己去装 GSAP 等库时，才要按各自许可核一遍（GSAP 在付费 / 内购产品里要商业授权）。
 - **第 1~9 期**：卡片、番茄钟、健身打卡、标签展开、滑杆、消息通知、多光标等交互动效参考（01、03~08 可交互）。
 - **第 12~14 期**：粒子、蒲公英烟花、粒子变形、AI 编程工具展示动效参考。
 
 ## 五、接入注意事项
 
 - 每个包里的 `LICENSE.txt` 要保留；原代码 MIT。
-- 声音：`sound.js` 是浏览器 Web Audio 现场合成短音，默认静音；**不含商用背景配乐**。
+- **包内 `vendor/` 的第三方运行库各自 MIT，许可文件要一起保留**：React / ReactDOM / scheduler（第 1、3~8、11、14 期等旧包）；Three.js r180（第 2、12、13、14、20、21 期部分包，`vendor/three-LICENSE.txt`）；anime.js / tween.js / dancing-notes / tsl（第 14 期部分包）；PixelFX（第 24 期，另附 `pixelfx-NOTICE.md`）。
+- 声音：`sound.js` 是浏览器 Web Audio 现场合成短音，默认静音；**不含商用背景配乐**（24 期的配乐与配音也是代码生成 / 离线 AI 音色，零外部版权依赖）。
 - 字体：第 23、25 期包内 `Outfit-Bold.ttf` 是 OFL 1.1（附 `Outfit-OFL.txt`），不要删。
-- 第 20 期 6 个包带 CC BY-SA 建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`）；商用闭源产品尽量避开或替换图片。
-- `prefers-reduced-motion`：30/31/33~37 等较新组件支持减少动态效果设置；旧包若没有，要自己加开关。
+- 第 20 期 6 个包带 CC BY-SA 建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`）；商用闭源产品尽量避开或替换图片。**这些照片不是独立图片文件，而是以 WebP data URL 内嵌在 `media.js` 里**：换图要替换 `media.js` 中对应键的 `data:image/webp;base64` 值，并同步更新包内 README 的摄影署名。20 期另外 6 个带 `media.js` 的包（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）用的是栏目自制 AI 配图，可随原创代码一起用。
+- `prefers-reduced-motion`：**全库都读系统的减少动态效果偏好**——播放器包（10~21 期等）在 reduce 时默认从暂停开始，交互组件（22~37 期）会减弱或关掉动画，01/03~08 的交互入口也传 `reducedMotion`。但"跟随系统"不等于你的产品有开关：项目里仍要给用户一个"减弱动态效果"选项，并自己检查装饰动效。
 - 同一页放多个同期的滑块 / 旋钮 / 导航等没问题（各自 `mount` 不同 canvas）；`drawLoading` / `drawClock` 是全局函数且各自改名麻烦 → 放 iframe 隔离最稳。
 - 每个 zip 都带 `提示词.txt`：想改配色或交互，可以把解压目录 + 提示词一起给 AI 在已验证的源码上改。
