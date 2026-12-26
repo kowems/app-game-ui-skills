@@ -1,4 +1,6 @@
-# 夏夏动效库控件速查（xiaxia-motion-library）
+# 夏夏动效库控件速查（xiaxia-motion-library，可选来源）
+
+**这是可选补充，不是默认来源。** 先按场景去候选库找（[`candidates-and-licenses.md`](candidates-and-licenses.md) 第一节）；只有本地已克隆夏夏库、又确实需要它这类网页 Canvas 控件时才翻这份。
 
 位置：默认在本仓库根目录的 `xiaxia-motion-library/`（没克隆就在仓库根目录跑 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`；也可用环境变量 `XIAXIA_LIB` 或 `--lib` 指到别处）。
 

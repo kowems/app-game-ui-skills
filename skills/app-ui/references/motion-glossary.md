@@ -2,6 +2,8 @@
 
 来源：抖音视频《别再让 AI 加点高级动画了！16 种 UI 动效，让你说清想要的效果》（约 6 分 25 秒，飞书妙记 <https://www.feishu.cn/minutes/obcn2h317q9urln9n5p995jy>，2026-12-26 按字幕整理）。视频把最常被"加点高级动画"一句糊过去的效果逐个点名：英文名、中文名、做什么、用在哪，再配一句带参数的提示词，贴给 AI 就能做对。**先叫对名字、说清参数（时长 / 幅度 / 触发方式），再让 AI 写**——别再说"要高级一点"。
 
+> 每条末尾的「夏夏可参考」是**可选补充**：只有本地克隆了夏夏动效库才用得上，没克隆就跳过。默认先按场景去候选库找现成实现（Magic UI、Animata、Motion、AutoAnimate 等，见 [`candidates-and-licenses.md`](candidates-and-licenses.md) 第一节），都没有再自己写。
+
 ## 先记 3 条底线（视频里的三条通用原则）
 
 1. **时长卡在两个范围**：微交互（悬停、按压、按钮反馈）100~200ms；弹窗 / 抽屉这类进出场 200~300ms。再长就显得拖。
@@ -203,7 +205,7 @@
 
 ## 其他说明
 
-- 「夏夏可参考」里的组件都来自本 skill 配套的 xiaxia-motion-library（MIT），用 `python3 ../find_asset.py <关键词>` 搜；**25 期**的 GSAP / Motion / Lenis / NumberFlow 是原片示范，离线包本身用 Canvas 复刻、零依赖，真实接入这些库要自己安装并核许可（GSAP 在付费产品里要商业授权）。
+- 「夏夏可参考」里的组件来自 xiaxia-motion-library（MIT，**可选本地来源，没克隆就跳过**），克隆了可用 `python3 ../find_asset.py <关键词>` 搜；**25 期**的 GSAP / Motion / Lenis / NumberFlow 是原片示范，离线包本身用 Canvas 复刻、零依赖，真实接入这些库要自己安装并核许可（GSAP 在付费产品里要商业授权）。
 - 标「演示参考」的组件 `interaction=false`（09、12、13、14、15 期和 20 期部分包本身就是演示片），**只当视觉 / 提示词参考，别当可点控件推荐**；要现成可操作组件，先跑 `python3 ../find_asset.py <关键词> --interactive`（详见 [`xiaxia-controls.md`](xiaxia-controls.md)）。没标「演示参考」的都是可交互组件。
 - 其他候选库（Magic UI、Uiverse 等）**未随本仓库附带**，许可与获取方式见 [`candidates-and-licenses.md`](candidates-and-licenses.md)。
 - 相关规则（时长、缓动、reduced-motion、无障碍）见 [`layout-and-feedback.md`](layout-and-feedback.md) 第 5、6 节。

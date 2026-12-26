@@ -2,40 +2,24 @@
 
 依据：各库官方仓库 / 官网原文（核对日期 2026-12-26）。游戏素材常涉及二次整理与再分发，上线前建议再核一遍原页面。
 
-## 一、配套素材库：xiaxia-motion-library（需自行克隆，MIT）
+**默认从候选库找素材**（第二节）；本地若已克隆夏夏动效库，它的许可在第五节（可选来源）。
 
-| 内容 | 许可 | 义务 / 注意 |
-| :--- | :--- | :--- |
-| 原创代码（几乎所有组件） | **MIT** | 可改、可商用、可再发布；再分发保留版权和许可文本（包内 `LICENSE.txt`） |
-| 第 20 期 6 个包的建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`） | **CC BY-SA 3.0 / 4.0** | 要署名 + **衍生作品同协议共享** → 闭源商业游戏尽量换图不用。照片以 **WebP data URL 内嵌在 `media.js`**，换图改对应键的 base64 值并同步 README 署名 |
-| 第 20 期另外 6 个包的配图（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）；第 23 期 29 张纹理；第 24 期贴图 / 配乐 / 配音 | 栏目自制（AI 配图 / 程序生成 / 离线 AI 音色） | 随原创代码 MIT 一起用；23 期包里明确"零第三方版权照片"，24 期音频零外部版权依赖 |
-| `Outfit` 字体（第 23 期 6 个包、第 25 期 8 个包） | **SIL OFL 1.1** | 随产品嵌入可以；保留 `Outfit-OFL.txt`；别单独卖字体 |
-| PixelFX（第 24 期像素特效） | **MIT** | 保留 `vendor/pixelfx-LICENSE.txt` 与 `vendor/pixelfx-NOTICE.md` |
-| React / ReactDOM / scheduler（第 1、3~8、11、14 期旧包） | **MIT** | 保留 `vendor/react-LICENSE.txt` 等许可文本 |
-| Three.js r180（第 2、12、13、14 期，20 期 7 包、21 期 9 包） | **MIT** | 保留 `vendor/three-LICENSE.txt` |
-| anime.js / tween.js / TSL / dancing-notes（第 14 期部分包） | **MIT** | 保留各自 `vendor/*-LICENSE.txt` |
-| 音效 | 浏览器 Web Audio 现场合成 | **不含商用背景配乐**；可参考合成思路，别把别人的旋律当自有 |
-
-**一句话**：夏夏原创部分放心用于游戏 UI，保留 `LICENSE.txt`；第 20 期的建筑照片别直接放进闭源游戏；字体保留 OFL 文件；包内 `vendor/` 第三方库都是 MIT，许可文件一起带走。在 Godot / Unity 里只重画外观时不需要这些库，但别把它们的代码顺手拷进工程。
-
-**别误会 25 期**：8 个离线包**本身零依赖**（纯 Canvas 2D + Web Audio），GSAP / Motion / Lenis / Rive / Spline 等只在原片里出现；自己照着去装这些库时才要核许可（GSAP 在付费 / 内购游戏里要商业授权）。
-
-## 二、常见许可一眼看懂
+## 一、常见许可一眼看懂
 
 | 许可 | 能商用吗 | 要署名吗 | 还有啥义务 | 典型素材 |
 | :--- | :---: | :---: | :--- | :--- |
 | **CC0** / 公有领域 | 能 | 不用 | 无（部分网站要求别原样转卖） | Kenney、Ninja Adventure、0x72、Sonniss、Poly Haven |
 | **CC BY 4.0 / 3.0** | 能 | **要** | 写清作者、来源、许可、是否修改 | game-icons（3.0）、Incompetech、Twemoji、Oculus Audio Pack |
 | **CC BY-SA** | 能 | **要** | **衍生作品必须同协议共享**（闭源游戏慎用） | LPC 美术、OpenMoji、夏夏第 20 期照片 |
-| **MIT / ISC / Apache 2.0** | 能 | 保留版权与许可文本（Apache 另有 NOTICE） | 软件代码为主 | 夏夏、Kenney 部分工具、Phosphor Icons |
+| **MIT / ISC / Apache 2.0** | 能 | 保留版权与许可文本（Apache 另有 NOTICE） | 软件代码为主 | Kenney 部分工具、Phosphor Icons、夏夏 |
 | **OFL 1.1** | 能（字体） | 保留许可文件 | 不改字体名再发布；不单独卖字体 | 思源黑体、霞鹜文楷、得意黑、Outfit |
 | **GPL-3.0** | 能 | 要 | 衍生软件也要 GPL 开源（和闭源游戏不兼容） | LPC 角色拼装器代码 |
 | **CC BY-NC** | **不能商用** | — | 仅非商业用途 | Freesound 部分声音、OpenGameArt 部分素材 |
 | **自定义 / 其它** | 看条款 | 看条款 | 常见限制：不能单独转卖素材包 | Remix Icon、Float UI、unDraw、Mixkit、BBC |
 
-## 三、其他候选库（⚠️ 未随本仓库附带，用前自己去官方获取并核对许可）
+## 二、候选库许可速查（默认来源；⚠️ 未随本仓库附带，用前自己去官方获取并核对）
 
-用法：下面只是调研时记下的许可速查，**本仓库没有附带这些库的代码或素材**。要用某个库 → 去它的官方仓库 / 官网下载，按对应许可引入项目；拿不准就别用。
+下面只是调研时记下的许可速查，**本仓库没有附带这些库的代码或素材**。要用某个库 → 去它的官方仓库 / 官网下载，按对应许可引入项目；拿不准就别用。按界面元素挑库见 [`asset-map.md`](asset-map.md) 第一节。
 
 ### 2D / 像素 / UI 素材
 
@@ -90,7 +74,7 @@
 - 图标：game-icons（**CC BY 3.0**）；Phosphor / Heroicons / Bootstrap Icons / Iconoir（**MIT**）；Font Awesome Free（图标 **CC BY 4.0**，字体 OFL，代码 MIT）；Simple Icons（**CC0**，商标仍受限）；Material Design Icons（Apache 2.0）；Remix Icon（自定义许可，不能单卖图标包）。
 - 字体：Google Fonts（多为 OFL / Apache，逐字体看）；霞鹜文楷、得意黑、思源黑体 / 宋体（**OFL 1.1**）；MiSans、阿里巴巴普惠体（官网称免费商用）；站酷字库（每个字体授权范围不同）；`wordshub/free-font`、`dengcao/free-fonts`（合集，逐个核原授权）；Font Awesome 字体 OFL。
 
-## 四、游戏素材专属避坑
+## 三、游戏素材专属避坑
 
 1. **"免费下载" ≠ "可以商用"**：BBC 音效个人 / 教育免费、商用要买授权；ansimuz 的 itch 页只写 Free，CC0 标注在 OpenGameArt；Mixkit 分 Free / Restricted。
 2. **逐个素材看许可**：OpenGameArt、Freesound、站酷、LottieFiles、Iconify、DiceBear 每个素材 / 每个风格许可不同；一个包里也可能混着不同许可（如 Sunny Land 的配乐）。
@@ -101,7 +85,7 @@
 7. **AI 训练 / 生成素材另看条款**：unDraw 等明确禁止 AI 训练；生成的素材也要确认平台条款与风格来源（见 `create-game-assets`）。
 8. **许可会变**：Animate.css 已改 Hippocratic 2.1；GSAP 收费产品要商业授权；上线前复核关键依赖。
 
-## 五、项目里怎么留证据
+## 四、项目里怎么留证据
 
 - 建一个 `THIRD_PARTY_NOTICES.md` 或 `CREDITS.md`（游戏可以在制作人员名单 / 设置页"许可与致谢"里露出来），每条写：素材名、来源链接、作者、许可、用法、署名文本、是否修改。
 - 素材包里的 `LICENSE.txt` / `OFL.txt` / `SOURCE.md` 原样保留在仓库。
@@ -114,3 +98,23 @@
   https://github.com/xiaxia-motion/xiaxia-motion-library（使用：第 37 期 37-nav-bookmark）
 - Freesound: "xxx" by <作者> — CC BY 4.0, <链接>
 ```
+
+## 五、可选本地来源：xiaxia-motion-library（克隆了才用，MIT）
+
+只有本地已克隆夏夏动效库、并且确实从中取了组件时才看这一节；用途映射和接入 API 见 [`asset-map.md`](asset-map.md) 第二节。
+
+| 内容 | 许可 | 义务 / 注意 |
+| :--- | :--- | :--- |
+| 原创代码（几乎所有组件） | **MIT** | 可改、可商用、可再发布；再分发保留版权和许可文本（包内 `LICENSE.txt`） |
+| 第 20 期 6 个包的建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`） | **CC BY-SA 3.0 / 4.0** | 要署名 + **衍生作品同协议共享** → 闭源商业游戏尽量换图不用。照片以 **WebP data URL 内嵌在 `media.js`**，换图改对应键的 base64 值并同步 README 署名 |
+| 第 20 期另外 6 个包的配图（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）；第 23 期 29 张纹理；第 24 期贴图 / 配乐 / 配音 | 栏目自制（AI 配图 / 程序生成 / 离线 AI 音色） | 随原创代码 MIT 一起用；23 期包里明确"零第三方版权照片"，24 期音频零外部版权依赖 |
+| `Outfit` 字体（第 23 期 6 个包、第 25 期 8 个包） | **SIL OFL 1.1** | 随产品嵌入可以；保留 `Outfit-OFL.txt`；别单独卖字体 |
+| PixelFX（第 24 期像素特效） | **MIT** | 保留 `vendor/pixelfx-LICENSE.txt` 与 `vendor/pixelfx-NOTICE.md` |
+| React / ReactDOM / scheduler（第 1、3~8、11、14 期旧包） | **MIT** | 保留 `vendor/react-LICENSE.txt` 等许可文本 |
+| Three.js r180（第 2、12、13、14 期，20 期 7 包、21 期 9 包） | **MIT** | 保留 `vendor/three-LICENSE.txt` |
+| anime.js / tween.js / TSL / dancing-notes（第 14 期部分包） | **MIT** | 保留各自 `vendor/*-LICENSE.txt` |
+| 音效 | 浏览器 Web Audio 现场合成 | **不含商用背景配乐**；可参考合成思路，别把别人的旋律当自有 |
+
+**一句话**：夏夏原创部分放心用于游戏 UI，保留 `LICENSE.txt`；第 20 期的建筑照片别直接放进闭源游戏；字体保留 OFL 文件；包内 `vendor/` 第三方库都是 MIT，许可文件一起带走。在 Godot / Unity 里只重画外观时不需要这些库，但别把它们的代码顺手拷进工程。
+
+**别误会 25 期**：8 个离线包**本身零依赖**（纯 Canvas 2D + Web Audio），GSAP / Motion / Lenis / Rive / Spline 等只在原片里出现；自己照着去装这些库时才要核许可（GSAP 在付费 / 内购游戏里要商业授权）。

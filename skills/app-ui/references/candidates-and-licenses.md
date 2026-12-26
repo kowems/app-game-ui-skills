@@ -2,29 +2,11 @@
 
 依据：各库官方仓库 / 官网原文（核对日期 2026-12-26）。许可会变，上线前如时间已久请复核原仓库。
 
-## 一、配套素材库：xiaxia-motion-library（需自行克隆，MIT）
+**默认从下面的候选库找素材**（第一、二节）；本地若已克隆夏夏动效库，它的许可在第五节（可选来源）。
 
-| 内容 | 许可 | 义务 / 注意 |
-| :--- | :--- | :--- |
-| 原创代码（几乎所有组件） | **MIT** | 可改、可商用、可再发布；再分发保留版权与许可文本（包内 `LICENSE.txt`） |
-| 第 20 期 6 个包的建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`） | **CC BY-SA 3.0 / 4.0** | 要署名原作者；**衍生作品必须按相同协议共享** → 闭源商业产品尽量换图不用。照片以 **WebP data URL 内嵌在 `media.js`**，换图改对应键的 base64 值并同步 README 署名 |
-| 第 20 期另外 6 个包的配图（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）；第 23 期 29 张纹理 | 栏目自制（AI 配图 / 程序生成） | 随原创代码 MIT 一起用；23 期纹理是程序生成的抽象图，包里明确"零第三方版权照片" |
-| `Outfit` 字体（第 23 期 6 个包、第 25 期 8 个包） | **SIL OFL 1.1** | 可随产品嵌入；保留 `Outfit-OFL.txt`；不要单独卖字体 |
-| PixelFX（第 24 期像素特效） | **MIT** | 保留 `vendor/pixelfx-LICENSE.txt` 与 `vendor/pixelfx-NOTICE.md` |
-| React / ReactDOM / scheduler（第 1、3~8、11、14 期旧包） | **MIT** | 保留 `vendor/react-LICENSE.txt` 等许可文本 |
-| Three.js r180（第 2、12、13、14 期，20 期 7 包、21 期 9 包） | **MIT** | 保留 `vendor/three-LICENSE.txt` |
-| anime.js / tween.js / TSL / dancing-notes（第 14 期部分包） | **MIT** | 保留各自 `vendor/*-LICENSE.txt` |
-| 音效 | 浏览器 Web Audio 现场合成 | 不含商用背景配乐；合成思路可参考，别把别人的旋律当自有。24 期配乐与配音是代码生成 / 离线 AI 音色，零外部版权依赖 |
+## 一、按场景选库（默认先看这里）
 
-**一句话**：夏夏原创部分放心用，保留 `LICENSE.txt`；**第 20 期那 6 个包的建筑照片别直接放进闭源产品**；字体保留 OFL 文件；包内 `vendor/` 的第三方库都是 MIT，把它们的许可文件一起带走。
-
-**别误会 25 期**：那 8 个离线包**本身零依赖**（纯 Canvas 2D + Web Audio），GSAP / Motion / Lenis / Rive / Spline / Lottie 等只出现在原片里。只有你照着示范自己去装这些库，才要按各自许可核一遍（GSAP 在付费 / 内购产品里要商业授权）。
-
-## 二、其他候选库（⚠️ 未随本仓库附带，用前自己去官方获取并核对许可）
-
-用法：下面只是调研时记下的许可速查，**本仓库没有附带这些库的代码或素材**。要用某个库 → 去它的官方仓库 / 官网下载，按对应许可和注意事项引入项目；拿不准就别用，别用来路不明的搬运副本。
-
-### 按场景选库（先在这挑，再去下面查许可）
+⚠️ 这些库**未随本仓库附带代码或素材**：挑中哪个 → 去它的官方仓库 / 官网下载，按对应许可和注意事项引入项目；拿不准就别用，别用来路不明的搬运副本。
 
 | 要做什么 / 什么技术栈 | 先看这些库 | 许可速查 |
 | :--- | :--- | :--- |
@@ -40,6 +22,9 @@
 | 品牌设计规范（配色、字号、组件范式） | `design-md` skill（84 套品牌 DESIGN.md，装了就用） | 只作设计参考，不复制品牌素材 |
 | 免费 Lottie 动画 | LottieFiles（播放器 lottie-web 开源） | 每个动画看作者设置 |
 | 想按免费游戏/UI 素材导航找别的 | gresource（中文索引）；awesome 列表类 | 索引本身 CC0，素材逐个看 |
+| 网页 Canvas 控件（底部导航、下拉刷新、点赞、旋钮、滑块…） | 本地已克隆的夏夏动效库（**可选**，见第五节与 [`xiaxia-controls.md`](xiaxia-controls.md)） | MIT，个别第三方素材另看 |
+
+## 二、各库许可速查
 
 ### 动效 / UI 组件
 
@@ -109,9 +94,30 @@
 - 示例：
 
 ```text
+- Magic UI — MIT License, <链接>（使用：marquee 跑马灯组件）
+- <素材名> — CC BY 4.0，作者 <名字>，<链接>
 - xiaxia-motion-library（夏夏的AI灵感）— MIT License
   Copyright (c) 2026 夏夏的AI灵感
   https://github.com/xiaxia-motion/xiaxia-motion-library
   使用：第 37 期 37-nav-bookmark（抽屉书签）
-- <素材名> — CC BY 4.0，作者 <名字>，<链接>
 ```
+
+## 五、可选本地来源：xiaxia-motion-library（克隆了才用，MIT）
+
+只有本地已克隆夏夏动效库、并且确实从中取了组件时才看这一节；控件清单和接入 API 见 [`xiaxia-controls.md`](xiaxia-controls.md)。
+
+| 内容 | 许可 | 义务 / 注意 |
+| :--- | :--- | :--- |
+| 原创代码（几乎所有组件） | **MIT** | 可改、可商用、可再发布；再分发保留版权与许可文本（包内 `LICENSE.txt`） |
+| 第 20 期 6 个包的建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`） | **CC BY-SA 3.0 / 4.0** | 要署名原作者；**衍生作品必须按相同协议共享** → 闭源商业产品尽量换图不用。照片以 **WebP data URL 内嵌在 `media.js`**，换图改对应键的 base64 值并同步 README 署名 |
+| 第 20 期另外 6 个包的配图（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）；第 23 期 29 张纹理 | 栏目自制（AI 配图 / 程序生成） | 随原创代码 MIT 一起用；23 期纹理是程序生成的抽象图，包里明确"零第三方版权照片" |
+| `Outfit` 字体（第 23 期 6 个包、第 25 期 8 个包） | **SIL OFL 1.1** | 可随产品嵌入；保留 `Outfit-OFL.txt`；不要单独卖字体 |
+| PixelFX（第 24 期像素特效） | **MIT** | 保留 `vendor/pixelfx-LICENSE.txt` 与 `vendor/pixelfx-NOTICE.md` |
+| React / ReactDOM / scheduler（第 1、3~8、11、14 期旧包） | **MIT** | 保留 `vendor/react-LICENSE.txt` 等许可文本 |
+| Three.js r180（第 2、12、13、14 期，20 期 7 包、21 期 9 包） | **MIT** | 保留 `vendor/three-LICENSE.txt` |
+| anime.js / tween.js / TSL / dancing-notes（第 14 期部分包） | **MIT** | 保留各自 `vendor/*-LICENSE.txt` |
+| 音效 | 浏览器 Web Audio 现场合成 | 不含商用背景配乐；合成思路可参考，别把别人的旋律当自有。24 期配乐与配音是代码生成 / 离线 AI 音色，零外部版权依赖 |
+
+**一句话**：夏夏原创部分放心用，保留 `LICENSE.txt`；**第 20 期那 6 个包的建筑照片别直接放进闭源产品**；字体保留 OFL 文件；包内 `vendor/` 的第三方库都是 MIT，把它们的许可文件一起带走。
+
+**别误会 25 期**：那 8 个离线包**本身零依赖**（纯 Canvas 2D + Web Audio），GSAP / Motion / Lenis / Rive / Spline / Lottie 等只出现在原片里。只有你照着示范自己去装这些库，才要按各自许可核一遍（GSAP 在付费 / 内购产品里要商业授权）。

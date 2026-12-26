@@ -1,10 +1,88 @@
 # 游戏 UI 素材地图
 
-配套的 [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library)（夏夏动效库）需要自己克隆：默认放本仓库根目录的 `xiaxia-motion-library/`，也可用环境变量 `XIAXIA_LIB` 或 `--lib` 指到别处。**标「其他候选」的库未随本仓库附带**。
+**默认按游戏界面元素去候选库找素材**（第一节，⚠️ 未随本仓库附带，用前自己去官方获取并核对许可）。本地若已克隆 [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library)（夏夏动效库），第二节是它的用途映射与接入 API（**可选补充**，没克隆就跳过）。
 
-## 一、夏夏动效库：按游戏界面用途找
+## 一、按游戏界面元素选候选库（默认先看这里）
 
-路径：`xiaxia-motion-library/`（本仓库根目录；没克隆就先在仓库根目录跑 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`）
+下面只列游戏 UI 常用的（许可核对日期 2026-12-26）；APP 向候选见 [`app-ui` 的 `references/candidates-and-licenses.md`](../../app-ui/references/candidates-and-licenses.md)。挑中哪个 → 去官方仓库 / 官网下载，核对包内 `LICENSE` / `SOURCE.md` 再引入，别用来路不明的搬运包。
+
+### 先按游戏界面元素挑库
+
+| 要做的界面元素 / 素材 | 优先看 | 下面哪张表 |
+| :--- | :--- | :--- |
+| 像素风整套 UI（按钮、面板、边框、图标） | Kenney UI Pack（CC0）、Ninja Adventure（CC0）、Tiddybub 2d-assets 的 ui 93 包（自称 CC0，抽验 `SOURCE.md`）、0x72 DungeonTileset II（CC0） | 2D / 像素 / UI 素材包 |
+| 技能 / 武器 / 装备 / 状态图标 | game-icons/icons（CC BY 3.0，要署名）；通用图标 Phosphor / Lucide 等（MIT，见 app-ui） | 图标 / 字体 + app-ui 候选表 |
+| 复古系统风（老 PC / 红白机 / 老 Mac） | 98.css、XP.css、7.css、NES.css、system.css（MIT；React95 别用微软 Windows 图片） | 图标 / 字体 + app-ui 候选表 |
+| 网页游戏 / React 的动效菜单、弹窗 | Cult UI、Magic UI、Animata、HyperUI、Uiverse Galaxy（MIT）；React Bits、Animate UI（MIT + Commons Clause） | app-ui 候选表 |
+| 像素角色 / 场景 / 动画 | Kenney、Ninja Adventure、Sunny Land（CC0，配乐另署名）、Tiddybub 2d-assets | 2D / 像素 / UI 素材包 |
+| 3D 模型 / 贴图 / HDRI | KayKit、Quaternius（CC0 为主）、Poly Haven、ambientCG、ShareTextures（CC0） | 3D / 贴图 / 公共领域 |
+| 音效 / UI 音 / 短 BGM | Kenney 音频、Sonniss GDC 2026、free-sfx-library、Meta Open Sound、SoundKit、homebrew_vgm（CC0）；Incompetech（CC BY 4.0 要署名） | 音频 |
+| 字体 | Google Fonts、霞鹜文楷 / 得意黑 / 思源（OFL 1.1）、MiSans、阿里巴巴普惠体；像素字体逐个核许可 | 图标 / 字体 |
+| 网页 Canvas 控件（血条、加载、旋钮、滑块、底部导航…） | 本地已克隆的夏夏动效库（**可选**，见第二节） | 本文第二节 |
+
+选库顺序：先按这张表去官方渠道拿候选库素材 → 本地有夏夏库时可再搜一两个网页控件补位 → 都没有就自己画 / 自己写。
+
+### 2D / 像素 / UI 素材包
+
+| 名称 | 里面有什么 | 许可 / 注意 |
+| :--- | :--- | :--- |
+| Tiddybub/2d-assets | 1102 个 2D 素材包（含 ui 93、fantasy 249、sci-fi 529、characters 29、effects 21…），每包附 `SOURCE.md` | 自称全部 **CC0**；批量用前抽验几包 `SOURCE.md` |
+| Kenney（kenney.nl/assets） | 2D / 3D / UI / 音频 / 贴图 / 像素，4 万+ 素材（UI Pack 430 文件） | **CC0** ✅ 金标准，商用最省心 |
+| game-icons/icons | 4000+ 游戏 SVG 图标（技能、武器、装备…） | **CC BY 3.0**：可商用，要署名 |
+| Ninja Adventure Asset Pack | 像素忍者 RPG：角色、场景、UI、音效 | **CC0** ✅（免署名） |
+| 16x16 DungeonTileset II | 16×16 地牢瓦片 + 角色 | **CC0** ✅ |
+| Liberated Pixel Cup（LPC） | 老牌开源像素素材库 + 角色拼装器 | 美术 **CC BY-SA 3.0 + GPLv3 双许可**：要署名 + 衍生同协议共享；拼装器代码 GPL-3.0 |
+| Sunny Land（ansimuz） | 像素平台跳跃素材 | OpenGameArt 页面标 **CC0**；⚠️ 包内配乐要署名 Pascal Belisle；认准 OpenGameArt 页面，itch 页只写 Free |
+| awesome-pixel-art / spritecook-free-game-assets | 像素工具 / 素材索引；免费 CC0 游戏素材 | 列表 **CC0**；素材 **CC0** |
+| Papyszoo/CC0-Public-Domain-Sprites | CC0 精灵 / 瓦片 / UI 合集（多为 Kenney） | CC0；价值一般 |
+| Pixel Frog（pixelfrog-assets.itch.io） | 像素角色 / 场景 | 免费 / 付费混合，看各包条款 |
+| Huu-Yuu/PixelSRPG-Forge | 像素 SRPG 角色、地形、特效、UI、音效 | 自报 MIT，**来源不明素材多 → 商用前逐张核实，别整包用** |
+| OpenGameArt | 精灵、瓦片、音效、音乐 | **每个素材许可不同**，逐个看 |
+
+### 3D / 贴图 / 公共领域
+
+| 名称 | 里面有什么 | 许可 / 注意 |
+| :--- | :--- | :--- |
+| Quaternius | 低模 3D 角色 / 怪物 / 城市 / 动画 | 以 CC0 为主，看包页 |
+| Poly Haven | HDRI、PBR 贴图、3D 模型 | **CC0** ✅ |
+| ambientCG | 1500+ PBR 材质、HDRI、模型 | **CC0** ✅ |
+| KayKit | 低模角色、地牢、森林、平台跳跃包 | 页面写明 **CC0**；别原样转卖 |
+| ShareTextures | CC0 PBR 贴图 + 模型 | **CC0** ✅ |
+| M3-org/base-meshes | 灰盒 / 基础人体网格 | **CC0** ✅ |
+| Smithsonian Open Access | 博物馆开放藏品（含 3D、图片） | **CC0** ✅（仓库 LICENSE 为 CC0-1.0） |
+| The Met Open Access | 大都会博物馆开放藏品图片与数据 | **CC0** ✅ |
+| NASA 3D Resources | 3D 模型、贴图 | 一般不受美国版权保护；NASA 徽标受保护，按 NASA 媒体规范，别暗示背书 |
+| Blender Studio | 开源电影工程资产 | 新片《Charge》资产 **CC0 1.0**；其他逐片看 |
+| Kimbatt/cc0-textures | CC0 PBR 贴图种子合集 | 打包的是 CC0 贴图 |
+| 3d-resources / awesome-GameDev-tool | 3D、VFX、游戏开发资源 / 工具索引 | 列表 CC0-1.0 |
+| Rare-Works/game-assets | MCP 服务器：找免费游戏美术并核许可 | 工具 MIT |
+
+### 音频
+
+| 名称 | 里面有什么 | 许可 / 注意 |
+| :--- | :--- | :--- |
+| Kenney 音频包 | 游戏 / UI 音效 | **CC0** ✅ |
+| Sonniss GDC 2026 Game Audio Bundle | 7.47 GB+ 高质量音效（分 zip） | 官方写明：**免署名、可商用、不限项目、终身可用**（下载前读 License Agreement） |
+| free-sfx-library（Robj1925） | 7863 个音效，约 2.07 GB | 全部 **CC0 / 公有领域 / Unlicense**，免署名 ✅（在线可听） |
+| Meta Open Sound | 钢琴 / 吉他 / 贝斯 + 289 个游戏 / VR 音效 | 乐器 **CC0**；**Oculus Audio Pack 是 CC BY 4.0（要署名）** |
+| SoundKit（soundza） | 250 个 CC0 音效 + 音乐底床 | 音频 **CC0**；代码 MIT |
+| homebrew_vgm | 复古游戏短乐句 / 号角音 | **CC0**（署名可选） |
+| Incompetech（Kevin MacLeod） | 大批 BGM | **CC BY 4.0**：按页面格式署名 |
+| Freesound | 社区音效 | **每个声音许可不同**（有 CC BY-NC 不能商用），逐个看 |
+| Mixkit | 免费音效 / BGM / 视频 / 插画 | **按素材类型分 Free / Restricted License**，下载前看清 |
+| OpenGameArt 音频 | 社区音效 / BGM | 每个素材许可不同 |
+| ⚠️ BBC Sound Effects | BBC 音效库 | 个人 / 教育免费；**商用要买授权** |
+| ⚠️ FreePD | 原公有领域音乐站 | 2025 年已永久停站，别照旧教程去下 |
+
+### 图标 / 字体（游戏 UI 常用）
+
+- 图标：game-icons（**CC BY 3.0 要署名**）；Phosphor Icons、Heroicons、Bootstrap Icons、Iconoir（**MIT**）；Font Awesome Free（图标 **CC BY 4.0 要署名**，字体 OFL，代码 MIT）；Simple Icons（**CC0**，商标仍受限）；Material Design Icons（Apache 2.0）。
+- 字体：Google Fonts（多为 OFL / Apache，逐字体看）；霞鹜文楷、得意黑 Smiley Sans、思源黑体（**OFL 1.1**）；MiSans、阿里巴巴普惠体（官网称免费商用）；站酷字库（每个字体授权范围不同）；`wordshub/free-font`、`dengcao/free-fonts`（合集，逐个核原授权）。
+- 图标 + 字体使用前都按 `references/licenses.md` 核对署名与再分发条件。
+
+## 二、可选本地来源：夏夏动效库（克隆了才用）
+
+只有本地已克隆夏夏库时才看这一节。位置：默认仓库根目录 `xiaxia-motion-library/`（没克隆就在仓库根目录跑 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`），也可用环境变量 `XIAXIA_LIB` 或 `--lib` 指到别处。
 搜索：`python3 skills/find_asset.py <关键词>`（在本仓库根目录跑；装到全局后可用 `python3 ~/.claude/skills/game-ui/../find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`、`--json`）。
 数据：`catalog.json`（352 条：`note`、`id`、`name`、`interaction`、`hasInteractiveSubpage`、`zip`、`sourceFile`、`notePage`、`tools`、`implementation`、`onlineSource`、`liveUrl`、`durationSeconds`）；说明：`notes/note-XX.md`；离线包：`zips/<id>.zip`；源码：`source/<id>.js`。
 整期打包 zip（一次拿全该期，不在 catalog 里）：`32-afterglow`、`33-sliders`、`34-knobs`、`35-likes`、`36-pull-refresh`、`37-bottom-nav`。zip 内部布局：1~28 期文件在根目录，29~37 期在同名子目录（如 `37-nav-bookmark/effect.js`），32 期在 `32-glow-*/`。
@@ -96,80 +174,3 @@ const s = XiaxiaSliders.wave.mount(canvas, {
 - **包内 `vendor/` 第三方库各自 MIT，许可文件要一起带走**：React / ReactDOM / scheduler（1、3~8、11、14 期等旧包）、Three.js r180（2、12、13、14、20、21 期部分包）、anime.js / tween.js / dancing-notes / tsl（14 期部分包）、PixelFX（24 期，另附 `pixelfx-NOTICE.md`）。搬进 Godot / Unity 只重画外观时不需要这些库，但别把它们的代码顺手拷进工程。
 - 第 23 / 25 期含 `Outfit-Bold.ttf`（OFL 1.1，附 `Outfit-OFL.txt`），保留许可文件。
 - **减少动态效果**：全库都读系统 `prefers-reduced-motion`（播放器包在 reduce 时默认从暂停开始，交互组件减弱或关掉动画）；但"跟随系统"不等于产品有开关，游戏设置里仍要给用户一个"减弱动态效果"选项，并自己检查装饰动效。
-
-## 二、其他候选库（⚠️ 未随本仓库附带；用前自己去官方获取并核对许可）
-
-下面只列游戏 UI 常用的（许可核对日期 2026-12-26）；APP 向候选见 [`app-ui` 的 `references/candidates-and-licenses.md`](../../app-ui/references/candidates-and-licenses.md)。
-
-### 先按游戏界面元素挑库
-
-| 要做的界面元素 / 素材 | 优先看 | 下面哪张表 |
-| :--- | :--- | :--- |
-| 像素风整套 UI（按钮、面板、边框、图标） | Kenney UI Pack（CC0）、Ninja Adventure（CC0）、Tiddybub 2d-assets 的 ui 93 包（自称 CC0，抽验 `SOURCE.md`）、0x72 DungeonTileset II（CC0） | 2D / 像素 / UI 素材包 |
-| 技能 / 武器 / 装备 / 状态图标 | game-icons/icons（CC BY 3.0，要署名）；通用图标 Phosphor / Lucide 等（MIT，见 app-ui） | 图标 / 字体 + app-ui 候选表 |
-| 复古系统风（老 PC / 红白机 / 老 Mac） | 98.css、XP.css、7.css、NES.css、system.css（MIT；React95 别用微软 Windows 图片） | 图标 / 字体 + app-ui 候选表 |
-| 网页游戏 / React 的动效菜单、弹窗 | Cult UI、Magic UI、Animata、HyperUI、Uiverse Galaxy（MIT）；React Bits、Animate UI（MIT + Commons Clause） | app-ui 候选表 |
-| 像素角色 / 场景 / 动画 | Kenney、Ninja Adventure、Sunny Land（CC0，配乐另署名）、Tiddybub 2d-assets | 2D / 像素 / UI 素材包 |
-| 3D 模型 / 贴图 / HDRI | KayKit、Quaternius（CC0 为主）、Poly Haven、ambientCG、ShareTextures（CC0） | 3D / 贴图 / 公共领域 |
-| 音效 / UI 音 / 短 BGM | Kenney 音频、Sonniss GDC 2026、free-sfx-library、Meta Open Sound、SoundKit、homebrew_vgm（CC0）；Incompetech（CC BY 4.0 要署名） | 音频 |
-| 字体 | Google Fonts、霞鹜文楷 / 得意黑 / 思源（OFL 1.1）、MiSans、阿里巴巴普惠体；像素字体逐个核许可 | 图标 / 字体 |
-
-选库顺序：先看上面「一、夏夏动效库」里有没有现成的 → 没有再按这张表去官方渠道拿候选库素材 → 都没有就自己画 / 自己写。候选库都没有随本仓库附带。
-
-### 2D / 像素 / UI 素材包
-
-| 名称 | 里面有什么 | 许可 / 注意 |
-| :--- | :--- | :--- |
-| Tiddybub/2d-assets | 1102 个 2D 素材包（含 ui 93、fantasy 249、sci-fi 529、characters 29、effects 21…），每包附 `SOURCE.md` | 自称全部 **CC0**；批量用前抽验几包 `SOURCE.md` |
-| Kenney（kenney.nl/assets） | 2D / 3D / UI / 音频 / 贴图 / 像素，4 万+ 素材（UI Pack 430 文件） | **CC0** ✅ 金标准，商用最省心 |
-| game-icons/icons | 4000+ 游戏 SVG 图标（技能、武器、装备…） | **CC BY 3.0**：可商用，要署名 |
-| Ninja Adventure Asset Pack | 像素忍者 RPG：角色、场景、UI、音效 | **CC0** ✅（免署名） |
-| 16x16 DungeonTileset II | 16×16 地牢瓦片 + 角色 | **CC0** ✅ |
-| Liberated Pixel Cup（LPC） | 老牌开源像素素材库 + 角色拼装器 | 美术 **CC BY-SA 3.0 + GPLv3 双许可**：要署名 + 衍生同协议共享；拼装器代码 GPL-3.0 |
-| Sunny Land（ansimuz） | 像素平台跳跃素材 | OpenGameArt 页面标 **CC0**；⚠️ 包内配乐要署名 Pascal Belisle；认准 OpenGameArt 页面，itch 页只写 Free |
-| awesome-pixel-art / spritecook-free-game-assets | 像素工具 / 素材索引；免费 CC0 游戏素材 | 列表 **CC0**；素材 **CC0** |
-| Papyszoo/CC0-Public-Domain-Sprites | CC0 精灵 / 瓦片 / UI 合集（多为 Kenney） | CC0；价值一般 |
-| Pixel Frog（pixelfrog-assets.itch.io） | 像素角色 / 场景 | 免费 / 付费混合，看各包条款 |
-| Huu-Yuu/PixelSRPG-Forge | 像素 SRPG 角色、地形、特效、UI、音效 | 自报 MIT，**来源不明素材多 → 商用前逐张核实，别整包用** |
-| OpenGameArt | 精灵、瓦片、音效、音乐 | **每个素材许可不同**，逐个看 |
-
-### 3D / 贴图 / 公共领域
-
-| 名称 | 里面有什么 | 许可 / 注意 |
-| :--- | :--- | :--- |
-| Quaternius | 低模 3D 角色 / 怪物 / 城市 / 动画 | 以 CC0 为主，看包页 |
-| Poly Haven | HDRI、PBR 贴图、3D 模型 | **CC0** ✅ |
-| ambientCG | 1500+ PBR 材质、HDRI、模型 | **CC0** ✅ |
-| KayKit | 低模角色、地牢、森林、平台跳跃包 | 页面写明 **CC0**；别原样转卖 |
-| ShareTextures | CC0 PBR 贴图 + 模型 | **CC0** ✅ |
-| M3-org/base-meshes | 灰盒 / 基础人体网格 | **CC0** ✅ |
-| Smithsonian Open Access | 博物馆开放藏品（含 3D、图片） | **CC0** ✅（仓库 LICENSE 为 CC0-1.0） |
-| The Met Open Access | 大都会博物馆开放藏品图片与数据 | **CC0** ✅ |
-| NASA 3D Resources | 3D 模型、贴图 | 一般不受美国版权保护；NASA 徽标受保护，按 NASA 媒体规范，别暗示背书 |
-| Blender Studio | 开源电影工程资产 | 新片《Charge》资产 **CC0 1.0**；其他逐片看 |
-| Kimbatt/cc0-textures | CC0 PBR 贴图种子合集 | 打包的是 CC0 贴图 |
-| 3d-resources / awesome-GameDev-tool | 3D、VFX、游戏开发资源 / 工具索引 | 列表 CC0-1.0 |
-| Rare-Works/game-assets | MCP 服务器：找免费游戏美术并核许可 | 工具 MIT |
-
-### 音频
-
-| 名称 | 里面有什么 | 许可 / 注意 |
-| :--- | :--- | :--- |
-| Kenney 音频包 | 游戏 / UI 音效 | **CC0** ✅ |
-| Sonniss GDC 2026 Game Audio Bundle | 7.47 GB+ 高质量音效（分 zip） | 官方写明：**免署名、可商用、不限项目、终身可用**（下载前读 License Agreement） |
-| free-sfx-library（Robj1925） | 7863 个音效，约 2.07 GB | 全部 **CC0 / 公有领域 / Unlicense**，免署名 ✅（在线可听） |
-| Meta Open Sound | 钢琴 / 吉他 / 贝斯 + 289 个游戏 / VR 音效 | 乐器 **CC0**；**Oculus Audio Pack 是 CC BY 4.0（要署名）** |
-| SoundKit（soundza） | 250 个 CC0 音效 + 音乐底床 | 音频 **CC0**；代码 MIT |
-| homebrew_vgm | 复古游戏短乐句 / 号角音 | **CC0**（署名可选） |
-| Incompetech（Kevin MacLeod） | 大批 BGM | **CC BY 4.0**：按页面格式署名 |
-| Freesound | 社区音效 | **每个声音许可不同**（有 CC BY-NC 不能商用），逐个看 |
-| Mixkit | 免费音效 / BGM / 视频 / 插画 | **按素材类型分 Free / Restricted License**，下载前看清 |
-| OpenGameArt 音频 | 社区音效 / BGM | 每个素材许可不同 |
-| ⚠️ BBC Sound Effects | BBC 音效库 | 个人 / 教育免费；**商用要买授权** |
-| ⚠️ FreePD | 原公有领域音乐站 | 2025 年已永久停站，别照旧教程去下 |
-
-### 图标 / 字体（游戏 UI 常用）
-
-- 图标：game-icons（**CC BY 3.0 要署名**）；Phosphor Icons、Heroicons、Bootstrap Icons、Iconoir（**MIT**）；Font Awesome Free（图标 **CC BY 4.0 要署名**，字体 OFL，代码 MIT）；Simple Icons（**CC0**，商标仍受限）；Material Design Icons（Apache 2.0）。
-- 字体：Google Fonts（多为 OFL / Apache，逐字体看）；霞鹜文楷、得意黑 Smiley Sans、思源黑体（**OFL 1.1**）；MiSans、阿里巴巴普惠体（官网称免费商用）；站酷字库（每个字体授权范围不同）；`wordshub/free-font`、`dengcao/free-fonts`（合集，逐个核原授权）。
-- 图标 + 字体使用前都按 `references/licenses.md` 核对署名与再分发条件。

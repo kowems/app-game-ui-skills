@@ -1,14 +1,14 @@
 ---
 name: game-ui
-description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商店、血条、进度条、按钮、加载、摇杆旋钮、计分等）时使用：从素材库挑适合游戏的美术/控件与风格，按分辨率缩放、安全区、手柄/键盘焦点、可读性、反馈动效规则落地，并核对商用许可。用户说"做游戏 UI/HUD/菜单/界面""血条/按钮/加载动画/暂停页/结算页""像素风/复古风 UI""界面看不清/点不到/不好看"时都应使用。不用于普通 APP 页面（用 app-ui）；装了 game-ui-ux 时配合使用（它管引擎布局/焦点细节，本 skill 管素材选型、风格统一、网页/Canvas 落地与验收）。
+description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商店、血条、进度条、按钮、加载、摇杆旋钮、计分等）时使用：按游戏界面元素从候选素材库挑美术/控件与风格（像素 UI 包、图标、3D、音效、字体等），按分辨率缩放、安全区、手柄/键盘焦点、可读性、反馈动效规则落地，并核对商用许可。用户说"做游戏 UI/HUD/菜单/界面""血条/按钮/加载动画/暂停页/结算页""像素风/复古风 UI""界面看不清/点不到/不好看"时都应使用。不用于普通 APP 页面（用 app-ui）；装了 game-ui-ux 时配合使用（它管引擎布局/焦点细节，本 skill 管素材选型、风格统一、网页/Canvas 落地与验收）。
 ---
 
-# 游戏 UI：用素材库做游戏界面
+# 游戏 UI：按界面元素去开源素材库找现成美术与控件
 
-本 skill 配套用 [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library)（夏夏动效库：352 组网页动效 / UI 控件，MIT）。它在哪：
+**素材默认从候选库找。** 第 4 步的「按游戏界面元素选库」表覆盖大多数需求：像素风整套 UI、技能图标、复古系统风、网页动效菜单、像素角色场景、3D 模型贴图、音效、字体；完整名单和许可速查在 [`references/asset-map.md`](references/asset-map.md) 和 [`references/licenses.md`](references/licenses.md)。
 
-- 默认在本仓库根目录的 `xiaxia-motion-library/`（还没拉素材库？在仓库根目录执行 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`）；也可以用环境变量 `XIAXIA_LIB` 或检索脚本的 `--lib` 指到别处。
-- 游戏美术 / 音频 / 字体等候选库（Kenney、Ninja Adventure、LPC、game-icons、Sonniss…）**没有随本仓库附带**：第 4 步有「按游戏界面元素选库」表，[`references/asset-map.md`](references/asset-map.md) 和 [`references/licenses.md`](references/licenses.md) 有完整名单和许可速查；要用自己去官方渠道获取并核对许可，别把来路不明的素材直接写进项目。
+- 这些库**没有随本仓库附带素材**：挑中哪个就去它的官方渠道获取，核对包内 `LICENSE` / `SOURCE.md` 再引入，别用来路不明的搬运包。
+- **可选补充**：本地若已克隆 [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library)（夏夏动效库：352 组网页 Canvas 控件 / 动效，MIT），可以用检索脚本搜一两个控件补进来；**没克隆就跳过，不影响流程**。它默认在仓库根目录 `xiaxia-motion-library/`，也可用环境变量 `XIAXIA_LIB` 或脚本的 `--lib` 指到别处。
 
 ## 什么时候用
 
@@ -37,25 +37,20 @@ description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商
 
 **一个游戏只用一个风格家族**，别像素 + 玻璃 + 新拟物混搭。先看游戏本体是什么画风，再对号入座：
 
-| 游戏画风 / 气质 | 素材库（夏夏）里能用的 | 其他候选库（未随附，用前自行获取并核许可） |
+| 游戏画风 / 气质 | 先去这些候选库（未随附，自行获取并核许可） | 本地夏夏库可选参考（已克隆才用） |
 | :--- | :--- | :--- |
-| 像素 / 复古街机 | 24 期像素打斗引擎（含 16-bit 街机 HUD）、26 期 `pixel` 掌机开关、27 期 `lego` 积木进度条、35 期 `pixel` 像素暴击 | Ninja Adventure（CC0）、0x72 DungeonTileset II（CC0）、Kenney UI Pack（CC0）、Tiddybub 2D 的 ui 93 包（自称 CC0，抽验 SOURCE.md）、Sunny Land（CC0，配乐另署名） |
-| 复古怀旧（老系统 / 橡皮管 / 机械） | 15 期复古橡皮管 13 组、22 期打字机键盘、31 期辉光管 / 点阵 / 机械腕表时钟、28 期复古分贝针表 | 98.css / XP.css / 7.css / NES.css / system.css（MIT；React95 别用微软图片） |
-| 现代 / 玻璃 / 霓虹 / 科技 | 32 期浮光 16 种（Web Components）、21 期弥散光 9 种、17 期冰蓝拟物 16 种、34 期旋钮、33 期滑块、29 期按钮 | Cult UI、Magic UI、Animata（MIT）；HyperUI（MIT） |
-| 极简 / 几何 / 新拟物 / 新粗野 | 16 期几何 15 种、18 期黑白极简 14 种、19 期新拟物 14 种、20 期新粗野 37 组（13 组可操作） | — |
-| 写实 / 3D | 21 期（Three.js 金属与光球参考）、24 期（像素引擎参考） | Poly Haven、ambientCG、KayKit（CC0）等 3D / 贴图 |
+| 像素 / 复古街机 | Kenney UI Pack（CC0）、Ninja Adventure（CC0）、0x72 DungeonTileset II（CC0）、Tiddybub 2D 的 ui 93 包（自称 CC0，抽验 SOURCE.md）、Sunny Land（CC0，配乐另署名） | 24 期像素打斗引擎（含 16-bit 街机 HUD）、26 期 `pixel` 掌机开关、27 期 `lego` 积木进度条、35 期 `pixel` 像素暴击 |
+| 复古怀旧（老系统 / 橡皮管 / 机械） | 98.css / XP.css / 7.css / NES.css / system.css（MIT；React95 别用微软图片） | 15 期复古橡皮管 13 组、22 期打字机键盘、31 期辉光管 / 点阵 / 机械腕表时钟、28 期复古分贝针表 |
+| 现代 / 玻璃 / 霓虹 / 科技 | Cult UI、Magic UI、Animata、HyperUI（MIT）；React Bits、Animate UI（MIT + Commons Clause） | 32 期浮光 16 种（Web Components）、21 期弥散光 9 种、17 期冰蓝拟物 16 种、34 期旋钮、33 期滑块、29 期按钮 |
+| 极简 / 几何 / 新拟物 / 新粗野 | Origin UI、HyperUI、Uiverse Galaxy（MIT） | 16 期几何 15 种、18 期黑白极简 14 种、19 期新拟物 14 种、20 期新粗野 37 组（13 组可操作） |
+| 写实 / 3D | Poly Haven、ambientCG、KayKit、Quaternius（CC0 为主）等 3D / 贴图 | 21 期（Three.js 金属与光球参考）、24 期（像素引擎参考） |
 
 - 定颜色、字体、圆角、描边、状态色等 token；和游戏主画面共用同一套色板。
-- **素材库里的夏夏组件是网页 Canvas 2D / Web Components，不是引擎原生皮肤**：HTML5 / 网页游戏 / WebView 可直接嵌；Godot / Unity 里当视觉参考，或自己重画成 NinePatch / 精灵 / 主题（原创代码 MIT，再分发保留许可；不要直接把别人游戏的美术扒进自己的游戏）。
+- **分清素材形态**：PNG / 精灵表 / 九宫格 / 矢量（Kenney、Ninja Adventure、LPC 等）能直接导入 Godot / Unity / Cocos；纯 CSS 库和夏夏的网页 Canvas 2D / Web Components 只适合 HTML5 / 网页游戏 / WebView，在引擎里当视觉参考、自己重画成 NinePatch / 精灵 / 主题。别把别人游戏的美术扒进自己的游戏。
 
-### 4. 选控件 / 素材
+### 4. 选控件 / 素材（先按元素查候选库 → 本地夏夏库可选补充 → 自己画）
 
-- 先搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（按 README 装到全局后就是 `python3 ~/.claude/skills/game-ui/../find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`）。游戏常用映射和每个组件 API 见 [`references/asset-map.md`](references/asset-map.md)。
-- **血条 / 经验条 / 蓄力条 / 读条 → 27 期进度条（10 种材质：`liquid`、`fuse`、`magma`、`cyber`…）或 32 期 `ag-progress`**；加载 / 过场 → 30 期；倒计时 / 计时 → 31 期。
-- 现成可直接接的：底部导航（37 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞 / 连击（35 `XiaxiaLikes.*`）、旋钮 / 档位（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）；整套模板在 16~21 期。
-- 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 复制 `effect.js`（需要时加 `sound.js`、`style.css`、`vendor/`）→ **接口分期号**：33~37 期照包内 `README.md` 调 `mount(canvas, 选项)`、卸载 `destroy()`；30/31 期是全局 `drawLoading/drawClock(canvas, position, options)`；32 期是 Web Components；26~29 期整包 iframe 或改 `viewer.js`；16~21 期是播放器包（`window.singleEffect.seek(秒)/play()/pause()`，20 期另有 `NeoEffect.draw`）。保留 `LICENSE.txt` 和 `vendor/` 第三方库许可。
-- zip 内部布局：1~28 期文件在根目录，29~37 期在同名子目录（如 `37-nav-bookmark/effect.js`）；整期包 `32-afterglow`、`33-sliders`、`34-knobs`、`35-likes`、`36-pull-refresh`、`37-bottom-nav` 不在 catalog 里，想一次拿全某期用它们。
-- **夏夏没有合适的 → 按游戏界面元素找候选库**（**未随本仓库附带**，用前自己去官方仓库 / 官网获取并核对许可；完整名单和许可见 [`references/asset-map.md`](references/asset-map.md) 第二节、[`references/licenses.md`](references/licenses.md)）：
+**① 默认：按游戏界面元素找候选库**（**未随本仓库附带**，挑中后去官方仓库 / 官网获取并核对许可；完整名单和许可见 [`references/asset-map.md`](references/asset-map.md) 第一节、[`references/licenses.md`](references/licenses.md)）：
 
 | 要做的界面元素 / 素材 | 候选库（许可） |
 | :--- | :--- |
@@ -69,7 +64,16 @@ description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商
 | 字体 | Google Fonts、霞鹜文楷 / 得意黑 / 思源（OFL 1.1）、MiSans、阿里巴巴普惠体；像素字体逐个核许可 |
 
 - **按引擎选**：Godot / Unity / Cocos 优先选能直接当精灵、九宫格、图集导入的素材包（Kenney、Ninja Adventure、LPC 等，多为 PNG / Spritesheet / 矢量）；纯 CSS 库（98.css 等）只适合 HTML5 / WebView 游戏或当视觉参考。去官网 / 官方仓库下载并核对包内 `LICENSE` / `SOURCE.md`，**别用来路不明的搬运包**（PixelSRPG-Forge 来源不明别商用；BBC 音效商用要买授权；FreePD 已停站）。
-- 候选库也没有合适的自己画 / 自己写，别硬凑；一屏只放 1 个主风格 + 必要的次要动效。
+
+**② 可选补充：本地已克隆夏夏动效库时**（MIT；只覆盖网页 Canvas 控件这一类，**没克隆就跳过这步**）：
+
+- 搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（装到全局后是 `python3 ~/.claude/skills/game-ui/../find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`）。游戏用途映射和每个组件 API 见 [`references/asset-map.md`](references/asset-map.md) 第二节。
+- **血条 / 经验条 / 蓄力条 / 读条 → 27 期进度条（10 种材质：`liquid`、`fuse`、`magma`、`cyber`…）或 32 期 `ag-progress`**；加载 / 过场 → 30 期；倒计时 / 计时 → 31 期。
+- 现成可直接接的：底部导航（37 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞 / 连击（35 `XiaxiaLikes.*`）、旋钮 / 档位（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）；整套模板在 16~21 期。
+- 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 复制 `effect.js`（需要时加 `sound.js`、`style.css`、`vendor/`）→ **接口分期号**：33~37 期照包内 `README.md` 调 `mount(canvas, 选项)`、卸载 `destroy()`；30/31 期是全局 `drawLoading/drawClock(canvas, position, options)`；32 期是 Web Components；26~29 期整包 iframe 或改 `viewer.js`；16~21 期是播放器包（`window.singleEffect.seek(秒)/play()/pause()`，20 期另有 `NeoEffect.draw`）。保留 `LICENSE.txt` 和 `vendor/` 第三方库许可。
+- zip 内部布局：1~28 期文件在根目录，29~37 期在同名子目录（如 `37-nav-bookmark/effect.js`）；整期包 `32-afterglow`、`33-sliders`、`34-knobs`、`35-likes`、`36-pull-refresh`、`37-bottom-nav` 不在 catalog 里，想一次拿全某期用它们。
+
+**③ 都没有合适的自己画 / 自己写**，别硬凑；一屏只放 1 个主风格 + 必要的次要动效。
 
 ### 5. 游戏 UI 硬规则（细节在 `references/hud-and-menus.md`）
 
@@ -88,12 +92,22 @@ description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商
 
 完整许可表见 [`references/licenses.md`](references/licenses.md)。要点：
 
-- 夏夏原创代码 **MIT**，可商用，保留版权和许可文本；第 20 期 6 个包的**建筑照片 CC BY-SA**（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`）要署名且衍生同协议共享 → 闭源游戏尽量别用；第 23/25 期 `Outfit` 字体 OFL 1.1；第 24 期 PixelFX MIT；**不含商用 BGM**（音效是 Web Audio 现场合成）。
-- 包内 `vendor/` 第三方库**各自 MIT，许可文件一起带走**：React / ReactDOM / scheduler（1、3~8、11、14 期）、Three.js r180（2、12、13、14 期，20 期 7 包、21 期 9 包）、anime.js / tween.js / TSL / dancing-notes（14 期部分包）、PixelFX（24 期）。在 Godot / Unity 里只重画外观时用不到这些库，但别把它们的代码顺手拷进工程。
-- 那 6 张照片**内嵌在 `media.js` 的 WebP data URL 里**（不是独立图片文件）：换图改对应键的 base64 值并同步 README 署名；20 期另外 6 个包（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）是自制 AI 配图，23 期纹理是程序生成，24 期贴图 / 配乐 / 配音是代码生成与离线 AI 音色，都可随原创代码用。
-- **25 期离线包本身零依赖**（纯 Canvas 2D + Web Audio）：GSAP / Motion / Lenis / Rive / Spline 只在原片里出现；自己照着去装这些库时才要核许可（GSAP 在付费 / 内购游戏里要商业授权）。
-- 其他候选库里：CC0 最省心（Kenney、Ninja Adventure、0x72、Tiddybub 自称、Sonniss 音效、Poly Haven 等）；CC BY 要署名（game-icons、Meta 的 Oculus Audio Pack、Incompetech）；**CC BY-SA 要同协议共享**（LPC、OpenMoji）；Freesound / OpenGameArt / Mixkit 逐个素材看；BBC 音效商用要买授权；PixelSRPG-Forge 来源不明别商用。
-- 拿不准：先别用，或明确告诉用户风险。
+**候选库（默认来源，逐个核）**
+
+- **CC0 最省心**：Kenney、Ninja Adventure、0x72、Sonniss 音效、Poly Haven、ambientCG、KayKit 等（Tiddybub 自称 CC0，批量用前抽验 `SOURCE.md`）。
+- **CC BY 要署名**：game-icons（3.0）、Meta 的 Oculus Audio Pack、Incompetech；**CC BY-SA 要衍生同协议共享**：LPC 美术、OpenMoji → 闭源游戏慎用。
+- **逐个素材看**：Freesound（有 CC BY-NC 不能商用）、OpenGameArt、Mixkit（分 Free / Restricted）、站酷字库、DiceBear 各风格。
+- ⚠️ 点名避坑：BBC 音效商用要买授权；FreePD 已停站；PixelSRPG-Forge 来源不明别整包商用；Sunny Land 的配乐要单独署名；React95 的 MIT 不含微软 Windows 图片；GSAP 在付费 / 内购游戏里要商业授权。
+- 用了就记进 `THIRD_PARTY_NOTICES.md` / `CREDITS.md`，游戏可在设置页「许可与致谢」露出；包内 `LICENSE` / `SOURCE.md` 原样保留。
+
+**本地夏夏库（可选来源，用了才看）**
+
+- 原创代码 **MIT**，可商用，保留版权和许可文本；**不含商用 BGM**（音效是 Web Audio 现场合成）。
+- ⚠️ 第 20 期 6 个包的**建筑照片 CC BY-SA**（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`）要署名且衍生同协议共享 → 闭源游戏尽量别用。照片**内嵌在 `media.js` 的 WebP data URL 里**（不是独立图片文件）：换图改对应键的 base64 值并同步 README 署名；20 期另外 6 个包（`check`、`notice`、`poster`、`signal`、`wall-in`、`wall-out`）是自制 AI 配图，23 期纹理是程序生成，24 期贴图 / 配乐 / 配音是代码生成与离线 AI 音色，都可随原创代码用。
+- 包内 `vendor/` 第三方库**各自 MIT，许可文件一起带走**：React / ReactDOM / scheduler（1、3~8、11、14 期）、Three.js r180（2、12、13、14 期，20 期 7 包、21 期 9 包）、anime.js / tween.js / TSL / dancing-notes（14 期部分包）、PixelFX（24 期）；第 23/25 期 `Outfit` 字体 OFL 1.1。在 Godot / Unity 里只重画外观时用不到这些库，但别把它们的代码顺手拷进工程。
+- **25 期离线包本身零依赖**（纯 Canvas 2D + Web Audio）：GSAP / Motion / Lenis / Rive / Spline 只在原片里出现；自己照着去装这些库时才要核许可。
+
+拿不准：先别用，或明确告诉用户风险。
 
 ### 7. 验收（别只看代码，要看画面）
 
@@ -117,6 +131,6 @@ description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商
 
 ## 参考文件
 
-- [`references/asset-map.md`](references/asset-map.md)：夏夏库按游戏用途的素材映射 + API 速查 + 按游戏界面元素选库表 + 其他候选游戏素材表（2D / 3D / 音频 / 图标字体，含许可）。
+- [`references/asset-map.md`](references/asset-map.md)：**默认先看这份**——按游戏界面元素选库表 + 候选游戏素材表（2D / 像素 UI / 3D / 音频 / 图标字体，含许可）；第二节是本地夏夏库的用途映射与 API 速查（可选）。
 - [`references/hud-and-menus.md`](references/hud-and-menus.md)：HUD / 菜单 / 缩放 / 焦点 / 可读性 / 事件驱动 / 引擎速记 / 验收步骤。
 - [`references/licenses.md`](references/licenses.md)：游戏向素材许可速查、避坑、署名模板。

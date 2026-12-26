@@ -1,4 +1,4 @@
-# 配套素材库由 install.sh 自行克隆，不入库
+# 可选的本地素材库（install.sh --with-xiaxia 才克隆），不入库
 xiaxia-motion-library
 
 # Python / macOS
