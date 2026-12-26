@@ -1,0 +1,90 @@
+---
+name: app-ui
+description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序、后台页面）时使用：从素材库挑视觉风格和现成 UI 控件/动效（夏夏动效库 352 组；装了 design-md 时还有 84 套品牌设计规范），按触控尺寸、安全区、对比度、状态与反馈规则落地，并核对素材商用许可。用户说"做 APP 界面/页面/组件""帮我设计一个 App/H5""仿 XX 品牌风格""加底部导航、下拉刷新、点赞、滑块、开关、进度条、加载动画、设置页""界面不好看/不好用/重新设计"时都应使用。不用于游戏界面（用 game-ui）。
+---
+
+# APP UI：用素材库做 APP 界面
+
+本 skill 配套用 [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library)（夏夏动效库：37 期 352 组网页动效 / UI 控件，MIT）。它在哪：
+
+- 默认在本仓库根目录的 `xiaxia-motion-library/`（还没拉素材库？在仓库根目录执行 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`）；也可以用环境变量 `XIAXIA_LIB` 或检索脚本的 `--lib` 指到别处。
+- 其他候选库（Magic UI、Cult UI、Kenney…）**没有随本仓库附带**，只在 [`references/candidates-and-licenses.md`](references/candidates-and-licenses.md) 里记了许可速查；要用自己去官方仓库 / 官网获取并核对许可，别把来路不明的代码或素材直接写进项目。
+
+## 什么时候用
+
+- 从零做 APP 界面，或给现有项目加页面 / 组件 / 交互 / 改版。
+- 用户点名某个品牌或产品的设计风格。
+- 用户要"好看一点的动效 / 控件"，需要从素材库挑现成的。
+- **不用**：游戏 HUD / 菜单 → 用 `game-ui`；只想查某个品牌的完整设计规范 → 直接用 `design-md`。
+
+## 工作流程（按顺序，别跳）
+
+### 1. 先看清项目和需求
+
+- 已有项目：先读框架（React / Vue / 原生 / 小程序）、现有颜色字体等设计变量、组件库和相邻页面，别推倒重来。
+- 空白项目先问清（缺的才问）：① 平台与框架；② 要做哪几个页面 / 关键任务；③ 风格参考（品牌名、参考 App、明确不要的）；④ 约束（只用现有依赖、体积、深色模式、多语言）。
+- 需求里没有页面清单时，先给 3~5 个核心页面的结构，再动手。
+
+### 2. 定一套视觉方向（只选一套，别混）
+
+- **用户点名品牌**（Apple、Stripe、Notion…）→ 用 `design-md` skill（可选搭档，若已安装）：读 `~/.claude/skills/design-md/collection/design-md/<品牌>/DESIGN.md`，颜色、字体、圆角、间距、阴影照文件来，不要混自己的审美。
+- **用户没点名** → 从下面方向里挑 3 个，各一句话说气质和适合场景，让用户选；或按需求直接定一个并说明理由：
+  - 黑白极简（夏夏第 18 期）、几何风（第 16 期）、新拟物（第 19 期）、冰蓝拟物（第 17 期）、新粗野主义（第 20 期）、弥散光（第 21 期）、浮光玻璃（第 32 期）、拟物材质（第 10 期）；
+  - 更细的 12 种风格在第 11 期（包豪斯 / 新粗野 / 黏土 / 赛博 / 杂志 / 玻璃拟态 / 黑白极简 / 新拟物 / 像素 / 手绘涂鸦 / 瑞士平面 / Y2K）。
+- 定下方向后先写清 token（可直接写成 CSS 变量）：
+  - 中性色（背景 / 卡片 / 分隔线 / 主次文字）、主色、成功 / 警告 / 危险色；
+  - 字体最多 2 族（中文 1 + 西文数字 1），字号阶梯 ≤ 5 档，正文行高 1.4~1.6；
+  - 间距用 4 或 8 的倍数；圆角、阴影 / 描边各 2~3 档；
+  - 动效：微交互 120~200ms，页面转场 250~350ms。
+- 一套界面里不混两种风格（比如一边新拟物一边新粗野）。
+
+### 3. 从素材库挑 1~2 个现成的控件 / 动效
+
+- 先搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（按 README 装到全局后就是 `python3 ~/.claude/skills/app-ui/../find_asset.py <关键词>`；还支持 `--note 37`、`--notes` 看 37 期总览、`--interactive`）。完整清单和 API 见 [`references/xiaxia-controls.md`](references/xiaxia-controls.md)。
+- 常用控件：底部导航（第 37 期 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞（35 `XiaxiaLikes.*`）、旋钮（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）；整套控件模板在 16~21 期。
+- 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 把该组 `effect.js`（需要时再加 `sound.js`、`style.css`、`vendor/`）复制进项目 → 照包内 `README.md` 示例 `mount(canvas, 选项)`；卸载调 `destroy()`；再分发保留 `LICENSE.txt`。
+- 夏夏是纯网页组件（Canvas 2D / Web Components）：H5、WebView、小程序 web-view、桌面网页可直接用；原生 App（Swift / Kotlin）只当视觉参考或自己重画。
+- **节制**：一屏最多 1~2 个强动效，别整页堆；动了要能用键盘和触屏操作；尊重 `prefers-reduced-motion`；装饰动效不能妨碍读信息。
+- 没有合适的就自己写，别硬凑；想用其他候选库先看第 5 步。
+
+### 4. 按 APP 交互与排版规则落地
+
+细节和代码片段见 [`references/layout-and-feedback.md`](references/layout-and-feedback.md)。硬规则：
+
+- **安全区**：顶部刘海 / 状态栏、底部 Home 指示条用 `env(safe-area-inset-*)`；底部导航 3~5 项放在拇指够得着的底部。
+- **触控**：可点区域 ≥ 44×44pt（iOS）/ 48×48dp（Android），相邻目标间距 ≥ 8px；不要只有悬停才出现信息。
+- **可读**：移动端正文 ≥ 15~16px；正文对比度 ≥ 4.5:1，大字和图形 ≥ 3:1；状态不能只靠颜色（加图标 / 文字 / 形状）。
+- **状态齐全**：默认 / 悬停 / 聚焦 / 按下 / 禁用 + 加载 / 空 / 出错 / 成功；键盘焦点框必须看得见。
+- **反馈组件选型**（打扰从轻到重）：tooltip → toast → alert → popconfirm → modal；长表单或要边看边改用 drawer；破坏性按钮写清动作（"删除订单"）；能撤销就用带"撤销"的 toast，不弹二次确认；填表弹窗点蒙层不要关。
+- **文案**：动词 + 对象；出错说清怎么改；别用"确定 / 取消"当按钮名。
+- **设置页**：一项一行、名称在左控件在右；别给整页再套一层大卡片；每组加组标题，组间留白 > 组内留白；删除 / 重置单独放最后一组；顺序填写的表单不用左右排，改成名称在上、输入框满行。
+- 先能读、能点、能返回，再谈好看。手机优先，同时看一个宽屏不塌。
+
+### 5. 商用许可（动代码前核一遍）
+
+完整许可表和避坑见 [`references/candidates-and-licenses.md`](references/candidates-and-licenses.md)。要点：
+
+- 夏夏原创代码 **MIT**：可改可商用；再分发保留版权和许可文本。
+- ⚠️ 第 20 期 6 个包的**建筑照片是 CC BY-SA**（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`）：要署名且衍生作品同协议共享 → 闭源商业产品尽量换图，别用这几张。
+- 第 23、25 期的包附 `Outfit` 字体（OFL 1.1）；第 24 期 PixelFX 为 MIT。
+- 其他候选库（未随本仓库附带）：MIT + Commons Clause 不能单卖或再分发组件本身；GSAP 终端用户要付费时需买商业授权；Animate.css 已不是 MIT（Hippocratic 2.1）；Hover.css 商用要买授权；Font Awesome Free 图标 CC BY 4.0 要署名；Remix Icon 不能单卖图标包；字体逐个看授权。
+- 拿不准：先别用，或明确告诉用户风险。
+
+### 6. 自检与交付
+
+- 至少看 3 个手机宽度（375 / 390 / 430）和 1 个宽屏：不溢出、不遮挡；底部导航不压内容；键盘弹出不挡输入框。
+- 过一遍 `references/layout-and-feedback.md` 末尾的检查清单；装了 `web-design-guidelines` / `impeccable` 时可再审一次。
+- 交付时列清楚：用了哪些素材（期号 + 组件 id）、各是什么许可、改了哪些文件、没做或待确认项。
+
+## 与其他 skill 配合
+
+- 品牌视觉规范 → `design-md`（弹层 / 反馈选型另见它的 `references/ui-feedback-components.md`）。
+- 做完复检 → `web-design-guidelines`、`impeccable`。
+- 图表 → `dataviz`。
+- 游戏界面 → `game-ui`。
+
+## 参考文件
+
+- [`references/xiaxia-controls.md`](references/xiaxia-controls.md)：夏夏库控件总表、API 速查、每期款名、接入模板。
+- [`references/layout-and-feedback.md`](references/layout-and-feedback.md)：APP 版式 / 触控 / 对比度 / 状态 / 反馈 / 动效 / 无障碍规则与自检清单。
+- [`references/candidates-and-licenses.md`](references/candidates-and-licenses.md)：夏夏库与候选库（APP 方向）的许可速查和避坑。

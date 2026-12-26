@@ -1,0 +1,95 @@
+# APP 方向：素材来源与商用许可速查
+
+依据：各库官方仓库 / 官网原文（核对日期 2026-12-26）。许可会变，上线前如时间已久请复核原仓库。
+
+## 一、配套素材库：xiaxia-motion-library（需自行克隆，MIT）
+
+| 内容 | 许可 | 义务 / 注意 |
+| :--- | :--- | :--- |
+| 原创代码（几乎所有组件） | **MIT** | 可改、可商用、可再发布；再分发保留版权与许可文本（包内 `LICENSE.txt`） |
+| 第 20 期 6 个包的建筑摄影（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`） | **CC BY-SA 3.0 / 4.0** | 要署名原作者；**衍生作品必须按相同协议共享** → 闭源商业产品尽量换图不用 |
+| `Outfit` 字体（第 23 期 6 个包、第 25 期 8 个包） | **SIL OFL 1.1** | 可随产品嵌入；保留 `Outfit-OFL.txt`；不要单独卖字体 |
+| PixelFX（第 24 期像素特效） | **MIT** | 保留包内 `vendor/` 署名与许可 |
+| React / ReactDOM（第 1~11 期等旧包） | **MIT** | 保留许可文本 |
+| 音效 | 浏览器 Web Audio 现场合成 | 不含商用背景配乐；合成思路可参考，别把别人的旋律当自有 |
+
+**一句话**：夏夏原创部分放心用，保留 `LICENSE.txt`；**第 20 期那 6 个包的建筑照片别直接放进闭源产品**；字体保留 OFL 文件。
+
+## 二、其他候选库（⚠️ 未随本仓库附带，用前自己去官方获取并核对许可）
+
+用法：下面只是调研时记下的许可速查，**本仓库没有附带这些库的代码或素材**。要用某个库 → 去它的官方仓库 / 官网下载，按对应许可和上表注意事项引入项目；拿不准就别用，别用来路不明的搬运副本。
+
+### 动效 / UI 组件
+
+| 名称 | 许可 | 注意 |
+| :--- | :--- | :--- |
+| Magic UI、Animata、Uiverse Galaxy、Cult UI、Origin UI、HyperUI | **MIT** ✅ | 可商用，保留许可文本 |
+| React Bits、Animate UI、LeiBox | **MIT + Commons Clause** | 可放进产品商用；**不能单独卖 / 再分发组件本身**；LeiBox 部分组件复现公开设计，逐组件看来源 |
+| Float UI | 自定义许可 | 可做无限产品、可卖终端产品；**不能单独分发组件**，不能做成"让用户自己搭产品"的组件器 |
+| Motion（原 Framer Motion）、AutoAnimate | **MIT** ✅ | 主流动画库 |
+| 复古系统 UI CSS：98.css、XP.css、7.css、NES.css、system.css | **MIT** ✅ | 怀旧 Win98 / XP / Win7 / 红白机 / 老 Mac；React95 的 MIT **不含微软 Windows 图片**，别用它的系统图标位图 |
+| SpinKit、Loaders.css、css-loaders、Epic Spinners、Magic | **MIT** ✅ | 纯 CSS / SVG 加载动画，体积小 |
+| MotionShelf、frontend-interaction-lab、js-effects | 未写 / 待核 | 只当参考，别直接搬；要用先核许可 |
+| ⚠️ Animate.css | **Hippocratic License 2.1**（已不是 MIT） | 带人权等使用限制；商业项目不想折腾就别用 |
+| ⚠️ Hover.css | 个人 / 开源免费，**商用要买商业授权** | 商用前确认 |
+| ⚠️ GSAP | "No Charge" 免费许可 | 终端用户不为产品付任何费用才免费；**付费 APP / 内购游戏要买 Business 授权**（客户一次性付你开发费没问题） |
+
+### 图标 / 头像 / 表情 / 插画
+
+| 名称 | 许可 | 注意 |
+| :--- | :--- | :--- |
+| Phosphor Icons、Heroicons、Bootstrap Icons、Iconoir、Tabler Icons | **MIT** ✅ | 可商用 |
+| Lucide | **ISC** ✅ | 可商用 |
+| Material Design Icons（Google） | **Apache 2.0** ✅ | 保留许可 / NOTICE |
+| Simple Icons（3400+ 品牌 logo） | **CC0** | 商标本身仍受各品牌规范约束，别暗示合作 |
+| Font Awesome Free | 图标 **CC BY 4.0（要署名）** / 字体 OFL 1.1 / 代码 MIT | 免费版要署名 |
+| Remix Icon | 自定义「Remix Icon License v1.0」 | 可商用、可改、可随产品分发、署名可选；**不能单独卖图标包** |
+| Fluent Emoji | **MIT** ✅ | 微软开源 emoji |
+| Noto Emoji | 字体 OFL 1.1；工具和多数图片 Apache 2.0 | 保留许可 |
+| Twemoji | 图形 **CC BY 4.0（要署名）** / 代码 MIT | 署名 |
+| OpenMoji | **CC BY-SA 4.0** | 署名 + 衍生同协议共享 |
+| Iconify icon-sets | 各图标集许可不同 | 逐个看，部分要署名 |
+| DiceBear | 代码 MIT；**每个头像风格许可不同** | 用前看对应风格（CC0 / CC BY 4.0 等） |
+| Boring Avatars | **MIT** ✅ | 字符串生成 SVG 头像 |
+| unDraw | 免费商用、免署名 | **禁止**：AI 训练、复刻 unDraw、打包转卖 / 再分发插画 |
+| Open Doodles / Open Peeps / Humaaans | **CC0** ✅ | 免署名 |
+| Pexels / Unsplash | 免费商用、不强制署名 | 不能原样转卖、不能拼同类图库；Pexels 不得丑化可识别人物 |
+
+### 字体
+
+| 名称 | 许可 | 注意 |
+| :--- | :--- | :--- |
+| Google Fonts、Fontsource | 每个字体自带许可（多为 OFL / Apache）；Fontsource 工具 MIT | 逐个看字体目录 |
+| 霞鹜文楷、得意黑 Smiley Sans、思源黑体 / 宋体 | **OFL 1.1** ✅ | 保留许可文件 |
+| MiSans（小米） | 官网称全球免费商用 | 保留官方声明；上线前再看官网当前条款 |
+| 阿里巴巴普惠体 | 官网称永久免费正版商用 | 同上 |
+| 站酷字库 | 有免费商用专区，**每个字体授权范围不同** | 逐个看授权范围 |
+| `wordshub/free-font`、`dengcao/free-fonts` | 合集，README 称都附免费商用授权出处 | 收录 / 使用前仍逐个核对原字体授权 |
+
+### 索引 / 其他
+
+- gresource（中文游戏素材索引，CC0-1.0）、awesome 列表类（列表本身许可另看）、LottieFiles（每个动画许可看作者设置，lottie-web 开源）。
+- 游戏向候选见 [`game-ui` skill 的 `references/licenses.md`](../../game-ui/references/licenses.md)。
+
+## 三、许可避坑（贴在脑门上）
+
+1. **MIT + Commons Clause ≠ MIT**：能放进产品商用，不能单独卖 / 再分发组件本身。
+2. **CC BY = 要署名**；**CC BY-SA = 要署名 + 衍生作品同协议共享**（闭源商用慎用）；**CC BY-NC = 不能商用**（Freesound 里常见）。
+3. **"免费下载" ≠ "可以商用"**：逐素材 / 逐字体 / 逐风格看具体那一条。
+4. **代码开源不代表里面的照片、插画、字体、品牌 logo、参考设计有商用授权**。
+5. **自报许可 ≠ 来源干净**：来源不明的合集先核来源再用。
+6. **许可会变**：Animate.css 已改 Hippocratic 2.1；上线前复核关键依赖。
+
+## 四、项目里怎么留证据
+
+- 建一个 `THIRD_PARTY_NOTICES.md`（或 `CREDITS.md`），每条写：素材名、来源链接、作者、许可、用法、署名文本、是否修改。
+- 随包保留 `LICENSE.txt` / `OFL.txt` / `NOTICE` 等原始文件。
+- 示例：
+
+```text
+- xiaxia-motion-library（夏夏的AI灵感）— MIT License
+  Copyright (c) 2026 夏夏的AI灵感
+  https://github.com/xiaxia-motion/xiaxia-motion-library
+  使用：第 37 期 37-nav-bookmark（抽屉书签）
+- <素材名> — CC BY 4.0，作者 <名字>，<链接>
+```

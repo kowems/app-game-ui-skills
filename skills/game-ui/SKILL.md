@@ -1,0 +1,104 @@
+---
+name: game-ui
+description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商店、血条、进度条、按钮、加载、摇杆旋钮、计分等）时使用：从素材库挑适合游戏的美术/控件与风格，按分辨率缩放、安全区、手柄/键盘焦点、可读性、反馈动效规则落地，并核对商用许可。用户说"做游戏 UI/HUD/菜单/界面""血条/按钮/加载动画/暂停页/结算页""像素风/复古风 UI""界面看不清/点不到/不好看"时都应使用。不用于普通 APP 页面（用 app-ui）；装了 game-ui-ux 时配合使用（它管引擎布局/焦点细节，本 skill 管素材选型、风格统一、网页/Canvas 落地与验收）。
+---
+
+# 游戏 UI：用素材库做游戏界面
+
+本 skill 配套用 [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library)（夏夏动效库：352 组网页动效 / UI 控件，MIT）。它在哪：
+
+- 默认在本仓库根目录的 `xiaxia-motion-library/`（还没拉素材库？在仓库根目录执行 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`）；也可以用环境变量 `XIAXIA_LIB` 或检索脚本的 `--lib` 指到别处。
+- 游戏美术 / 音频 / 字体等候选库（Kenney、Ninja Adventure、LPC、game-icons、Sonniss…）**没有随本仓库附带**，只在 [`references/asset-map.md`](references/asset-map.md) 和 [`references/licenses.md`](references/licenses.md) 里记了许可速查；要用自己去官方渠道获取并核对许可，别把来路不明的素材直接写进项目。
+
+## 什么时候用
+
+- 做或改游戏 HUD（游戏画面上常驻的信息：血条、分数、计时、小地图等）、菜单、弹窗、结算页、背包、商店、设置页。
+- 给游戏挑现成的按钮 / 进度条 / 加载 / 旋钮 / 滑块 / 开关 / 像素或复古风 UI。
+- 修"看不清、点不到、手柄选不了、换分辨率就乱、挡住角色"这类游戏界面问题。
+- **不用**：普通 APP / 网页页面 → 用 `app-ui`；只想知道引擎控件属性 → 用具体引擎 skill；只想做美术素材 → `create-game-assets`。
+
+## 工作流程（按顺序，别跳）
+
+### 1. 先看清项目
+
+- 引擎与版本（Godot / Unity / Cocos Creator / HTML5 Canvas / Phaser / Pixi 等）、目标分辨率与横竖屏、输入方式（触屏 / 手柄 / 键盘鼠标）、美术风格（像素 / 矢量 / 手绘 / 3D）、已有 UI 代码与字体。
+- 已有项目先读现有 UI 场景 / 预制体 / 样式与 HUD 更新方式，别推倒重来。
+- 画面方向：确认 UI 是屏幕空间（盖在画面上）还是世界空间（跟着角色 / 场景走），还是"画在游戏世界里"的界面（diegetic，如游戏内看板）；三者别混着做。
+
+### 2. 定屏幕结构与 HUD 布局
+
+- 屏幕用**栈**管理，不要用一堆布尔开关：`title → game（HUD）→ pause → settings → confirm → results`；叠一层就 push，返回就 pop；**只有最上层接收输入**，关掉后焦点还给下层触发它的控件。
+- HUD 锚定四角 / 边缘，不写死坐标；统一参考分辨率（常见 1920×1080）和缩放策略（`expand` / letterbox）；血条、计时、提示等关键信息放进安全区（避开刘海、圆角、手柄提示条）；装饰可以出血。
+- HUD 由**事件驱动**更新（`health_changed`、`score_changed` 等信号 / 事件），不要每帧轮询；连接时先设一次初始值。
+- 暂停时游戏停、菜单不能停：暂停菜单的动画和输入用真实时间（不随 `timeScale = 0` 冻住）。
+- 细节做法（含 Godot / Unity / Cocos / 网页 Canvas 速记）见 [`references/hud-and-menus.md`](references/hud-and-menus.md)；如果环境里有 `game-ui-ux` skill，布局 / 焦点 / 缩放按它执行。
+
+### 3. 定一套和游戏美术一致的视觉风格
+
+**一个游戏只用一个风格家族**，别像素 + 玻璃 + 新拟物混搭。先看游戏本体是什么画风，再对号入座：
+
+| 游戏画风 / 气质 | 素材库（夏夏）里能用的 | 其他候选库（未随附，用前自行获取并核许可） |
+| :--- | :--- | :--- |
+| 像素 / 复古街机 | 24 期像素打斗引擎（含 16-bit 街机 HUD）、26 期 `pixel` 掌机开关、27 期 `lego` 积木进度条、35 期 `pixel` 像素暴击 | Ninja Adventure（CC0）、0x72 DungeonTileset II（CC0）、Kenney UI Pack（CC0）、Tiddybub 2D 的 ui 93 包（自称 CC0，抽验 SOURCE.md）、Sunny Land（CC0，配乐另署名） |
+| 复古怀旧（老系统 / 橡皮管 / 机械） | 15 期复古橡皮管 13 组、22 期打字机键盘、31 期辉光管 / 点阵 / 机械腕表时钟、28 期复古分贝针表 | 98.css / XP.css / 7.css / NES.css / system.css（MIT；React95 别用微软图片） |
+| 现代 / 玻璃 / 霓虹 / 科技 | 32 期浮光 16 种（Web Components）、21 期弥散光 9 种、17 期冰蓝拟物 16 种、34 期旋钮、33 期滑块、29 期按钮 | Cult UI、Magic UI、Animata（MIT）；HyperUI（MIT） |
+| 极简 / 几何 / 新拟物 / 新粗野 | 16 期几何 15 种、18 期黑白极简 14 种、19 期新拟物 14 种、20 期新粗野 37 组（13 组可操作） | — |
+| 写实 / 3D | 21 期（Three.js 金属与光球参考）、24 期（像素引擎参考） | Poly Haven、ambientCG、KayKit（CC0）等 3D / 贴图 |
+
+- 定颜色、字体、圆角、描边、状态色等 token；和游戏主画面共用同一套色板。
+- **素材库里的夏夏组件是网页 Canvas 2D / Web Components，不是引擎原生皮肤**：HTML5 / 网页游戏 / WebView 可直接嵌；Godot / Unity 里当视觉参考，或自己重画成 NinePatch / 精灵 / 主题（原创代码 MIT，再分发保留许可；不要直接把别人游戏的美术扒进自己的游戏）。
+
+### 4. 选控件 / 素材
+
+- 先搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（按 README 装到全局后就是 `python3 ~/.claude/skills/game-ui/../find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`）。游戏常用映射和每个组件 API 见 [`references/asset-map.md`](references/asset-map.md)。
+- 现成可直接接的：底部导航（37 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞（35 `XiaxiaLikes.*`）、旋钮（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）；整套模板在 16~21 期。
+- 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 复制 `effect.js`（需要时加 `sound.js`、`style.css`、`vendor/`）→ 照包内 `README.md` 调 `mount(canvas, 选项)`；卸载 `destroy()`；保留 `LICENSE.txt`。
+- 其他候选库（Kenney、Ninja Adventure、LPC、game-icons、Kenney 音频、Sonniss 等）**未随本仓库附带**：要用去官方渠道获取并核对许可（LPC 是 CC BY-SA，衍生要同协议共享；game-icons 是 CC BY 3.0 要署名；OpenGameArt / Freesound 逐个素材看）。
+- 没有合适的自己画 / 自己写，别硬凑；一屏只放 1 个主风格 + 必要的次要动效。
+
+### 5. 游戏 UI 硬规则（细节在 `references/hud-and-menus.md`）
+
+- **一眼能读**：1080p 下正文 ≥ 18px（PC）/ 26px（主机、电视），可放大到 200% 不丢内容；文字对比度 ≥ 4.5:1，大字号 / 关键图标 ≥ 3:1。
+- **不只靠颜色**：受伤 / 危险 / 成功除颜色外用图标、数字、形状或文字；让红绿色弱玩家也看得懂。
+- **信息要克制**：战斗中只显示当下要用的信息；常驻 HUD 别挡角色、准星和可操作区；不常用的可折叠 / 自动淡出 / 在设置里能关。
+- **能用手柄 / 键盘走完**：任何界面打开时先聚焦一个控件；弹窗把焦点锁在内部；返回键回上一层并还原焦点；鼠标移动后不能变成"没有选中项"。
+- **触屏要够大**：可点目标 ≥ 44~48px（按逻辑像素换算）；别把按钮放在刘海 / Home 指示条上。
+- **像素风 UI 用整数倍缩放**，避免半像素发虚、抖动；文字用像素字体时也要对齐像素网格。
+- **本地化留余量**：按钮和标签别写死宽度，预留约 30% 长度；用字符串表。
+- **反馈动效**：按钮按下 / 悬停有即时反馈（缩放、高亮、音效）；界面转场 150~300ms；震动 / 闪屏按 `game-feel` 的强度分级，并给"减弱震动 / 减弱闪烁"开关；不要动画挡住输入。
+- **暂停**：暂停菜单自身必须能动、能点（用真实时间）。
+- **设置页**：一项一行、名称左控件右，整行可聚焦可点；别给整页再套大卡片；每组加组标题，组间留白 > 组内留白；删除存档 / 重置进度单独放最后一组；顺序填写的表单（命名、注册）用上下排。
+
+### 6. 商用许可（动代码 / 动素材前核一遍）
+
+完整许可表见 [`references/licenses.md`](references/licenses.md)。要点：
+
+- 夏夏原创代码 **MIT**，可商用，保留版权和许可文本；第 20 期 6 个包的**建筑照片 CC BY-SA**（`20-brut-concrete`、`creative`、`facade`、`peel`、`services`、`triptych`）要署名且衍生同协议共享 → 闭源游戏尽量别用；第 23/25 期 `Outfit` 字体 OFL 1.1；第 24 期 PixelFX MIT；**不含商用 BGM**（音效是 Web Audio 现场合成）。
+- 其他候选库里：CC0 最省心（Kenney、Ninja Adventure、0x72、Tiddybub 自称、Sonniss 音效、Poly Haven 等）；CC BY 要署名（game-icons、Meta 的 Oculus Audio Pack、Incompetech）；**CC BY-SA 要同协议共享**（LPC、OpenMoji）；Freesound / OpenGameArt / Mixkit 逐个素材看；BBC 音效商用要买授权；PixelSRPG-Forge 来源不明别商用。
+- 拿不准：先别用，或明确告诉用户风险。
+
+### 7. 验收（别只看代码，要看画面）
+
+- **关键画面截图**：标题、战斗中（HUD 全显）、暂停、设置、结算、弹窗各截一张；检查文字重叠 / 截断 / 太淡 / 太小 / 一闪而过 / 多余（有 `auditing-game-screen-readability` 时用它审）。
+- **多分辨率扫一遍**：至少 1280×720、1920×1080、2560×1080；竖屏游戏加 1080×2340。看裁切、遮挡、安全区、HUD 是否压住可玩区。
+- **焦点走查**：不用鼠标 / 触摸，从标题走到结算：打开、上下左右、返回、重开；确认始终有可见焦点、弹窗焦点不逃逸、关闭后焦点还原。
+- **意图可读性**（可选）：用 `gating-intent-legibility` 采样画面，让没看过设计的人说出目标、选项、风险。
+- **网页游戏**：用 `smoke-testing-web-games` / `web-game-playtest` 跑一遍加载、待机、输入、重开，抓控制台报错。
+- 交付时列：用了哪些素材（期号 + 组件 id / 候选来源）、许可与署名、改了哪些文件、已验证的平台 / 分辨率、没做或待确认项。
+
+## 与其他 skill 配合
+
+- `game-ui-ux`：HUD / 菜单的布局、缩放、安全区、手柄焦点、屏幕栈细节（本 skill 的默认搭档）。
+- `game-feel`：按钮弹性、转场、震动 / 顿帧等手感（HUD 反馈别盖过玩法）。
+- `auditing-game-screen-readability`：审关键画面是否重叠 / 截断 / 太淡 / 太小 / 太短。
+- `gating-intent-legibility`：测没玩过的人能不能从画面读出目标 / 选项 / 风险。
+- `create-game-assets`：缺的图标 / 精灵 / 贴图制作或采集。
+- `game-docs`：把界面 / 流程写进 GDD。
+- `smoke-testing-web-games`、`web-game-playtest`：网页游戏冒烟和试玩。
+- 普通 APP 界面 → `app-ui`。
+
+## 参考文件
+
+- [`references/asset-map.md`](references/asset-map.md)：夏夏库按游戏用途的素材映射 + API 速查 + 其他候选游戏素材表（含许可）。
+- [`references/hud-and-menus.md`](references/hud-and-menus.md)：HUD / 菜单 / 缩放 / 焦点 / 可读性 / 事件驱动 / 引擎速记 / 验收步骤。
+- [`references/licenses.md`](references/licenses.md)：游戏向素材许可速查、避坑、署名模板。
