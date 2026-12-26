@@ -102,6 +102,7 @@ update() { healthBar.value = player.hp / player.maxHp; }
 - 数值变化 / 受击 / 升级用短促反馈（跳动、描边闪、粒子），强度按 `game-feel` 的分级；**别给 HUD 文字加大幅屏幕震动**，影响阅读。
 - 提供"减弱动态 / 减弱震动 / 减弱闪烁"选项；系统有 reduce motion 时默认开启。
 - 过场动画、教程提示可跳过；不要每次都强制播。
+- 菜单 / 结算页常见的数字递增、错峰入场、弹簧、打字机等通用动效的名字、一句提示词、参数和避坑，见 app-ui 的 [`references/motion-glossary.md`](../../app-ui/references/motion-glossary.md)（游戏里弹簧和位移要比 APP 更克制）。
 
 ## 7. 引擎速记
 

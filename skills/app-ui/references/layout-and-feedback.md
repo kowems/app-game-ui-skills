@@ -195,6 +195,7 @@ function startSafeTriangle({ apex, submenu, dwellMs = 300, onDone }) {
 
 - 一屏最多 1~2 个强动效；动效用来解释状态变化（从哪来、到哪去），不是遮挡内容。
 - 自动播放的动画 / 轮播 / 音频要能暂停或默认不播。
+- 16 种常见动效的名字、一句提示词（带时长 / 幅度参数）和避坑见 [`motion-glossary.md`](motion-glossary.md)：Spotlight、Scroll reveal、Border beam、Magnetic Button、Scrollytelling、3D Tilt、Text Scramble、Shimmer、Parallax、Count up、Hover lift、Typewriter、Stagger、Marquee、Spring、Easing。
 
 ## 6. 无障碍
 
@@ -245,6 +246,7 @@ function startSafeTriangle({ apex, submenu, dwellMs = 300, onDone }) {
 - [ ] 正文 ≥ 15px（移动端）；标题层级 ≤ 3 级；行高 ≥ 1.4。
 - [ ] 中文字体没有整包塞首屏：系统字体栈或子集化 / 按需加载 + `font-display`；慢网下先看到文字而不是空白，字体换上时不明显跳版。
 - [ ] `prefers-reduced-motion` 生效；一屏强动效 ≤ 2 个；没有自动播放声音。
+- [ ] 用到的动效叫得出名字、参数说清（见 [`motion-glossary.md`](motion-glossary.md)）；跑马灯 / 自动轮播可暂停；错峰间隔 ≤ 50~80ms；弹簧、视差、聚光灯没有满屏飞。
 - [ ] 页面加载 / 切换在目标设备上流畅（无长任务卡顿）。
 
 **素材与合规**

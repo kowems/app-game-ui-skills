@@ -17,6 +17,7 @@
 | `skills/app-ui/references/xiaxia-controls.md` | 夏夏库控件总表、API 速查、每期款名、接入模板 |
 | `skills/app-ui/references/layout-and-feedback.md` | 触控 / 安全区 / 对比度 / 状态 / 反馈组件选型 / 设置页排版 / 动效 / 无障碍规则与检查清单 |
 | `skills/app-ui/references/forms.md` | 13 种表单控件选型 + 一句提示词（浮动标签、验证码方格、拖拽上传、日期范围、滑块、自动补全、级联、标签输入、密码框、下拉、校验报错、帮助文字） |
+| `skills/app-ui/references/motion-glossary.md` | 16 种常见 UI 动效速查 + 一句提示词（Spotlight、Scroll reveal、Border beam、Magnetic Button、Scrollytelling、3D Tilt、Text Scramble、Shimmer、Parallax、Count up、Hover lift、Typewriter、Stagger、Marquee、Spring、Easing）与避坑 |
 | `skills/app-ui/references/candidates-and-licenses.md` | 按场景选库（UI 组件、复古 CSS、图标、插画、字体…）+ 许可速查和避坑 |
 | `skills/game-ui/SKILL.md` | 游戏 UI 工作流程 7 步：看项目 → 屏幕栈与 HUD → 定风格 → 选控件 / 素材（夏夏 → 候选库 → 自己写）→ 游戏 UI 硬规则 → 许可 → 验收 |
 | `skills/game-ui/references/asset-map.md` | 夏夏库按游戏用途的素材映射 + API 速查 + 按游戏元素选候选库（UI、图标、3D、音频、字体）与许可表 |
