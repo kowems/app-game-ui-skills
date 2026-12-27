@@ -23,23 +23,24 @@
 | `skills/game-ui/references/hud-and-menus.md` | HUD / 菜单 / 缩放 / 焦点 / 可读性 / 事件驱动 / 引擎速记 / 验收步骤 |
 | `skills/game-ui/references/licenses.md` | 游戏向素材许可速查、避坑、署名模板 |
 | `skills/find_asset.py` | 可选检索脚本：按关键词 / 期号 / 是否可交互查本地素材库（需自备本地素材；Python 3.8+） |
-| `install.sh` | 一条命令把两个 skill 软链到全局 |
+| `install.sh` | 一条命令把两个 skill 软链到目标 skills 目录（默认 `~/.claude/skills`，可用 `--dir` 指定） |
 
 > 文档里推荐的候选库**本仓库没有附带代码或素材**，只在 references 里记了用途和许可速查。要用请去它们的官方仓库 / 官网获取，并自行核对许可，别用来路不明的搬运副本。
 
 ## 安装
 
-要求：[Claude Code](https://claude.com/claude-code)、git；用检索脚本才需要 Python 3.8+。
+要求：git；以及一个支持 `SKILL.md` 技能格式的 AI 编程助手（Claude Code、Codex、WorkBuddy 等都可以）。用检索脚本才需要 Python 3.8+。
 
 ```bash
 git clone https://github.com/kowems/app-game-ui-skills.git
 cd app-game-ui-skills
-./install.sh
+./install.sh                          # 默认装到 Claude Code 的 ~/.claude/skills/
+./install.sh --dir <你的skills目录>     # 用其他工具（Codex、WorkBuddy…）时指向它约定的 skills 目录
 ```
 
-`install.sh` 把 `skills/app-ui`、`skills/game-ui` 软链（快捷方式）到 `~/.claude/skills/`；想装到别处可设环境变量 `CLAUDE_SKILLS_DIR`。装完新开一个 Claude Code 会话，技能列表里就会出现 `app-ui` 和 `game-ui`，说“做个 APP 页面”“做个游戏 HUD”时会自动用上。
+`install.sh` 把 `skills/app-ui`、`skills/game-ui` 软链（快捷方式）到目标 skills 目录；不传 `--dir` 时，默认是环境变量 `CLAUDE_SKILLS_DIR` → `~/.claude/skills/`。装完新开一个会话，你的 AI 编程助手技能列表里就会出现 `app-ui` 和 `game-ui`，说“做个 APP 页面”“做个游戏 HUD”时会自动用上。
 
-不想跑脚本也可以手动装：
+不想跑脚本也可以手动装（下面以 Claude Code 的 `~/.claude/skills` 为例，换成你的工具约定的 skills 目录即可）：
 
 ```bash
 mkdir -p ~/.claude/skills
@@ -47,7 +48,7 @@ ln -sfn "$PWD/skills/app-ui" ~/.claude/skills/app-ui
 ln -sfn "$PWD/skills/game-ui" ~/.claude/skills/game-ui
 ```
 
-（如果 `~/.claude/skills/app-ui` 或 `game-ui` 已经是同名实体目录，先挪走或删掉。）
+（如果目标目录里 `app-ui` 或 `game-ui` 已经是同名实体目录，先挪走或删掉。）
 
 ### 让 AI 帮你装（复制这段 prompt）
 
@@ -56,8 +57,8 @@ ln -sfn "$PWD/skills/game-ui" ~/.claude/skills/game-ui
 ```text
 帮我安装 app-game-ui-skills 里的两个界面 skill（app-ui、game-ui）：
 1. 把 https://github.com/kowems/app-game-ui-skills.git 克隆到任意本地目录；
-2. 进入该目录运行 ./install.sh（把 skills/app-ui、skills/game-ui 软链到 ~/.claude/skills/；已有同名实体目录的话先挪走）；
-3. 确认 ~/.claude/skills/app-ui/SKILL.md 和 ~/.claude/skills/game-ui/SKILL.md 能读到，然后告诉我装好了。
+2. 把仓库里的 skills/app-ui、skills/game-ui 安装到你所用的 AI 编程工具约定的全局 skills 目录（可运行 ./install.sh --dir <目标目录> 软链过去；不确定这个工具的 skills 目录在哪就问我）；
+3. 确认目标目录下 app-ui/SKILL.md 和 game-ui/SKILL.md 能读到，然后告诉我装好了。
 ```
 
 ## 候选素材库清单

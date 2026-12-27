@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # 把 app-ui / game-ui 两个 skill 软链到全局 skills 目录。
 # 默认只装 skill（skill 会让 AI 去开源候选库找素材，不依赖本地素材库）。
-# 加 --with-xiaxia 才额外克隆可选的本地动效素材库 xiaxia-motion-library。
+# 用法：./install.sh [--dir <skills目录>] [--with-xiaxia]
 # 可设环境变量：
-#   CLAUDE_SKILLS_DIR  全局 skills 目录（默认 ~/.claude/skills）
+#   CLAUDE_SKILLS_DIR  全局 skills 目录（默认 ~/.claude/skills；也可用 --dir 指定）
 #   XIAXIA_LIB         已有的 xiaxia-motion-library 目录（默认 <本仓库>/xiaxia-motion-library）
 set -euo pipefail
 
@@ -13,23 +13,37 @@ LIB_DIR="${XIAXIA_LIB:-$REPO_DIR/xiaxia-motion-library}"
 LIB_URL="https://github.com/xiaxia-motion/xiaxia-motion-library"
 
 WITH_LIB=0
-if [ "$#" -gt 0 ]; then
-  for arg in "$@"; do
-    case "$arg" in
-      --with-xiaxia) WITH_LIB=1 ;;
-      -h|--help)
-        echo "用法：./install.sh [--with-xiaxia]"
-        echo "  （默认）只把两个 skill 软链到全局"
-        echo "  --with-xiaxia  额外克隆可选的本地动效素材库（约 83 MB）"
-        exit 0
-        ;;
-      *)
-        echo "未知参数：${arg}（可用：--with-xiaxia、--help）" >&2
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --with-xiaxia) WITH_LIB=1; shift ;;
+    --dir)
+      if [ "$#" -lt 2 ] || [ -z "$2" ]; then
+        echo "--dir 后面要跟目标 skills 目录的路径" >&2
         exit 2
-        ;;
-    esac
-  done
-fi
+      fi
+      SKILLS_DIR="$2"; shift 2
+      ;;
+    --dir=*)
+      SKILLS_DIR="${1#--dir=}"
+      if [ -z "$SKILLS_DIR" ]; then
+        echo "--dir 后面要跟目标 skills 目录的路径" >&2
+        exit 2
+      fi
+      shift
+      ;;
+    -h|--help)
+      echo "用法：./install.sh [--dir <skills目录>] [--with-xiaxia]"
+      echo "  （默认）只把两个 skill 软链到全局 skills 目录"
+      echo "  --dir <目录>   装到指定的 skills 目录（默认 \$CLAUDE_SKILLS_DIR 或 ~/.claude/skills）"
+      echo "  --with-xiaxia  额外克隆可选的本地动效素材库（约 83 MB）"
+      exit 0
+      ;;
+    *)
+      echo "未知参数：${1}（可用：--dir <目录>、--with-xiaxia、--help）" >&2
+      exit 2
+      ;;
+  esac
+done
 
 mkdir -p "$SKILLS_DIR"
 
@@ -46,7 +60,7 @@ done
 
 if [ "$WITH_LIB" != 1 ]; then
   echo
-  echo "新开一个 Claude Code 会话即可使用 app-ui / game-ui。"
+  echo "新开一个你的 AI 编程助手会话即可使用 app-ui / game-ui。"
   echo "（可选）还想要一份能离线翻、能直接拷进网页项目的本地动效素材库：./install.sh --with-xiaxia"
   exit 0
 fi
@@ -82,4 +96,4 @@ if [ -f "$LIB_DIR/catalog.json" ]; then
 fi
 
 echo
-echo "新开一个 Claude Code 会话即可使用 app-ui / game-ui。"
+echo "新开一个你的 AI 编程助手会话即可使用 app-ui / game-ui。"
