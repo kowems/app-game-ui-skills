@@ -92,7 +92,7 @@ fi
 if [ -f "$LIB_DIR/catalog.json" ]; then
   echo
   echo "验证检索脚本（列出最后 3 期）："
-  python3 "$REPO_DIR/skills/find_asset.py" --lib "$LIB_DIR" --notes | tail -3
+  python3 "$REPO_DIR/skills/app-ui/scripts/find_asset.py" --lib "$LIB_DIR" --notes | tail -3
 fi
 
 echo

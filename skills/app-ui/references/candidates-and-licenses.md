@@ -76,7 +76,7 @@
 ### 索引 / 其他
 
 - gresource（中文游戏素材索引，CC0-1.0）、awesome 列表类（列表本身许可另看）、LottieFiles（每个动画许可看作者设置，lottie-web 开源）。
-- 游戏向候选见 [`game-ui` skill 的 `references/licenses.md`](../../game-ui/references/licenses.md)。
+- 游戏向候选（2D / 3D / 音效等）不在本 skill 范围，见 game-ui skill 的许可速查（一起装时可用）。
 
 ## 三、许可避坑（贴在脑门上）
 

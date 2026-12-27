@@ -205,7 +205,7 @@
 
 ## 其他说明
 
-- 「夏夏可参考」里的组件来自 xiaxia-motion-library（MIT，**可选本地来源，没克隆就跳过**），克隆了可用 `python3 ../find_asset.py <关键词>` 搜；**25 期**的 GSAP / Motion / Lenis / NumberFlow 是原片示范，离线包本身用 Canvas 复刻、零依赖，真实接入这些库要自己安装并核许可（GSAP 在付费产品里要商业授权）。
-- 标「演示参考」的组件 `interaction=false`（09、12、13、14、15 期和 20 期部分包本身就是演示片），**只当视觉 / 提示词参考，别当可点控件推荐**；要现成可操作组件，先跑 `python3 ../find_asset.py <关键词> --interactive`（详见 [`xiaxia-controls.md`](xiaxia-controls.md)）。没标「演示参考」的都是可交互组件。
+- 「夏夏可参考」里的组件来自 xiaxia-motion-library（MIT，**可选本地来源，没克隆就跳过**），克隆了可用 `python3 scripts/find_asset.py <关键词>`（在 skill 目录下跑）搜；**25 期**的 GSAP / Motion / Lenis / NumberFlow 是原片示范，离线包本身用 Canvas 复刻、零依赖，真实接入这些库要自己安装并核许可（GSAP 在付费产品里要商业授权）。
+- 标「演示参考」的组件 `interaction=false`（09、12、13、14、15 期和 20 期部分包本身就是演示片），**只当视觉 / 提示词参考，别当可点控件推荐**；要现成可操作组件，先跑 `python3 scripts/find_asset.py <关键词> --interactive`（在 skill 目录下跑；详见 [`xiaxia-controls.md`](xiaxia-controls.md)）。没标「演示参考」的都是可交互组件。
 - 其他候选库（Magic UI、Uiverse 等）**未随本仓库附带**，许可与获取方式见 [`candidates-and-licenses.md`](candidates-and-licenses.md)。
 - 相关规则（时长、缓动、reduced-motion、无障碍）见 [`layout-and-feedback.md`](layout-and-feedback.md) 第 5、6 节。

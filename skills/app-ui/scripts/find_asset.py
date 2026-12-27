@@ -4,22 +4,22 @@
 素材库位置（按优先级）：
   1. --lib 参数
   2. 环境变量 XIAXIA_LIB
-  3. 本仓库根目录下的 xiaxia-motion-library/（skills/ 的上一级）
+  3. 从本脚本所在目录往上找 xiaxia-motion-library/（仓库根目录那份会被找到）
   4. 当前目录下的 xiaxia-motion-library/
 1、2 是你明确指定的路径：里面没有 catalog.json 就直接报错，不会静默改用 3、4。
 
 退出码：0 有结果；1 没找到；2 路径 / 期号等参数有问题。
 
-还没克隆的话，在仓库根目录执行：
+还没克隆的话，在仓库根目录（或当前目录）执行：
   git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library
 
-用法：
-  python3 skills/find_asset.py 导航
-  python3 skills/find_asset.py --note 37
-  python3 skills/find_asset.py --interactive 加载
-  python3 skills/find_asset.py --notes
-  python3 skills/find_asset.py --json 开关
-  python3 skills/find_asset.py --lib /path/to/xiaxia-motion-library 点赞
+用法（在本 skill 目录下跑）：
+  python3 scripts/find_asset.py 导航
+  python3 scripts/find_asset.py --note 37
+  python3 scripts/find_asset.py --interactive 加载
+  python3 scripts/find_asset.py --notes
+  python3 scripts/find_asset.py --json 开关
+  python3 scripts/find_asset.py --lib /path/to/xiaxia-motion-library 点赞
 """
 from __future__ import annotations
 
@@ -28,10 +28,23 @@ import json
 import os
 import sys
 
-SKILLS_DIR = os.path.dirname(os.path.realpath(__file__))
-REPO_DIR = os.path.dirname(SKILLS_DIR)
+SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
 LIB_NAME = "xiaxia-motion-library"
 CLONE_URL = "https://github.com/xiaxia-motion/xiaxia-motion-library"
+
+
+def default_lib_candidates() -> list[str]:
+    """没指定 --lib / XIAXIA_LIB 时按顺序找：脚本所在目录起逐级往上，然后是当前目录。"""
+    out: list[str] = []
+    d = SCRIPT_DIR
+    while True:
+        out.append(os.path.join(d, LIB_NAME))
+        parent = os.path.dirname(d)
+        if parent == d:
+            break
+        d = parent
+    out.append(os.path.join(os.getcwd(), LIB_NAME))
+    return out
 
 
 def resolve_lib_dir(explicit: str | None = None) -> tuple[str | None, str | None]:
@@ -49,7 +62,7 @@ def resolve_lib_dir(explicit: str | None = None) -> tuple[str | None, str | None
             f"{src} 指向的目录里没有 catalog.json：{named}\n"
             f"请检查路径（要指到 {LIB_NAME} 目录本身），或去掉 {src} 用默认位置。"
         )
-    for path in (os.path.join(REPO_DIR, LIB_NAME), os.path.join(os.getcwd(), LIB_NAME)):
+    for path in default_lib_candidates():
         if os.path.isfile(os.path.join(path, "catalog.json")):
             return os.path.abspath(path), None
     return None, None
@@ -86,8 +99,8 @@ def main(argv: list[str] | None = None) -> int:
             lib_err
             or (
                 f"找不到 {LIB_NAME}（目录里要有 catalog.json）。\n"
-                f"请先克隆夏夏动效库：\n"
-                f"  git clone --depth 1 {CLONE_URL} {os.path.join(REPO_DIR, LIB_NAME)}\n"
+                f"请先克隆夏夏动效库（放到当前目录或仓库根目录）：\n"
+                f"  git clone --depth 1 {CLONE_URL} {LIB_NAME}\n"
                 f"或者用 --lib <路径> / 环境变量 XIAXIA_LIB 指向已有目录。"
             ),
             file=sys.stderr,

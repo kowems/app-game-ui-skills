@@ -8,7 +8,7 @@
 - 笔记：`notes/note-01.md` ~ `note-37.md`；离线包：`zips/<id>.zip`（解压双击 `index.html` 可断网看）；单文件源码：`source/<id>.js`（如 `source/37-nav-bookmark.js`）。
 - **整期打包 zip**（一次拿全该期所有款，不在 catalog 里）：`32-afterglow`、`33-sliders`、`34-knobs`、`35-likes`、`36-pull-refresh`、`37-bottom-nav`。
 - **zip 内部布局**：1~28 期解压后文件在根目录；29~37 期解压后是同名子目录（如 `37-nav-bookmark/effect.js`），32 期是 `32-glow-*/effect.js`。复制前先看清路径。
-- 搜索：`python3 skills/find_asset.py <关键词>`（在本仓库根目录跑；装到 `~/.claude/skills/` 后可用 `python3 ~/.claude/skills/app-ui/../find_asset.py <关键词>`），常用参数 `--note 37`、`--notes`、`--interactive`、`--json`、`--limit 0`。
+- 搜索：`python3 scripts/find_asset.py <关键词>`（在本 skill 目录下跑；装到 `~/.claude/skills/` 后可用 `python3 ~/.claude/skills/app-ui/scripts/find_asset.py <关键词>`），常用参数 `--note 37`、`--notes`、`--interactive`、`--json`、`--limit 0`。
 
 ## 一、可以直接挂到自己页面上的（有统一接口，首选）
 

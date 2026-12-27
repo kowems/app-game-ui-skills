@@ -4,7 +4,7 @@
 
 ## 一、按游戏界面元素选候选库（默认先看这里）
 
-下面只列游戏 UI 常用的（许可核对日期 2026-12-26）；APP 向候选见 [`app-ui` 的 `references/candidates-and-licenses.md`](../../app-ui/references/candidates-and-licenses.md)。挑中哪个 → 去官方仓库 / 官网下载，核对包内 `LICENSE` / `SOURCE.md` 再引入，别用来路不明的搬运包。
+下面只列游戏 UI 常用的（许可核对日期 2026-12-26）；APP 向候选见 app-ui skill 的选库表（一起装时可用）。挑中哪个 → 去官方仓库 / 官网下载，核对包内 `LICENSE` / `SOURCE.md` 再引入，别用来路不明的搬运包。
 
 ### 先按游戏界面元素挑库
 
@@ -83,7 +83,7 @@
 ## 二、可选本地来源：夏夏动效库（克隆了才用）
 
 只有本地已克隆夏夏库时才看这一节。位置：默认仓库根目录 `xiaxia-motion-library/`（没克隆就在仓库根目录跑 `git clone --depth 1 https://github.com/xiaxia-motion/xiaxia-motion-library xiaxia-motion-library`），也可用环境变量 `XIAXIA_LIB` 或 `--lib` 指到别处。
-搜索：`python3 skills/find_asset.py <关键词>`（在本仓库根目录跑；装到全局后可用 `python3 ~/.claude/skills/game-ui/../find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`、`--json`）。
+搜索：`python3 scripts/find_asset.py <关键词>`（在本 skill 目录下跑；装到全局后可用 `python3 ~/.claude/skills/game-ui/scripts/find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`、`--json`）。
 数据：`catalog.json`（352 条：`note`、`id`、`name`、`interaction`、`hasInteractiveSubpage`、`zip`、`sourceFile`、`notePage`、`tools`、`implementation`、`onlineSource`、`liveUrl`、`durationSeconds`）；说明：`notes/note-XX.md`；离线包：`zips/<id>.zip`；源码：`source/<id>.js`。
 整期打包 zip（一次拿全该期，不在 catalog 里）：`32-afterglow`、`33-sliders`、`34-knobs`、`35-likes`、`36-pull-refresh`、`37-bottom-nav`。zip 内部布局：1~28 期文件在根目录，29~37 期在同名子目录（如 `37-nav-bookmark/effect.js`），32 期在 `32-glow-*/`。
 

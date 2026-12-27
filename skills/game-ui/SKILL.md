@@ -1,7 +1,10 @@
 ---
 name: game-ui
-description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商店、血条、进度条、按钮、加载、摇杆旋钮、计分等）时使用：按游戏界面元素从候选素材库挑美术/控件与风格（像素 UI 包、图标、3D、音效、字体等），按分辨率缩放、安全区、手柄/键盘焦点、可读性、反馈动效规则落地，并核对商用许可。用户说"做游戏 UI/HUD/菜单/界面""血条/按钮/加载动画/暂停页/结算页""像素风/复古风 UI""界面看不清/点不到/不好看"时都应使用。不用于普通 APP 页面（用 app-ui）；装了 game-ui-ux 时配合使用（它管引擎布局/焦点细节，本 skill 管素材选型、风格统一、网页/Canvas 落地与验收）。
+description: 做游戏界面（HUD、主菜单、暂停/设置/结算/背包/商店、血条、进度条、按钮、加载、摇杆旋钮、计分等）时使用：按游戏界面元素从候选素材库挑美术/控件与风格（像素 UI 包、图标、3D、音效、字体等），按分辨率缩放、安全区、手柄/键盘焦点、可读性、反馈动效规则落地，并核对商用许可。用户说"做游戏 UI/HUD/菜单/界面""血条/按钮/加载动画/暂停页/结算页""像素风/复古风 UI""界面看不清/点不到/不好看"时都应使用。不用于普通 APP 页面（用 app-ui）；装了 game-ui-ux 时配合使用（它管引擎布局/焦点细节，本 skill 管素材选型、风格统一与落地验收）。
 license: MIT
+metadata:
+  display_name: 游戏 UI 界面设计
+  display_description: 做游戏 HUD / 菜单 / 结算 / 背包 / 商店界面：按界面元素从开源素材库挑美术、控件和音效，按硬规则落地。
 ---
 
 # 游戏 UI：按界面元素去开源素材库找现成美术与控件
@@ -68,7 +71,7 @@ license: MIT
 
 **② 可选补充：本地已克隆夏夏动效库时**（MIT；只覆盖网页 Canvas 控件这一类，**没克隆就跳过这步**）：
 
-- 搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（装到全局后是 `python3 ~/.claude/skills/game-ui/../find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`）。游戏用途映射和每个组件 API 见 [`references/asset-map.md`](references/asset-map.md) 第二节。
+- 搜：`python3 scripts/find_asset.py <关键词>`（在本 skill 目录下跑；装到全局后是 `python3 ~/.claude/skills/game-ui/scripts/find_asset.py <关键词>`；支持 `--note 37`、`--notes`、`--interactive`）。游戏用途映射和每个组件 API 见 [`references/asset-map.md`](references/asset-map.md) 第二节。
 - **血条 / 经验条 / 蓄力条 / 读条 → 27 期进度条（10 种材质：`liquid`、`fuse`、`magma`、`cyber`…）或 32 期 `ag-progress`**；加载 / 过场 → 30 期；倒计时 / 计时 → 31 期。
 - 现成可直接接的：底部导航（37 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞 / 连击（35 `XiaxiaLikes.*`）、旋钮 / 档位（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）；整套模板在 16~21 期。
 - 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 复制 `effect.js`（需要时加 `sound.js`、`style.css`、`vendor/`）→ **接口分期号**：33~37 期照包内 `README.md` 调 `mount(canvas, 选项)`、卸载 `destroy()`；30/31 期是全局 `drawLoading/drawClock(canvas, position, options)`；32 期是 Web Components；26~29 期整包 iframe 或改 `viewer.js`；16~21 期是播放器包（`window.singleEffect.seek(秒)/play()/pause()`，20 期另有 `NeoEffect.draw`）。保留 `LICENSE.txt` 和 `vendor/` 第三方库许可。

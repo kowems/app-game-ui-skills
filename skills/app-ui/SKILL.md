@@ -1,7 +1,10 @@
 ---
 name: app-ui
-description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序、后台页面）时使用：按场景从候选素材库挑视觉风格和现成 UI 控件/动效（组件库、复古系统 CSS、图标、插画、字体等；装了 design-md 时还有 84 套品牌设计规范），按触控尺寸、安全区、对比度、状态与反馈规则落地，并核对素材商用许可。用户说"做 APP 界面/页面/组件""帮我设计一个 App/H5""仿 XX 品牌风格""加底部导航、下拉刷新、点赞、滑块、开关、进度条、加载动画、设置页、悬停子菜单""做表单/注册登录页/输入框/验证码/文件上传/日期选择""加动效/动画（聚光灯、滚动显现、数字递增、打字机、跑马灯…）""界面不好看/不好用/重新设计"时都应使用。不用于游戏界面（用 game-ui）。
+description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序、后台页面）时使用：按场景从候选素材库挑视觉风格和现成 UI 控件/动效（组件库、复古 CSS、图标、插画、字体等），按触控尺寸、安全区、对比度、状态与反馈落地，并核对素材商用许可。用户说"做 APP 界面/页面/组件""设计 App/H5""仿 XX 品牌风格""加底部导航、下拉刷新、点赞、开关、进度条、加载动画、设置页、悬停子菜单""做表单/注册登录页/输入框/验证码/文件上传/日期选择""加动效/动画（聚光灯、滚动显现、数字递增、打字机）""界面不好看/不好用/重新设计"时都应使用。不用于游戏界面（用 game-ui）。
 license: MIT
+metadata:
+  display_name: APP UI 界面设计
+  display_description: 做或改版 APP / H5 / 小程序 / 后台界面：按场景从开源素材库挑控件、动效和风格，按硬规则落地。
 ---
 
 # APP UI：按场景去开源素材库找现成 UI
@@ -59,7 +62,7 @@ license: MIT
 
 **② 可选补充：本地已克隆夏夏动效库时**（MIT；只覆盖网页 Canvas 控件这一类，**没克隆就跳过这步**）：
 
-- 搜：`python3 <本 skill 目录>/../find_asset.py <关键词>`（装到全局后是 `python3 ~/.claude/skills/app-ui/../find_asset.py <关键词>`；支持 `--note 37`、`--notes` 看总览、`--interactive`）。完整清单和 API 见 [`references/xiaxia-controls.md`](references/xiaxia-controls.md)。
+- 搜：`python3 scripts/find_asset.py <关键词>`（在本 skill 目录下跑；装到全局后是 `python3 ~/.claude/skills/app-ui/scripts/find_asset.py <关键词>`；支持 `--note 37`、`--notes` 看总览、`--interactive`）。完整清单和 API 见 [`references/xiaxia-controls.md`](references/xiaxia-controls.md)。
 - 它擅长的是这几个别处不好找的控件：底部导航（37 `XiaxiaNav.*`）、下拉刷新（36 `XiaxiaPull.*`）、点赞（35 `XiaxiaLikes.*`）、旋钮（34 `XiaxiaKnobs.*`）、滑块（33 `XiaxiaSliders.*`）、加载（30 `drawLoading`）、时钟（31 `drawClock`）、浮光 Web Components（32）；开关（26）、进度条（27）、音量（28）、按钮（29）、键盘（22）、卡片（23）。
 - 接入：解压 `xiaxia-motion-library/zips/<id>.zip` → 复制该组 `effect.js`（需要时加 `sound.js`、`style.css`、`vendor/`）→ **接口分期号，别一律当 `mount` 用**：33~37 期照包内 `README.md` 用 `mount(canvas, 选项)`、卸载 `destroy()`；30/31 期是全局 `drawLoading/drawClock(canvas, position, options)`；32 期是 Web Components；16~21 期是播放器包（`window.singleEffect.seek(秒)/play()/pause()`，20 期另有 `NeoEffect.draw(ctx, 原片秒数)`）；26~29 期整包 iframe 或照 README 改 `viewer.js`。再分发保留 `LICENSE.txt` 和 `vendor/` 第三方许可。
 - zip 内部布局：1~28 期解压后文件在根目录，29~37 期在同名子目录（如 `37-nav-bookmark/effect.js`）；想一次拿全某期用整期包 `32-afterglow`、`33-sliders`、`34-knobs`、`35-likes`、`36-pull-refresh`、`37-bottom-nav`（不在 catalog 里）。

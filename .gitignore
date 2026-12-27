@@ -1,6 +1,9 @@
 # 可选的本地素材库（install.sh --with-xiaxia 才克隆），不入库
 xiaxia-motion-library
 
+# pack.sh 打出的 zip（给豆包上传用），不入库
+dist/
+
 # Python / macOS
 __pycache__/
 *.pyc

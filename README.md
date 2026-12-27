@@ -22,15 +22,16 @@
 | `skills/game-ui/references/asset-map.md` | **选库主表**：按游戏界面元素挑库 + 候选素材表（2D / 像素 UI / 3D / 音频 / 图标字体，含许可） |
 | `skills/game-ui/references/hud-and-menus.md` | HUD / 菜单 / 缩放 / 焦点 / 可读性 / 事件驱动 / 引擎速记 / 验收步骤 |
 | `skills/game-ui/references/licenses.md` | 游戏向素材许可速查、避坑、署名模板 |
-| `skills/find_asset.py` | 可选检索脚本：按关键词 / 期号 / 是否可交互查本地素材库（需自备本地素材；Python 3.8+） |
+| `skills/app-ui/scripts/find_asset.py`（`game-ui/scripts/` 里有同名副本） | 可选检索脚本：按关键词 / 期号 / 是否可交互查本地素材库（需自备本地素材；Python 3.8+） |
 | `install.sh` | 一条命令把两个 skill 软链到目标 skills 目录（默认 `~/.claude/skills`，可用 `--dir` 指定） |
+| `pack.sh` | 把两个 skill 打成 zip（`dist/app-ui.zip`、`dist/game-ui.zip`，`SKILL.md` 在压缩包根目录），用于豆包客户端「上传技能」 |
 | `.claude-plugin/marketplace.json`、`.claude-plugin/plugin.json` | Claude Code 插件市场 / 插件清单：让 `/plugin marketplace add` 能直接安装两个 skill |
 
 > 文档里推荐的候选库**本仓库没有附带代码或素材**，只在 references 里记了用途和许可速查。要用请去它们的官方仓库 / 官网获取，并自行核对许可，别用来路不明的搬运副本。
 
 ## 安装
 
-仓库按标准 skill 格式组织（每个 skill 一个文件夹，里面有 `SKILL.md` 和 `references/`），下面三种装法任选一种就行（别重复装，否则技能列表里会有两份）。
+仓库按标准 skill 格式组织（每个 skill 一个文件夹，里面有 `SKILL.md`、`references/`、`scripts/`），下面四种装法任选一种就行（别重复装，否则技能列表里会有两份）。
 
 ### 方式一：skills CLI（一条命令，支持 Claude Code / Codex / Cursor / OpenCode 等几十个工具）
 
@@ -79,6 +80,14 @@ ln -sfn "$PWD/skills/game-ui" ~/.claude/skills/game-ui
 
 装完新开一个会话，你的 AI 编程助手技能列表里就会出现 `app-ui` 和 `game-ui`，说“做个 APP 页面”“做个游戏 HUD”时会自动用上。
 
+### 方式四：豆包（豆包工作客户端，手动上传）
+
+豆包工作（电脑客户端「工作任务」模式）的技能格式和这里一致，就是同一套 Agent Skills 标准（文件夹里要有 `SKILL.md`，开头是 YAML 的 `name` 和 `description`）。豆包目前不在 skills CLI 的支持列表里，所以这条要在豆包客户端里手动传：
+
+1. 把仓库克隆下来（或点 GitHub 的 **Code → Download ZIP** 解压），拿到 `skills/app-ui`、`skills/game-ui` 两个文件夹；也可以运行 `./pack.sh`，用它在 `dist/` 里打好的 `app-ui.zip`、`game-ui.zip`。
+2. 打开豆包客户端 → 左侧「插件·技能·伙伴」→「技能」→ 右上角「+ 添加」→「上传技能」→ 选 `skills/app-ui` 文件夹（或 `dist/app-ui.zip`）；再传一次 `skills/game-ui`（或 `dist/game-ui.zip`）。
+3. 使用时在对话框里输入 `/` 或 `@` 搜 `app-ui` / `game-ui` 来指定技能，不指定时豆包会按需求自动匹配。
+
 ### 让 AI 帮你装（复制这段 prompt）
 
 把下面这段直接发给你的 AI 编程助手：
@@ -89,7 +98,8 @@ ln -sfn "$PWD/skills/game-ui" ~/.claude/skills/game-ui
    - Claude Code：在会话里运行 /plugin marketplace add kowems/app-game-ui-skills，再 /plugin install app-game-ui@app-game-ui-skills；
    - 其他支持 skills CLI 的工具（Codex、Cursor、OpenCode 等）：运行 npx skills add kowems/app-game-ui-skills --skill '*' -g -a <工具名>；
 2. 标准方式用不了时：把 https://github.com/kowems/app-game-ui-skills.git 克隆到任意本地目录，把 skills/app-ui、skills/game-ui 软链到工具约定的全局 skills 目录（可运行 ./install.sh --dir <目标目录>）；
-3. 确认 app-ui/SKILL.md 和 game-ui/SKILL.md 能读到，然后告诉我装好了。
+3. 如果你用的是豆包工作客户端（不能放 skills 目录）：把仓库克隆下来运行 ./pack.sh，生成 dist/app-ui.zip、dist/game-ui.zip，然后告诉我文件在哪，我在豆包 插件·技能·伙伴 → 技能 → + 添加 → 上传技能 里分别上传；
+4. 确认 app-ui/SKILL.md 和 game-ui/SKILL.md 能读到，然后告诉我装好了。
 ```
 
 ## 候选素材库清单
