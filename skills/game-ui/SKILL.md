@@ -35,7 +35,7 @@ metadata:
 - HUD 锚定四角 / 边缘，不写死坐标；统一参考分辨率（常见 1920×1080）和缩放策略（`expand` / letterbox）；血条、计时、提示等关键信息放进安全区（避开刘海、圆角、手柄提示条）；装饰可以出血。
 - HUD 由**事件驱动**更新（`health_changed`、`score_changed` 等信号 / 事件），不要每帧轮询；连接时先设一次初始值。
 - 暂停时游戏停、菜单不能停：暂停菜单的动画和输入用真实时间（不随 `timeScale = 0` 冻住）。
-- 细节做法（含 Godot / Unity / Cocos / 网页 Canvas 速记）见 [`references/hud-and-menus.md`](references/hud-and-menus.md)；如果环境里有 `game-ui-ux` skill，布局 / 焦点 / 缩放按它执行。
+- 细节做法（含 Godot / Unity / Cocos / 网页 Canvas 速记）见 [`references/hud-and-menus.md`](references/hud-and-menus.md)；如果环境里有 `game-ui-ux` skill，布局 / 焦点 / 缩放按它执行（没装、想要更细的引擎代码：按「搭档 skill」一节装）。
 
 ### 3. 定一套和游戏美术一致的视觉风格
 
@@ -88,7 +88,7 @@ metadata:
 - **触屏要够大**：可点目标 ≥ 44~48px（按逻辑像素换算）；别把按钮放在刘海 / Home 指示条上。
 - **像素风 UI 用整数倍缩放**，避免半像素发虚、抖动；文字用像素字体时也要对齐像素网格。
 - **本地化留余量**：按钮和标签别写死宽度，预留约 30% 长度；用字符串表。
-- **反馈动效**：按钮按下 / 悬停有即时反馈（缩放、高亮、音效）；界面转场 150~300ms；震动 / 闪屏按 `game-feel` 的强度分级，并给"减弱震动 / 减弱闪烁"开关；不要动画挡住输入。
+- **反馈动效**：按钮按下 / 悬停有即时反馈（缩放、高亮、音效）；界面转场 150~300ms；震动 / 闪屏按 `game-feel` 的强度分级（没装就保持轻微、短促，见「搭档 skill」一节），并给"减弱震动 / 减弱闪烁"开关；不要动画挡住输入。
 - **暂停**：暂停菜单自身必须能动、能点（用真实时间）。
 - **设置页**：一项一行、名称左控件右，整行可聚焦可点；别给整页再套大卡片；每组加组标题，组间留白 > 组内留白；删除存档 / 重置进度单独放最后一组；顺序填写的表单（命名、注册）用上下排。
 
@@ -115,23 +115,28 @@ metadata:
 
 ### 7. 验收（别只看代码，要看画面）
 
-- **关键画面截图**：标题、战斗中（HUD 全显）、暂停、设置、结算、弹窗各截一张；检查文字重叠 / 截断 / 太淡 / 太小 / 一闪而过 / 多余（有 `auditing-game-screen-readability` 时用它审）。
+- **关键画面截图**：标题、战斗中（HUD 全显）、暂停、设置、结算、弹窗各截一张；检查文字重叠 / 截断 / 太淡 / 太小 / 一闪而过 / 多余（有 `auditing-game-screen-readability` 就用它审；没装且想用按「搭档 skill」一节装）。
 - **多分辨率扫一遍**：至少 1280×720、1920×1080、2560×1080；竖屏游戏加 1080×2340。看裁切、遮挡、安全区、HUD 是否压住可玩区。
 - **焦点走查**：不用鼠标 / 触摸，从标题走到结算：打开、上下左右、返回、重开；确认始终有可见焦点、弹窗焦点不逃逸、关闭后焦点还原。
-- **意图可读性**（可选）：用 `gating-intent-legibility` 采样画面，让没看过设计的人说出目标、选项、风险。
-- **网页游戏**：用 `smoke-testing-web-games` / `web-game-playtest` 跑一遍加载、待机、输入、重开，抓控制台报错。
+- **意图可读性**（进阶可选）：用 `gating-intent-legibility` 采样画面，让没看过设计的人说出目标、选项、风险（没装按「搭档 skill」一节装；一般 UI 任务可以跳）。
+- **网页游戏**：用 `smoke-testing-web-games` / `web-game-playtest` 跑一遍加载、待机、输入、重开，抓控制台报错（没装按「搭档 skill」一节装；装不上就手动走一遍）。
 - 交付时列：用了哪些素材（期号 + 组件 id / 候选来源）、许可与署名、改了哪些文件、已验证的平台 / 分辨率、没做或待确认项。
 
-## 与其他 skill 配合
+## 搭档 skill（用到再装）
 
-- `game-ui-ux`：HUD / 菜单的布局、缩放、安全区、手柄焦点、屏幕栈细节（本 skill 的默认搭档）。
-- `game-feel`：按钮弹性、转场、震动 / 顿帧等手感（HUD 反馈别盖过玩法）。
-- `auditing-game-screen-readability`：审关键画面是否重叠 / 截断 / 太淡 / 太小 / 太短。
-- `gating-intent-legibility`：测没玩过的人能不能从画面读出目标 / 选项 / 风险。
-- `create-game-assets`：缺的图标 / 精灵 / 贴图制作或采集。
-- `game-docs`：把界面 / 流程写进 GDD。
-- `smoke-testing-web-games`、`web-game-playtest`：网页游戏冒烟和试玩。
-- 普通 APP 界面 → `app-ui`。
+下面这些不是必须的，本 skill 自带规则能独立跑完。用到哪一项、环境里又没有（技能列表里看不到）时，先按表里的命令装，或者告诉用户装；装完重开会话生效，装不上（如豆包客户端）就跳过，按本 skill 自带规则做。
+
+| 什么时候用到 | skill | 没装时怎么装 |
+| :--- | :--- | :--- |
+| HUD / 菜单的布局、缩放、安全区、手柄焦点、屏幕栈，细到引擎代码（默认搭档，做游戏界面时值得装） | `game-ui-ux` | `npx skills add gamedev-skills/awesome-gamedev-agent-skills --skill game-ui-ux -g` |
+| 按钮弹性、转场、震动 / 顿帧等手感的强度分级（HUD 反馈别盖过玩法） | `game-feel` | `npx skills add gamedev-skills/awesome-gamedev-agent-skills --skill game-feel -g` |
+| 验收时审关键画面是否重叠 / 截断 / 太淡 / 太小 / 太短 | `auditing-game-screen-readability` | `npx skills add abagames/agentic-gamedev-skills --skill auditing-game-screen-readability -g` |
+| 测没玩过的人能不能从画面读出目标 / 选项 / 风险（进阶可选） | `gating-intent-legibility` | `npx skills add abagames/agentic-gamedev-skills --skill gating-intent-legibility -g` |
+| 缺的图标 / 精灵 / 贴图，要制作或采集 | `create-game-assets` | `npx skills add gamedev-skills/awesome-gamedev-agent-skills --skill create-game-assets -g` |
+| 网页游戏冒烟：加载、待机、输入、重开，抓控制台报错 | `smoke-testing-web-games` | `npx skills add abagames/agentic-gamedev-skills --skill smoke-testing-web-games -g` |
+| 网页游戏真实输入试玩 + 截图 + 状态核对 | `web-game-playtest` | `npx skills add gamedev-skills/awesome-gamedev-agent-skills --skill web-game-playtest -g` |
+
+- 其他配合：`game-docs`（把界面 / 流程写进 GDD）；普通 APP 界面 → `app-ui`。
 
 ## 参考文件
 

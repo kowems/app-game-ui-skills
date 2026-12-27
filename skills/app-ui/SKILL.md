@@ -31,7 +31,7 @@ metadata:
 
 ### 2. 定一套视觉方向（只选一套，别混）
 
-- **用户点名品牌**（Apple、Stripe、Notion…）→ 用 `design-md` skill（可选搭档，若已安装）：读 `~/.claude/skills/design-md/collection/design-md/<品牌>/DESIGN.md`，颜色、字体、圆角、间距、阴影照文件来，不要混自己的审美。
+- **用户点名品牌**（Apple、Stripe、Notion…）→ 环境里有 `design-md` skill 就按它来：读它目录下的 `collection/design-md/<品牌>/DESIGN.md`（定位方法看它的 SKILL.md）；没装就从 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 取 `design-md/<品牌>/DESIGN.md`（`git clone --depth 1` 即可）。颜色、字体、圆角、间距、阴影照文件来，不要混自己的审美。
 - **用户没点名** → 从下面方向里挑 3 个，各一句话说气质和适合场景，让用户选；或按需求直接定一个并说明理由：
   - 黑白极简、几何风、新拟物、玻璃拟态 / 浮光、新粗野主义、弥散光、黏土、赛博霓虹、杂志排版、像素、手绘涂鸦、瑞士平面、Y2K、复古系统风（Win98 / XP / 老 Mac）；
   - 每种风格去哪找现成实现：复古系统风 → 98.css / XP.css / 7.css / NES.css / system.css；玻璃 / 霓虹 / 强动效 → Magic UI、Cult UI、Animata、React Bits；极简 / 几何 / 新拟物 → Origin UI、HyperUI、Uiverse Galaxy（详见第 3 步选库表）。本地已克隆夏夏库时，它按风格分了整期模板（16 几何、17 冰蓝拟物、18 黑白极简、19 新拟物、20 新粗野、21 弥散光、32 浮光；11 期另有 12 种风格对照），可当视觉参考。
@@ -113,15 +113,20 @@ metadata:
 ### 6. 自检与交付
 
 - 至少看 3 个手机宽度（375 / 390 / 430）和 1 个宽屏：不溢出、不遮挡；底部导航不压内容；键盘弹出不挡输入框。
-- 过一遍 `references/layout-and-feedback.md` 末尾的检查清单；装了 `web-design-guidelines` / `impeccable` 时可再审一次。
+- 过一遍 `references/layout-and-feedback.md` 末尾的检查清单；想再严一点：有 `web-design-guidelines` / `impeccable` 就用它复检，没装且想用按「搭档 skill」一节装。
 - 交付时列清楚：用了哪些素材（期号 + 组件 id）、各是什么许可、改了哪些文件、没做或待确认项。
 
-## 与其他 skill 配合
+## 搭档 skill（用到再装）
 
-- 品牌视觉规范 → `design-md`（弹层 / 反馈选型另见它的 `references/ui-feedback-components.md`）。
-- 做完复检 → `web-design-guidelines`、`impeccable`。
-- 图表 → `dataviz`。
-- 游戏界面 → `game-ui`。
+下面这些不是必须的，本 skill 自带规则能独立跑完。用到哪一项、环境里又没有（技能列表里看不到）时，先按表里的命令装，或者告诉用户装；装完重开会话生效，装不上（如豆包客户端）就跳过，按本 skill 自带规则做。
+
+| 什么时候用到 | skill | 没装时怎么装 |
+| :--- | :--- | :--- |
+| 用户点名品牌风格（Apple、Stripe、Notion…）；弹层 / 反馈选型要更细的规则 | `design-md` | 没有公开安装包：直接取 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 里的 `design-md/<品牌>/DESIGN.md` 当规范（见第 2 步；弹层 / 反馈选型另见它的 `references/ui-feedback-components.md`） |
+| 做完界面复检、想更严（可选） | `web-design-guidelines` | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g` |
+| 深度审设计 / 精修（可选） | `impeccable` | `npx impeccable install` |
+
+- 其他配合：图表 → `dataviz`；游戏界面 → `game-ui`。
 
 ## 参考文件
 

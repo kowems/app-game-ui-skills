@@ -19,7 +19,7 @@
 | 品牌 / 品牌 logo | Simple Icons | CC0，但商标仍受各品牌规范约束 |
 | 插画 / 空状态 / 头像 / 表情 / 照片 | unDraw；Open Doodles / Open Peeps / Humaaans；DiceBear、Boring Avatars；Fluent Emoji、Noto Emoji、Twemoji、OpenMoji；Pexels / Unsplash | 逐个看（多数 CC0 / MIT / 免费商用，注意 unDraw、DiceBear 风格、OpenMoji 的限制） |
 | 中文字体 / 西文字体 | Google Fonts、Fontsource；霞鹜文楷、得意黑、思源黑体 / 宋体；MiSans、阿里巴巴普惠体、站酷字库 | OFL 1.1 / 官网免费商用（逐个看） |
-| 品牌设计规范（配色、字号、组件范式） | `design-md` skill（84 套品牌 DESIGN.md，装了就用） | 只作设计参考，不复制品牌素材 |
+| 品牌设计规范（配色、字号、组件范式） | `design-md` skill（84 套品牌 DESIGN.md，装了就用；没装取 VoltAgent/awesome-design-md 里的同名文件） | 只作设计参考，不复制品牌素材 |
 | 免费 Lottie 动画 | LottieFiles（播放器 lottie-web 开源） | 每个动画看作者设置 |
 | 想按免费游戏/UI 素材导航找别的 | gresource（中文索引）；awesome 列表类 | 索引本身 CC0，素材逐个看 |
 | 网页 Canvas 控件（底部导航、下拉刷新、点赞、旋钮、滑块…） | 本地已克隆的夏夏动效库（**可选**，见第五节与 [`xiaxia-controls.md`](xiaxia-controls.md)） | MIT，个别第三方素材另看 |

@@ -1,6 +1,6 @@
 # 游戏 UI：HUD / 菜单 / 缩放 / 焦点 / 可读性
 
-引擎无关规则，最后附 Godot / Unity / Cocos / 网页 Canvas 速记。配合 `game-ui-ux` 使用（它给更细的引擎代码）；本文件侧重能直接照着检查的做法。
+引擎无关规则，最后附 Godot / Unity / Cocos / 网页 Canvas 速记。配合 `game-ui-ux` 使用（它给更细的引擎代码；没装可跳过，或按 SKILL.md「搭档 skill」一节装）；本文件侧重能直接照着检查的做法。
 
 ## 1. 屏幕流：用栈，不用布尔开关
 
@@ -151,7 +151,7 @@ update() { healthBar.value = player.hp / player.maxHp; }
 
 **网页游戏额外**
 
-- [ ] `smoke-testing-web-games` / `web-game-playtest` 跑加载、待机、输入、重开，控制台无报错。
+- [ ] `smoke-testing-web-games` / `web-game-playtest` 跑加载、待机、输入、重开，控制台无报错（没装先按 SKILL.md「搭档 skill」一节装，或手动走一遍）。
 - [ ] 断网可用；复制进来的素材只包含需要的文件。
 
 **素材与合规**

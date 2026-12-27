@@ -274,15 +274,24 @@ ln -sfn "$PWD/skills/game-ui" ~/.claude/skills/game-ui
 | :--- | :--- | :--- |
 | [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library) | 352 组网页 Canvas 控件 / 动效（底部导航、下拉刷新、点赞、滑块、旋钮、加载…）的作品集式素材库；**本仓库不附带**，需要时自行克隆到本地，skill 会把它当可选补充；控件速查与接入说明在 references 里 | 原创代码 **MIT**（保留 `LICENSE.txt`）；第 20 期 6 个包的建筑照片是 **CC BY-SA**（闭源产品要换图）；细节见 references 的许可表 |
 
-## 可选搭配
+## 可选搭配（用到时才装）
 
-下面这些 skill 不是本仓库的一部分；环境里装了的话，workflow 会自动提示配合使用：
+下面这些 skill 不是本仓库的一部分，也不是必须的——两个 skill 自带规则就能独立跑完。**用到哪一项、环境里又没有时，skill 里写明了对应安装命令**（也可以照下表直接装；装完重开会话生效）：
 
-- `design-md`：84 套品牌设计规范，用户点名“仿 Apple / Stripe 风”时 `app-ui` 会用它。
-- `game-ui-ux`：HUD / 菜单的布局、缩放、安全区、手柄焦点细节（`game-ui` 的默认搭档）。
-- `game-feel`：按钮弹性、转场、震动 / 顿帧等手感。
-- `auditing-game-screen-readability`、`gating-intent-legibility`、`create-game-assets`、`smoke-testing-web-games`、`web-game-playtest`：画面可读性审查、意图可读性测试、美术素材、网页游戏冒烟 / 试玩。
-- `web-design-guidelines`、`impeccable`：`app-ui` 做完后复检界面。
+| skill | 什么时候用 | 怎么装 |
+| :--- | :--- | :--- |
+| `design-md` | 用户点名“仿 Apple / Stripe / Notion 风”时 `app-ui` 用它查 84 套品牌设计规范 | 没有公开安装包；直接取 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 里对应品牌的 `DESIGN.md` |
+| `game-ui-ux` | `game-ui` 的默认搭档：HUD / 菜单的布局、缩放、安全区、手柄焦点，细到引擎代码 | `npx skills add gamedev-skills/awesome-gamedev-agent-skills --skill game-ui-ux -g` |
+| `game-feel` | 按钮弹性、转场、震动 / 顿帧等手感的强度分级 | `npx skills add gamedev-skills/awesome-gamedev-agent-skills --skill game-feel -g` |
+| `auditing-game-screen-readability` | 验收时审关键画面是否重叠 / 截断 / 太淡 / 太小 / 太短 | `npx skills add abagames/agentic-gamedev-skills --skill auditing-game-screen-readability -g` |
+| `gating-intent-legibility` | 测没玩过的人能不能从画面读出目标 / 选项 / 风险（进阶可选） | `npx skills add abagames/agentic-gamedev-skills --skill gating-intent-legibility -g` |
+| `create-game-assets` | 缺的图标 / 精灵 / 贴图，要制作或采集 | `npx skills add gamedev-skills/awesome-gamedev-agent-skills --skill create-game-assets -g` |
+| `smoke-testing-web-games` | 网页游戏冒烟：加载、待机、输入、重开，抓控制台报错 | `npx skills add abagames/agentic-gamedev-skills --skill smoke-testing-web-games -g` |
+| `web-game-playtest` | 网页游戏真实输入试玩 + 截图 + 状态核对 | `npx skills add gamedev-skills/awesome-gamedev-agent-skills --skill web-game-playtest -g` |
+| `web-design-guidelines` | `app-ui` 做完后按 Web 界面规范复检 | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g` |
+| `impeccable` | `app-ui` 做完后深度审设计 / 精修 | `npx impeccable install` |
+
+> 这些 `npx skills add` 命令里的 `-g` 是装到用户级全局目录；用 Claude Code 想直接指定工具时，可再加 `-a claude-code`。
 
 ## 许可与免责
 

@@ -82,7 +82,7 @@
 4. **自报许可 ≠ 来源干净**：PixelSRPG-Forge、Tiddybub（自称 CC0，抽验 `SOURCE.md`）、来源不明的"素材合集"要核来源。
 5. **代码许可不覆盖美术 / 字体 / 品牌**：MIT 代码里的参考设计、照片、logo、角色形象不一定可商用；Simple Icons 商标仍受各品牌规范约束。
 6. **字体单独看**：OFL 可嵌入；"免费商用"要保留官方声明；合集里的字体逐个核原授权。
-7. **AI 训练 / 生成素材另看条款**：unDraw 等明确禁止 AI 训练；生成的素材也要确认平台条款与风格来源（见 `create-game-assets`）。
+7. **AI 训练 / 生成素材另看条款**：unDraw 等明确禁止 AI 训练；生成的素材也要确认平台条款与风格来源（见 `create-game-assets`，没装按 SKILL.md「搭档 skill」一节装）。
 8. **许可会变**：Animate.css 已改 Hippocratic 2.1；GSAP 收费产品要商业授权；上线前复核关键依赖。
 
 ## 四、项目里怎么留证据

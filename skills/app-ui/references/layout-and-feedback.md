@@ -173,7 +173,7 @@ function startSafeTriangle({ apex, submenu, dwellMs = 300, onDone }) {
 2. 必须确认时，按钮写清动作和后果："确认扣费并退票"、"删除订单"，不用"确定 / 取消"。
 3. 填表 / 长内容的弹层：不要点蒙层就关；自动存草稿；关闭前提示未保存改动。
 
-更多选型与文案可参考 `design-md` skill 的 `references/ui-feedback-components.md`（可选搭档，若已安装）。
+更多选型与文案可参考 `design-md` skill 的 `references/ui-feedback-components.md`（可选搭档，若已安装；没装见 SKILL.md「搭档 skill」一节）。
 
 ## 5. 动效
 
