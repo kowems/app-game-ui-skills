@@ -1,13 +1,13 @@
 # APP UI & 游戏 UI Skills
 
-给 Claude Code（以及其他支持 `SKILL.md` 的 AI 编程助手）用的两个界面制作 skill：带着 AI **按场景去开源素材库找现成 UI 控件 / 动效 / 美术**，再按硬规则落地。
+给 AI 编程助手用的两个界面制作 skill：带着 AI **按场景去开源素材库找现成 UI 控件 / 动效 / 美术**，再按硬规则落地。
 
 - 做 APP / H5 / 小程序 / 后台界面 → **`app-ui`**
 - 做游戏 HUD / 菜单 / 暂停 / 结算 / 背包 / 商店界面 → **`game-ui`**
 
 两个 skill 会带着 AI 走完整流程：先看清项目、定一套视觉风格和配色字号 → 挑 1~2 个现成控件 / 动效 / 素材（**按场景 / 游戏元素查候选库 → 本地已有素材可选补充 → 都没有就自己写**）→ 按硬规则落地（触控尺寸、安全区、对比度、状态反馈、手柄焦点、分辨率缩放、可读性）→ 核对商用许可 → 自检与交付。
 
-素材来源是 references 里整理的 **106 个开源候选库**，覆盖动效 / UI 组件、复古系统 CSS、加载动画、图标、表情头像插画、字体、游戏 2D / 像素美术、3D 贴图、音效、索引工具十类，每个都记了用途、许可和避坑。**完整名单见下面的[候选素材库清单](#候选素材库清单)**。
+素材来源是 references 里整理的 **106 个开源候选库**，覆盖动效 / UI 组件、复古系统 CSS、加载动画、图标、表情头像插画、字体、游戏 2D / 像素美术、3D 贴图、音效、索引工具十类，每个都记了用途、许可和避坑；清单末尾另列 1 个可选本地素材库。**完整名单见下面的[候选素材库清单](#候选素材库清单)**。
 
 ## 里面有什么
 
@@ -18,13 +18,12 @@
 | `skills/app-ui/references/layout-and-feedback.md` | 触控 / 安全区 / 对比度 / 状态 / 反馈组件选型 / 设置页排版 / 动效 / 无障碍规则与检查清单 |
 | `skills/app-ui/references/forms.md` | 13 种表单控件选型 + 一句提示词（浮动标签、验证码方格、拖拽上传、日期范围、滑块、自动补全、级联、标签输入、密码框、下拉、校验报错、帮助文字） |
 | `skills/app-ui/references/motion-glossary.md` | 16 种常见 UI 动效速查 + 一句提示词（Spotlight、Scroll reveal、Border beam、Magnetic Button、Scrollytelling、3D Tilt、Text Scramble、Shimmer、Parallax、Count up、Hover lift、Typewriter、Stagger、Marquee、Spring、Easing）与避坑 |
-| `skills/app-ui/references/xiaxia-controls.md` | 可选：本地夏夏动效库的控件总表、API 速查、每期款名、接入模板 |
 | `skills/game-ui/SKILL.md` | 游戏 UI 工作流程 7 步：看项目 → 屏幕栈与 HUD → 定风格 → 选控件 / 素材（按元素查候选库 → 可选补充 → 自己画）→ 游戏 UI 硬规则 → 许可 → 验收 |
-| `skills/game-ui/references/asset-map.md` | **选库主表**：按游戏界面元素挑库 + 候选素材表（2D / 像素 UI / 3D / 音频 / 图标字体，含许可）；附本地夏夏库的用途映射与 API 速查 |
+| `skills/game-ui/references/asset-map.md` | **选库主表**：按游戏界面元素挑库 + 候选素材表（2D / 像素 UI / 3D / 音频 / 图标字体，含许可） |
 | `skills/game-ui/references/hud-and-menus.md` | HUD / 菜单 / 缩放 / 焦点 / 可读性 / 事件驱动 / 引擎速记 / 验收步骤 |
 | `skills/game-ui/references/licenses.md` | 游戏向素材许可速查、避坑、署名模板 |
-| `skills/find_asset.py` | 可选：在本地夏夏动效库里按关键词 / 期号 / 是否可交互检索组件 |
-| `install.sh` | 一条命令把两个 skill 软链到全局（加 `--with-xiaxia` 才额外拉素材库） |
+| `skills/find_asset.py` | 可选检索脚本：按关键词 / 期号 / 是否可交互查本地素材库（需自备本地素材；Python 3.8+） |
+| `install.sh` | 一条命令把两个 skill 软链到全局 |
 
 > 文档里推荐的候选库**本仓库没有附带代码或素材**，只在 references 里记了用途和许可速查。要用请去它们的官方仓库 / 官网获取，并自行核对许可，别用来路不明的搬运副本。
 
@@ -49,6 +48,17 @@ ln -sfn "$PWD/skills/game-ui" ~/.claude/skills/game-ui
 ```
 
 （如果 `~/.claude/skills/app-ui` 或 `game-ui` 已经是同名实体目录，先挪走或删掉。）
+
+### 让 AI 帮你装（复制这段 prompt）
+
+把下面这段直接发给你的 AI 编程助手：
+
+```text
+帮我安装 app-game-ui-skills 里的两个界面 skill（app-ui、game-ui）：
+1. 把 https://github.com/kowems/app-game-ui-skills.git 克隆到任意本地目录；
+2. 进入该目录运行 ./install.sh（把 skills/app-ui、skills/game-ui 软链到 ~/.claude/skills/；已有同名实体目录的话先挪走）；
+3. 确认 ~/.claude/skills/app-ui/SKILL.md 和 ~/.claude/skills/game-ui/SKILL.md 能读到，然后告诉我装好了。
+```
 
 ## 候选素材库清单
 
@@ -216,33 +226,11 @@ ln -sfn "$PWD/skills/game-ui" ~/.claude/skills/game-ui
 | [GameDev-Toolkit/awesome-GameDev-tool](https://github.com/GameDev-Toolkit/awesome-GameDev-tool) | 1000+ 游戏开发工具、24 大类导航 | **CC0-1.0** |
 | [Rare-Works/game-assets](https://github.com/Rare-Works/game-assets) | MCP 服务器：让 AI agent 帮你找免费游戏美术并核对署名与许可 | 工具 **MIT** |
 
-## 可选：再拉一份本地动效素材库
+### 11. 可选：本地素材库
 
-skill 默认让 AI 去候选库找素材，**不依赖任何本地素材库**。如果你还想要一份能离线翻、能直接拷进网页项目的 Canvas 控件库，可以额外拉 [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library)（352 组网页动效 / UI 控件，MIT，约 83 MB）：
-
-```bash
-./install.sh --with-xiaxia          # 装 skill 并克隆到仓库根目录
-# 或自己克隆到任意位置，再用环境变量指过去
-export XIAXIA_LIB=/path/to/xiaxia-motion-library
-```
-
-拉了之后，两个 skill 会在选素材时多一条可选补充路径，并可用下面的脚本检索。
-
-### 检索脚本怎么用
-
-```bash
-python3 skills/find_asset.py 底部导航            # 关键词搜索（匹配名称、编号、简介、实现方式、期名）
-python3 skills/find_asset.py --notes              # 37 期总览（期号、组数、可交互数、标题）
-python3 skills/find_asset.py --note 37            # 只看第 37 期
-python3 skills/find_asset.py --interactive 加载   # 只看可真实交互的
-python3 skills/find_asset.py --json 点赞          # 输出 JSON
-python3 skills/find_asset.py --limit 0 导航       # 不截断，显示全部
-python3 skills/find_asset.py --lib /path/to/xiaxia-motion-library 导航   # 指定素材库位置
-```
-
-素材库位置按这个顺序找：`--lib` 参数 → 环境变量 `XIAXIA_LIB` → 本仓库根目录的 `xiaxia-motion-library/` → 当前目录的 `xiaxia-motion-library/`。**你用 `--lib` 或 `XIAXIA_LIB` 明确指的路径里没有 `catalog.json` 时会直接报错**，不会静默改用别的库。装到全局后也可以用 `python3 ~/.claude/skills/app-ui/../find_asset.py 导航`。
-
-退出码：`0` 有结果、`1` 没找到（`--json` 时输出 `[]`）、`2` 参数有问题（路径不对、期号不存在等），方便脚本判断。
+| 库 | 是什么 | 许可 / 注意 |
+| :--- | :--- | :--- |
+| [xiaxia-motion-library](https://github.com/xiaxia-motion/xiaxia-motion-library) | 352 组网页 Canvas 控件 / 动效（底部导航、下拉刷新、点赞、滑块、旋钮、加载…）的作品集式素材库；**本仓库不附带**，需要时自行克隆到本地，skill 会把它当可选补充；控件速查与接入说明在 references 里 | 原创代码 **MIT**（保留 `LICENSE.txt`）；第 20 期 6 个包的建筑照片是 **CC BY-SA**（闭源产品要换图）；细节见 references 的许可表 |
 
 ## 可选搭配
 
@@ -258,5 +246,5 @@ python3 skills/find_asset.py --lib /path/to/xiaxia-motion-library 导航   # 指
 
 - **本仓库的代码与文档：[MIT](LICENSE)**，可商用、可修改、可再发布（保留版权与许可文本）。
 - **所有第三方素材库均未随本仓库附带**。references 里的许可信息核对日期为 2026-12-26，许可可能变化，商用前请复核官方页面。拿不准就别用，或先咨询专业律师。
-- 几个高频坑：MIT + Commons Clause 不能单卖组件；CC BY 要署名、CC BY-SA 要衍生同协议共享（闭源产品慎用）；Animate.css 已不是 MIT；Hover.css / BBC 音效商用要买授权；GSAP 在付费或内购产品里要商业授权。可选拉取的夏夏库以 MIT 为主，但第 20 期 6 个包的建筑照片是 CC BY-SA，闭源产品要换图——细节见 references 的许可表。
+- 几个高频坑：MIT + Commons Clause 不能单卖组件；CC BY 要署名、CC BY-SA 要衍生同协议共享（闭源产品慎用）；Animate.css 已不是 MIT；Hover.css / BBC 音效商用要买授权；GSAP 在付费或内购产品里要商业授权。
 - 本仓库里的排版、无障碍、许可是避坑建议，不构成法律意见。
