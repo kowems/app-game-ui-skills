@@ -16,7 +16,7 @@
 | `skills/app-ui/SKILL.md` | APP UI 工作流程 6 步：看项目 → 定视觉方向 → 挑控件 / 素材（按场景查候选库 → 可选补充 → 自己写）→ 排版与反馈规则 → 许可 → 自检交付 |
 | `skills/app-ui/references/candidates-and-licenses.md` | **选库主表**：按场景 / 技术栈挑库（组件、复古 CSS、图标、插画、字体…）+ 各库许可速查和避坑 |
 | `skills/app-ui/references/layout-and-feedback.md` | 触控 / 安全区 / 对比度 / 状态 / 反馈组件选型 / 设置页排版 / 动效 / 无障碍规则与检查清单 |
-| `skills/app-ui/references/forms.md` | 13 种表单控件选型 + 一句提示词（浮动标签、验证码方格、拖拽上传、日期范围、滑块、自动补全、级联、标签输入、密码框、下拉、校验报错、帮助文字） |
+| `skills/app-ui/references/forms.md` | 13 种表单控件选型 + 一句提示词（浮动标签、验证码方格、拖拽上传、日期范围、滑块、自动补全、级联、标签输入、密码框、下拉、校验报错、帮助文字、必填星号） |
 | `skills/app-ui/references/motion-glossary.md` | 16 种常见 UI 动效速查 + 一句提示词（Spotlight、Scroll reveal、Border beam、Magnetic Button、Scrollytelling、3D Tilt、Text Scramble、Shimmer、Parallax、Count up、Hover lift、Typewriter、Stagger、Marquee、Spring、Easing）与避坑 |
 | `skills/game-ui/SKILL.md` | 游戏 UI 工作流程 7 步：看项目 → 屏幕栈与 HUD → 定风格 → 选控件 / 素材（按元素查候选库 → 可选补充 → 自己画）→ 游戏 UI 硬规则 → 许可 → 验收 |
 | `skills/game-ui/references/asset-map.md` | **选库主表**：按游戏界面元素挑库 + 候选素材表（2D / 像素 UI / 3D / 音频 / 图标字体，含许可） |

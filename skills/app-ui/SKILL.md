@@ -76,7 +76,7 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
 - **触控**：可点区域 ≥ 44×44pt（iOS）/ 48×48dp（Android），相邻目标间距 ≥ 8px；不要只有悬停才出现信息。
 - **可读**：移动端正文 ≥ 15~16px；正文对比度 ≥ 4.5:1，大字和图形 ≥ 3:1；状态不能只靠颜色（加图标 / 文字 / 形状）。
 - **状态齐全**：默认 / 悬停 / 聚焦 / 按下 / 禁用 + 加载 / 空 / 出错 / 成功；键盘焦点框必须看得见。
-- **表单控件先选型**：别什么内容都塞进一个输入框——选项不到 5 个用单选框、5 个以上用下拉、要搜用自动补全；近期日期用日历范围、出生日期用年月日下拉；大概范围用滑块、精确数值用输入框或滑块旁配输入框；省市区这类有上下级的用级联；要填好几个值用标签输入。标签不能只靠 placeholder；限制（格式 / 大小 / 位数）提前写进帮助文字；校验等失焦再报，错误写在框下并说清怎么改；验证码要支持一次性粘贴和短信自动填入。13 种常见控件的名字、一句提示词和避坑见 [`references/forms.md`](references/forms.md)。
+- **表单控件先选型**：别什么内容都塞进一个输入框——选项不到 5 个用单选框、5 个以上用下拉、要搜用自动补全；近期日期用日历范围、出生日期用年月日下拉；大概范围用滑块、精确数值用输入框或滑块旁配输入框；省市区这类有上下级的用级联；要填好几个值用标签输入。标签不能只靠 placeholder；限制（格式 / 大小 / 位数）提前写进帮助文字；校验等失焦再报，错误写在框下并说清怎么改；验证码要支持一次性粘贴和短信自动填入；必填项名字后标红色星号，大部分都必填时反过来只标"选填"。13 种常见控件的名字、一句提示词和避坑见 [`references/forms.md`](references/forms.md)。
 - **桌面悬停子菜单**：鼠标斜着移向子菜单时别被沿途菜单项抢走——用「预测锥」（安全三角）：子菜单打开时用鼠标位置和子菜单近侧两角画三角形，锥内保持当前子菜单、出锥立即切换、锥内停住 300ms 再切换；只对鼠标生效，键盘和触控不变。写法见 [`references/layout-and-feedback.md`](references/layout-and-feedback.md) 第 2 节。
 - **动效先叫对名字**：别只说"加点高级动画"——16 种常见动效（Spotlight 鼠标聚光灯、Scroll reveal 滚动显现、Border beam 边缘流光、Magnetic Button 磁吸按钮、Scrollytelling 滚动叙事、3D Tilt 倾斜、Text Scramble 文字解码、Shimmer 流光扫过、Parallax 视差滚动、Count up 数字递增、Hover lift 悬停上浮、Typewriter 打字机、Stagger 错峰动画、Marquee 跑马灯、Spring 弹性动画、Easing 缓动）的英文名、一句提示词（带时长 / 幅度 / 触发方式）、避坑和夏夏对应见 [`references/motion-glossary.md`](references/motion-glossary.md)。底线：微交互 100~200ms、弹窗 / 抽屉进出场 200~300ms；只动 `transform` / `opacity`；尊重 `prefers-reduced-motion`；一屏强动效 ≤ 2 个。
 - **反馈组件选型**（打扰从轻到重）：tooltip → toast → alert → popconfirm → modal；长表单或要边看边改用 drawer；破坏性按钮写清动作（"删除订单"）；能撤销就用带"撤销"的 toast，不弹二次确认；填表弹窗点蒙层不要关。
@@ -123,6 +123,6 @@ description: 做或改版 APP 界面（手机 App、H5/网页应用、小程序�
 
 - [`references/candidates-and-licenses.md`](references/candidates-and-licenses.md)：**默认先看这份**——按场景选库（组件、复古 CSS、图标、插画、字体…）+ 各库许可速查与避坑；末尾附本地夏夏库的许可。
 - [`references/layout-and-feedback.md`](references/layout-and-feedback.md)：APP 版式 / 触控 / 对比度 / 状态 / 反馈 / 动效 / 无障碍规则与自检清单。
-- [`references/forms.md`](references/forms.md)：表单控件选型与一句提示词（浮动标签、验证码方格、拖拽上传、日期范围、滑块、自动补全、级联、标签输入、密码框、下拉、校验报错、帮助文字）。
+- [`references/forms.md`](references/forms.md)：13 种表单控件选型与一句提示词（浮动标签、验证码方格、拖拽上传、日期范围、滑块、自动补全、级联、标签输入、密码框、下拉、校验报错、帮助文字、必填星号）。
 - [`references/motion-glossary.md`](references/motion-glossary.md)：16 种常见 UI 动效的英文名、一句提示词、避坑和夏夏对应（Spotlight、Scroll reveal、Border beam、Magnetic Button、Scrollytelling、3D Tilt、Text Scramble、Shimmer、Parallax、Count up、Hover lift、Typewriter、Stagger、Marquee、Spring、Easing）。
 - [`references/xiaxia-controls.md`](references/xiaxia-controls.md)：**可选**——本地克隆了夏夏库才用得上：控件总表、API 速查、每期款名、接入模板。
