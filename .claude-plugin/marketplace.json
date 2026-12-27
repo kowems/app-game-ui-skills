@@ -1,0 +1,24 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "app-game-ui-skills",
+  "description": "APP UI & 游戏 UI 两个界面制作 skill：按场景去开源素材库挑现成控件 / 动效 / 美术，再按硬规则落地。",
+  "owner": {
+    "name": "Eric"
+  },
+  "plugins": [
+    {
+      "name": "app-game-ui",
+      "source": ".",
+      "description": "两个界面制作 skill：app-ui（APP / H5 / 小程序 / 后台界面）与 game-ui（游戏 HUD / 菜单 / 结算 / 背包 / 商店界面）。",
+      "category": "design",
+      "homepage": "https://github.com/kowems/app-game-ui-skills",
+      "license": "MIT",
+      "keywords": [
+        "ui",
+        "app-ui",
+        "game-ui",
+        "design"
+      ]
+    }
+  ]
+}

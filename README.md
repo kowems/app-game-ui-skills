@@ -24,10 +24,37 @@
 | `skills/game-ui/references/licenses.md` | 游戏向素材许可速查、避坑、署名模板 |
 | `skills/find_asset.py` | 可选检索脚本：按关键词 / 期号 / 是否可交互查本地素材库（需自备本地素材；Python 3.8+） |
 | `install.sh` | 一条命令把两个 skill 软链到目标 skills 目录（默认 `~/.claude/skills`，可用 `--dir` 指定） |
+| `.claude-plugin/marketplace.json`、`.claude-plugin/plugin.json` | Claude Code 插件市场 / 插件清单：让 `/plugin marketplace add` 能直接安装两个 skill |
 
 > 文档里推荐的候选库**本仓库没有附带代码或素材**，只在 references 里记了用途和许可速查。要用请去它们的官方仓库 / 官网获取，并自行核对许可，别用来路不明的搬运副本。
 
 ## 安装
+
+仓库按标准 skill 格式组织（每个 skill 一个文件夹，里面有 `SKILL.md` 和 `references/`），下面三种装法任选一种就行（别重复装，否则技能列表里会有两份）。
+
+### 方式一：skills CLI（一条命令，支持 Claude Code / Codex / Cursor / OpenCode 等几十个工具）
+
+需要 Node.js 22.20 或更高版本。
+
+```bash
+npx skills add kowems/app-game-ui-skills                               # 交互式：选 skill、选工具、选装项目里还是全局
+npx skills add kowems/app-game-ui-skills --skill '*' -g -a claude-code  # 例：两个 skill 都全局装给 Claude Code
+```
+
+`-a` 填工具名（`claude-code`、`codex`、`cursor`、`opencode`…），`-g` 是装到用户级全局目录（不加就是装到当前项目）。装完 `npx skills list` 看已装列表，`npx skills update` 更新。
+
+### 方式二：Claude Code 插件市场
+
+在 Claude Code 会话里输入：
+
+```
+/plugin marketplace add kowems/app-game-ui-skills
+/plugin install app-game-ui@app-game-ui-skills
+```
+
+或用终端命令：`claude plugin marketplace add kowems/app-game-ui-skills`、`claude plugin install app-game-ui@app-game-ui-skills`。插件的两个 skill（`app-ui`、`game-ui`）会出现在技能列表里；之后用 `/plugin` 面板或 `claude plugin update app-game-ui` 更新。
+
+### 方式三：克隆下来跑脚本（或手动放）
 
 要求：git；以及一个支持 `SKILL.md` 技能格式的 AI 编程助手（Claude Code、Codex、WorkBuddy 等都可以）。用检索脚本才需要 Python 3.8+。
 
@@ -38,7 +65,7 @@ cd app-game-ui-skills
 ./install.sh --dir <你的skills目录>     # 用其他工具（Codex、WorkBuddy…）时指向它约定的 skills 目录
 ```
 
-`install.sh` 把 `skills/app-ui`、`skills/game-ui` 软链（快捷方式）到目标 skills 目录；不传 `--dir` 时，默认是环境变量 `CLAUDE_SKILLS_DIR` → `~/.claude/skills/`。装完新开一个会话，你的 AI 编程助手技能列表里就会出现 `app-ui` 和 `game-ui`，说“做个 APP 页面”“做个游戏 HUD”时会自动用上。
+`install.sh` 把 `skills/app-ui`、`skills/game-ui` 软链（快捷方式）到目标 skills 目录；不传 `--dir` 时，默认是环境变量 `CLAUDE_SKILLS_DIR` → `~/.claude/skills/`。
 
 不想跑脚本也可以手动装（下面以 Claude Code 的 `~/.claude/skills` 为例，换成你的工具约定的 skills 目录即可）：
 
@@ -50,15 +77,19 @@ ln -sfn "$PWD/skills/game-ui" ~/.claude/skills/game-ui
 
 （如果目标目录里 `app-ui` 或 `game-ui` 已经是同名实体目录，先挪走或删掉。）
 
+装完新开一个会话，你的 AI 编程助手技能列表里就会出现 `app-ui` 和 `game-ui`，说“做个 APP 页面”“做个游戏 HUD”时会自动用上。
+
 ### 让 AI 帮你装（复制这段 prompt）
 
 把下面这段直接发给你的 AI 编程助手：
 
 ```text
 帮我安装 app-game-ui-skills 里的两个界面 skill（app-ui、game-ui）：
-1. 把 https://github.com/kowems/app-game-ui-skills.git 克隆到任意本地目录；
-2. 把仓库里的 skills/app-ui、skills/game-ui 安装到你所用的 AI 编程工具约定的全局 skills 目录（可运行 ./install.sh --dir <目标目录> 软链过去；不确定这个工具的 skills 目录在哪就问我）；
-3. 确认目标目录下 app-ui/SKILL.md 和 game-ui/SKILL.md 能读到，然后告诉我装好了。
+1. 按你用的 AI 编程工具选标准方式装（不确定用哪种就先问我）：
+   - Claude Code：在会话里运行 /plugin marketplace add kowems/app-game-ui-skills，再 /plugin install app-game-ui@app-game-ui-skills；
+   - 其他支持 skills CLI 的工具（Codex、Cursor、OpenCode 等）：运行 npx skills add kowems/app-game-ui-skills --skill '*' -g -a <工具名>；
+2. 标准方式用不了时：把 https://github.com/kowems/app-game-ui-skills.git 克隆到任意本地目录，把 skills/app-ui、skills/game-ui 软链到工具约定的全局 skills 目录（可运行 ./install.sh --dir <目标目录>）；
+3. 确认 app-ui/SKILL.md 和 game-ui/SKILL.md 能读到，然后告诉我装好了。
 ```
 
 ## 候选素材库清单
